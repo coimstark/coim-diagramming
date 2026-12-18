@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32.0 32.0 698.0 934.0" width="698" height="934" font-family="Inter, Arial, sans-serif">
+  <rect x="32.0" y="32.0" width="698.0" height="934.0" fill="#0f172a"/>
+  <rect x="60.0" y="60.0" width="312.0" height="236.0" rx="10" fill="#e2e8f0" fill-opacity="0.35" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="72.0" y="80.0" font-size="12" font-weight="600" fill="#94a3b8">auth</text>
+  <rect x="60.0" y="368.0" width="642.0" height="262.0" rx="10" fill="#e2e8f0" fill-opacity="0.35" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="72.0" y="388.0" font-size="12" font-weight="600" fill="#94a3b8">catalog</text>
+  <rect x="60.0" y="702.0" width="642.0" height="236.0" rx="10" fill="#e2e8f0" fill-opacity="0.35" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
+  <text x="72.0" y="722.0" font-size="12" font-weight="600" fill="#94a3b8">sales</text>
+  <path d="M 336.0 495.0 L 382.0 495.0 L 382.0 469.0 L 336.0 469.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="346.0" y1="495.0" x2="336.0" y2="501.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="346.0" y1="495.0" x2="336.0" y2="489.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="351.0" cy="495.0" r="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="342.0" y1="475.0" x2="342.0" y2="463.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="350.0" cy="469.0" r="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="382.0" y="463.0" text-anchor="middle" font-size="10" fill="#94a3b8">fk_categories_categories</text>
+  <path d="M 426.0 495.0 L 381.0 495.0 L 381.0 469.0 L 336.0 469.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="416.0" y1="495.0" x2="426.0" y2="489.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="416.0" y1="495.0" x2="426.0" y2="501.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="411.0" cy="495.0" r="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="342.0" y1="475.0" x2="342.0" y2="463.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="347.0" y1="475.0" x2="347.0" y2="463.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="381.0" y="463.0" text-anchor="middle" font-size="10" fill="#94a3b8">fk_products_categories</text>
+  <path d="M 336.0 829.0 L 368.0 829.0 L 368.0 161.0 L 336.0 161.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <line x1="346.0" y1="829.0" x2="336.0" y2="835.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="346.0" y1="829.0" x2="336.0" y2="823.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <circle cx="351.0" cy="829.0" r="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="342.0" y1="167.0" x2="342.0" y2="155.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="347.0" y1="167.0" x2="347.0" y2="155.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="368.0" y="155.0" text-anchor="middle" font-size="10" fill="#94a3b8">fk_orders_users</text>
+  <path d="M 426.0 803.0 L 336.0 803.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="420.0" y1="797.0" x2="420.0" y2="809.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="415.0" y1="797.0" x2="415.0" y2="809.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="342.0" y1="809.0" x2="342.0" y2="797.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="347.0" y1="809.0" x2="347.0" y2="797.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="336.0" y="797.0" text-anchor="middle" font-size="10" fill="#94a3b8">fk_order_items_orders</text>
+  <path d="M 666.0 829.0 L 698.0 829.0 L 698.0 469.0 L 666.0 469.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <line x1="672.0" y1="835.0" x2="672.0" y2="823.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="677.0" y1="835.0" x2="677.0" y2="823.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="672.0" y1="475.0" x2="672.0" y2="463.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="677.0" y1="475.0" x2="677.0" y2="463.0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="698.0" y="463.0" text-anchor="middle" font-size="10" fill="#94a3b8">fk_order_items_products</text>
+  <g id="tbl_1">
+    <rect x="96.0" y="112.0" width="240.0" height="148.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M 96.0 120.0 Q 96.0 112.0 104.0 112.0 L 328.0 112.0 Q 336.0 112.0 336.0 120.0 L 336.0 148.0 L 96.0 148.0 Z" fill="#0b4f6c"/>
+    <text x="108.0" y="135.0" font-size="13" font-weight="700" fill="#f8fafc">users</text>
+    <text x="106.0" y="165.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="128.0" y="165.0" font-size="11.5" fill="#f1f5f9">id*</text>
+    <text x="326.0" y="165.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGSERIAL</text>
+    <text x="106.0" y="191.0" font-size="9" font-weight="700" fill="#2563eb">UK</text>
+    <text x="128.0" y="191.0" font-size="11.5" fill="#f1f5f9">email*</text>
+    <text x="326.0" y="191.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(255)</text>
+    <text x="128.0" y="217.0" font-size="11.5" fill="#f1f5f9">full_name*</text>
+    <text x="326.0" y="217.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(120)</text>
+    <text x="128.0" y="243.0" font-size="11.5" fill="#f1f5f9">created_at*</text>
+    <text x="326.0" y="243.0" text-anchor="end" font-size="10.5" fill="#94a3b8">TIMESTAMP</text>
+  </g>
+  <g id="tbl_6">
+    <rect x="96.0" y="420.0" width="240.0" height="148.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M 96.0 428.0 Q 96.0 420.0 104.0 420.0 L 328.0 420.0 Q 336.0 420.0 336.0 428.0 L 336.0 456.0 L 96.0 456.0 Z" fill="#0b4f6c"/>
+    <text x="108.0" y="443.0" font-size="13" font-weight="700" fill="#f8fafc">categories</text>
+    <text x="106.0" y="473.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="128.0" y="473.0" font-size="11.5" fill="#f1f5f9">id*</text>
+    <text x="326.0" y="473.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGSERIAL</text>
+    <text x="106.0" y="499.0" font-size="9" font-weight="700" fill="#2563eb">FK</text>
+    <text x="128.0" y="499.0" font-size="11.5" fill="#f1f5f9">parent_id</text>
+    <text x="326.0" y="499.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGINT</text>
+    <text x="106.0" y="525.0" font-size="9" font-weight="700" fill="#2563eb">UK</text>
+    <text x="128.0" y="525.0" font-size="11.5" fill="#f1f5f9">slug*</text>
+    <text x="326.0" y="525.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(120)</text>
+    <text x="128.0" y="551.0" font-size="11.5" fill="#f1f5f9">title*</text>
+    <text x="326.0" y="551.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(160)</text>
+  </g>
+  <g id="tbl_11">
+    <rect x="426.0" y="420.0" width="240.0" height="174.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M 426.0 428.0 Q 426.0 420.0 434.0 420.0 L 658.0 420.0 Q 666.0 420.0 666.0 428.0 L 666.0 456.0 L 426.0 456.0 Z" fill="#0b4f6c"/>
+    <text x="438.0" y="443.0" font-size="13" font-weight="700" fill="#f8fafc">products</text>
+    <text x="436.0" y="473.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="458.0" y="473.0" font-size="11.5" fill="#f1f5f9">id*</text>
+    <text x="656.0" y="473.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGSERIAL</text>
+    <text x="436.0" y="499.0" font-size="9" font-weight="700" fill="#2563eb">FK</text>
+    <text x="458.0" y="499.0" font-size="11.5" fill="#f1f5f9">category_id*</text>
+    <text x="656.0" y="499.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGINT</text>
+    <text x="436.0" y="525.0" font-size="9" font-weight="700" fill="#2563eb">UK</text>
+    <text x="458.0" y="525.0" font-size="11.5" fill="#f1f5f9">sku*</text>
+    <text x="656.0" y="525.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(64)</text>
+    <text x="458.0" y="551.0" font-size="11.5" fill="#f1f5f9">price*</text>
+    <text x="656.0" y="551.0" text-anchor="end" font-size="10.5" fill="#94a3b8">NUMERIC(12,2)</text>
+    <text x="458.0" y="577.0" font-size="11.5" fill="#f1f5f9">active*</text>
+    <text x="656.0" y="577.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BOOLEAN</text>
+  </g>
+  <g id="tbl_18">
+    <rect x="96.0" y="754.0" width="240.0" height="148.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M 96.0 762.0 Q 96.0 754.0 104.0 754.0 L 328.0 754.0 Q 336.0 754.0 336.0 762.0 L 336.0 790.0 L 96.0 790.0 Z" fill="#0b4f6c"/>
+    <text x="108.0" y="777.0" font-size="13" font-weight="700" fill="#f8fafc">orders</text>
+    <text x="106.0" y="807.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="128.0" y="807.0" font-size="11.5" fill="#f1f5f9">id*</text>
+    <text x="326.0" y="807.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGSERIAL</text>
+    <text x="106.0" y="833.0" font-size="9" font-weight="700" fill="#2563eb">FK</text>
+    <text x="128.0" y="833.0" font-size="11.5" fill="#f1f5f9">user_id*</text>
+    <text x="326.0" y="833.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGINT</text>
+    <text x="128.0" y="859.0" font-size="11.5" fill="#f1f5f9">status*</text>
+    <text x="326.0" y="859.0" text-anchor="end" font-size="10.5" fill="#94a3b8">VARCHAR(32)</text>
+    <text x="128.0" y="885.0" font-size="11.5" fill="#f1f5f9">total*</text>
+    <text x="326.0" y="885.0" text-anchor="end" font-size="10.5" fill="#94a3b8">NUMERIC(12,2)</text>
+  </g>
+  <g id="tbl_23">
+    <rect x="426.0" y="754.0" width="240.0" height="148.0" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2"/>
+    <path d="M 426.0 762.0 Q 426.0 754.0 434.0 754.0 L 658.0 754.0 Q 666.0 754.0 666.0 762.0 L 666.0 790.0 L 426.0 790.0 Z" fill="#0b4f6c"/>
+    <text x="438.0" y="777.0" font-size="13" font-weight="700" fill="#f8fafc">order_items</text>
+    <text x="436.0" y="807.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="458.0" y="807.0" font-size="11.5" fill="#f1f5f9">order_id*</text>
+    <text x="656.0" y="807.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGINT</text>
+    <text x="436.0" y="833.0" font-size="9" font-weight="700" fill="#d97706">PK</text>
+    <text x="458.0" y="833.0" font-size="11.5" fill="#f1f5f9">product_id*</text>
+    <text x="656.0" y="833.0" text-anchor="end" font-size="10.5" fill="#94a3b8">BIGINT</text>
+    <text x="458.0" y="859.0" font-size="11.5" fill="#f1f5f9">quantity*</text>
+    <text x="656.0" y="859.0" text-anchor="end" font-size="10.5" fill="#94a3b8">INT</text>
+    <text x="458.0" y="885.0" font-size="11.5" fill="#f1f5f9">unit_price*</text>
+    <text x="656.0" y="885.0" text-anchor="end" font-size="10.5" fill="#94a3b8">NUMERIC(12,2)</text>
+  </g>
+</svg>

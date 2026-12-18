@@ -162,10 +162,10 @@ void main(List<String> args) {
   final jsonOutput = args.contains('--json');
   final repoRoot = _findRepoRoot();
   final descriptorsDir = Directory(
-    p.join(repoRoot.path, 'packages/bpmn_moddle/descriptors'),
+    p.join(repoRoot.path, 'packages/coim_bpmn_moddle/descriptors'),
   );
   final generatedDir = Directory(
-    p.join(repoRoot.path, 'packages/bpmn_moddle/lib/src/generated'),
+    p.join(repoRoot.path, 'packages/coim_bpmn_moddle/lib/src/generated'),
   );
 
   const expectedGeneratedFiles = <String>{

@@ -99,11 +99,11 @@ void main(List<String> arguments) {
   final parser = ArgParser()
     ..addOption(
       'descriptors-dir',
-      defaultsTo: 'packages/bpmn_moddle/descriptors',
+      defaultsTo: 'packages/coim_bpmn_moddle/descriptors',
     )
     ..addOption(
       'output-dir',
-      defaultsTo: 'packages/bpmn_moddle/lib/src/generated',
+      defaultsTo: 'packages/coim_bpmn_moddle/lib/src/generated',
     );
   final args = parser.parse(arguments);
 
@@ -538,7 +538,7 @@ final class _CodegenModel {
 String _generateDescriptorsFile(List<_RawPackage> packages) {
   final buf = StringBuffer()
     ..writeln('// GENERATED CODE - DO NOT MODIFY BY HAND.')
-    ..writeln('// Source: packages/bpmn_moddle/descriptors/*.json')
+    ..writeln('// Source: packages/coim_bpmn_moddle/descriptors/*.json')
     ..writeln()
     ..writeln("import '../moddle/descriptor.dart';")
     ..writeln();

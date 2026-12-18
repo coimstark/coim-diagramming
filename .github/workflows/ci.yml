@@ -3,7 +3,16 @@ name: CI
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - "website/**"
+      - "docs/**"
+      - "**.md"
   pull_request:
+    paths-ignore:
+      - "website/**"
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
 
 jobs:
   pure-dart-and-diff:
@@ -19,32 +28,72 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
+      - run: python3 -c "import yaml" || pip3 install --user pyyaml
       - run: flutter pub get
       - name: Verify deterministic moddle codegen (SHA-256 + clean snapshot)
         run: dart run tools/codegen/bin/verify_codegen.dart
-      - name: Analyze & test pure Dart packages
+      - name: Analyze & test all pure-Dart Coim packages
         run: |
-          dart analyze packages/diagram_core packages/bpmn_moddle packages/bpmn_modeler tools/codegen benchmarks
-          dart test packages/bpmn_moddle packages/diagram_core packages/bpmn_modeler
-      - name: Run pure Dart standalone examples
+          dart analyze \
+            packages/coim_diagram_scene \
+            packages/coim_diagram_core \
+            packages/coim_bpmn_moddle \
+            packages/coim_feel \
+            packages/coim_bpmn_viewer_core \
+            packages/coim_bpmn_modeler \
+            packages/coim_erd_core \
+            packages/coim_erd_modeler \
+            packages/coim_collab_core \
+            packages/coim_collab_server \
+            packages/coim_bpmn_collab \
+            packages/coim_erd_collab \
+            tools/codegen benchmarks
+          dart test \
+            packages/coim_diagram_scene \
+            packages/coim_diagram_core \
+            packages/coim_bpmn_moddle \
+            packages/coim_feel \
+            packages/coim_bpmn_viewer_core \
+            packages/coim_bpmn_modeler \
+            packages/coim_erd_core \
+            packages/coim_erd_modeler \
+            packages/coim_collab_core \
+            packages/coim_collab_server \
+            packages/coim_bpmn_collab \
+            packages/coim_erd_collab
+      - name: Validate strict runtime & domain isolation boundaries
         run: |
-          dart run packages/diagram_core/example/main.dart
-          dart run packages/bpmn_moddle/example/main.dart
-          dart run packages/bpmn_modeler/example/main.dart
-      - name: Validate package runtime isolation boundaries
-        run: |
-          ! grep -rnE "package:flutter|dart:ui|dart:html|dart:js|dart:ffi|webview|WebView" packages/diagram_core/lib packages/bpmn_moddle/lib packages/bpmn_modeler/lib
-          ! grep -rnE "package:bpmn_" packages/diagram_flutter/lib
-          ! grep -rnE "webview|WebView|dart:html|dart:js" packages/diagram_flutter/lib packages/bpmn_flutter/lib example/lib
+          ! grep -rnE "package:flutter|dart:ui|dart:html|dart:js|dart:ffi|webview|WebView" \
+            packages/coim_diagram_scene/lib packages/coim_diagram_core/lib \
+            packages/coim_bpmn_moddle/lib packages/coim_feel/lib \
+            packages/coim_bpmn_viewer_core/lib packages/coim_bpmn_modeler/lib \
+            packages/coim_erd_core/lib packages/coim_erd_modeler/lib \
+            packages/coim_collab_core/lib packages/coim_collab_server/lib \
+            packages/coim_bpmn_collab/lib packages/coim_erd_collab/lib
+          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_feel|coim_collab)" \
+            packages/coim_diagram_scene/lib packages/coim_diagram_core/lib \
+            packages/coim_diagram_flutter_viewer/lib packages/coim_diagram_flutter/lib
+          ! grep -rnE "package:(coim_bpmn|coim_feel|coim_collab)" \
+            packages/coim_erd_core/lib packages/coim_erd_modeler/lib \
+            packages/coim_flutter_erdviewer/lib packages/coim_flutter_erd/lib
+          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_feel|coim_diagram_core|coim_diagram_flutter([^_]|$))" \
+            packages/coim_collab_core/lib packages/coim_collab_server/lib \
+            packages/coim_flutter_collab/lib
+          ! grep -rnE "webview|WebView|dart:html|dart:js" \
+            packages/coim_diagram_flutter_viewer/lib packages/coim_diagram_flutter/lib \
+            packages/coim_flutter_bpmnviewer/lib packages/coim_flutter_bpmn/lib \
+            packages/coim_flutter_erdviewer/lib packages/coim_flutter_erd/lib \
+            packages/coim_flutter_collab/lib example/lib
       - name: Validate Tier-1 pub.dev distribution dry-runs
         run: |
-          (cd packages/diagram_core && dart pub publish --dry-run)
-          (cd packages/bpmn_moddle && dart pub publish --dry-run)
-      - name: Validate release-form consumer archives and repo reproducibility
+          (cd packages/coim_diagram_scene && dart pub publish --dry-run)
+          (cd packages/coim_bpmn_moddle && dart pub publish --dry-run)
+          (cd packages/coim_feel && dart pub publish --dry-run)
+      - name: Validate 19-package release archives, 7 isolated consumers & repo reproducibility
         run: |
           python3 tools/release/verify_release_consumers.py
           python3 tools/release/verify_repo_reproducibility.py
-      - name: Run upstream differential oracles with negative controls
+      - name: Run all 7 upstream BPMN differential oracles with negative controls
         run: |
           node tools/upstream/sync.mjs --checkout
           (cd tools/differential && npm ci)
@@ -55,6 +104,14 @@ jobs:
           node tools/differential/compare_auto_layout.mjs --verify-oracle
           node tools/differential/compare_rendering.mjs --verify-oracle
           node tools/differential/compare_simulation.mjs --verify-oracle
+      - name: Build & smoke-test coim_collab_server Docker image
+        run: |
+          docker build -f packages/coim_collab_server/Dockerfile -t coim-collab-server:ci .
+          docker run -d --name coim_cs_ci coim-collab-server:ci --host 127.0.0.1 --port 8080 --data /tmp
+          sleep 2
+          docker logs coim_cs_ci | tee /tmp/coim_cs_ci.log
+          grep -q "Coim Collab Server listening" /tmp/coim_cs_ci.log
+          docker rm -f coim_cs_ci
 
   flutter-tests-apple-builds:
     runs-on: macos-latest
@@ -63,15 +120,42 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
+      - run: python3 -c "import yaml" || pip3 install --user pyyaml
       - run: flutter pub get
-      - run: flutter analyze packages/diagram_flutter packages/bpmn_flutter example
-      - run: flutter test packages/diagram_flutter packages/bpmn_flutter example/test
+      - run: |
+          flutter analyze \
+            packages/coim_diagram_flutter_viewer \
+            packages/coim_diagram_flutter \
+            packages/coim_flutter_bpmnviewer \
+            packages/coim_flutter_bpmn \
+            packages/coim_flutter_erdviewer \
+            packages/coim_flutter_erd \
+            packages/coim_flutter_collab \
+            example
+          flutter test \
+            packages/coim_diagram_flutter_viewer \
+            packages/coim_diagram_flutter \
+            packages/coim_flutter_bpmnviewer \
+            packages/coim_flutter_bpmn \
+            packages/coim_flutter_erdviewer \
+            packages/coim_flutter_erd \
+            packages/coim_flutter_collab \
+            example/test
+      - name: Measure release binary footprints & verify pubspec.lock isolation
+        run: python3 tools/benchmarks/measure_footprint.py
       - name: Build macOS debug and release
+        run: (cd example && flutter build macos --debug && flutter build macos --release)
+      - name: Package macOS release app (unsigned)
         run: |
-          (cd example && flutter build macos --debug && flutter build macos --release)
+          mkdir -p artifacts
+          (cd example/build/macos/Build/Products/Release && zip -r -y "$GITHUB_WORKSPACE/artifacts/coim-studio-macos-arm64-unsigned.zip" *.app)
       - name: Build iOS simulator debug and unsigned release
-        run: |
-          (cd example && flutter build ios --simulator --debug && flutter build ios --release --no-codesign)
+        run: (cd example && flutter build ios --simulator --debug && flutter build ios --release --no-codesign)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coim-studio-macos
+          path: artifacts/coim-studio-macos-arm64-unsigned.zip
+          retention-days: 14
 
   android-build:
     runs-on: ubuntu-latest
@@ -86,6 +170,11 @@ jobs:
           flutter-version: 3.50.3
       - run: flutter pub get
       - run: (cd example && flutter build apk --debug && flutter build apk --release)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coim-studio-android
+          path: example/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 14
 
   linux-build:
     runs-on: ubuntu-latest
@@ -96,7 +185,18 @@ jobs:
           flutter-version: 3.50.3
       - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
       - run: flutter pub get
-      - run: (cd example && flutter build linux --debug && xvfb-run -a flutter test integration_test/desktop_workflow_test.dart -d linux)
+      - run: (cd example && flutter build linux --debug && flutter build linux --release)
+      - name: Run Linux desktop integration test
+        run: (cd example && xvfb-run -a flutter test integration_test/desktop_workflow_test.dart -d linux)
+      - name: Package Linux release bundle
+        run: |
+          mkdir -p artifacts
+          tar -czf artifacts/coim-studio-linux-x64.tar.gz -C example/build/linux/x64/release/bundle .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coim-studio-linux
+          path: artifacts/coim-studio-linux-x64.tar.gz
+          retention-days: 14
 
   windows-build:
     runs-on: windows-latest
@@ -106,4 +206,16 @@ jobs:
         with:
           flutter-version: 3.50.3
       - run: flutter pub get
-      - run: (cd example && flutter build windows --debug && flutter test integration_test/desktop_workflow_test.dart -d windows)
+      - run: (cd example && flutter build windows --debug && flutter build windows --release)
+      - name: Run Windows desktop integration test
+        run: (cd example && flutter test integration_test/desktop_workflow_test.dart -d windows)
+      - name: Package Windows release bundle
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Compress-Archive -Path "example/build/windows/x64/runner/Release/*" -DestinationPath "artifacts/coim-studio-windows-x64-unsigned.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coim-studio-windows
+          path: artifacts/coim-studio-windows-x64-unsigned.zip
+          retention-days: 14

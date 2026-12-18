@@ -1,0 +1,35 @@
+name: coim_bpmn_modeler
+description: "Headless pure-Dart BPMN 2.0.2 modeler with rules, behaviors, auto-layout, bpmnlint engine, element templates, and token simulation."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_bpmn_modeler
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_bpmn_modeler/
+topics:
+  - bpmn
+  - modeling
+  - auto-layout
+  - workflow
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_bpmn_moddle: ^0.1.0
+  coim_bpmn_viewer_core: ^0.1.0
+  coim_diagram_core: ^0.1.0
+  coim_feel: ^0.1.0
+  collection: ^1.19.1
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0
+  xml: ^7.2.0

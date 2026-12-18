@@ -1,6 +1,6 @@
 # Extensibility Guide
 
-`bpmn-dart` exposes strongly typed public customization contracts through `BpmnModelerController` and `HeadlessBpmnModeler` without requiring any external state management library or importing internal `src/` files. Every snippet below uses verified public APIs tested in [`public_api_integration_examples_test.dart`](../packages/bpmn_flutter/test/public_api_integration_examples_test.dart).
+`coim_flutter_bpmn` exposes strongly typed public customization contracts through `CoimBpmnController` and `HeadlessBpmnModeler` without requiring any external state management library or importing internal `src/` files. Every snippet below uses verified public APIs tested in [`public_api_integration_examples_test.dart`](../packages/coim_flutter_bpmn/test/public_api_integration_examples_test.dart).
 
 ## 1. Custom Element Renderer (`DiagramElementRenderer`)
 
@@ -25,7 +25,7 @@ class HighlightServiceTaskRenderer extends DiagramElementRenderer {
   }
 }
 
-final controller = BpmnModelerController(
+final controller = CoimBpmnController(
   customRenderers: [HighlightServiceTaskRenderer()],
 );
 ```

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 import 'package:file_picker/file_picker.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -8,7 +8,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'collab_demo_views.dart';
+import 'erd_studio_views.dart';
 import 'sample_diagrams.dart';
+
+/// All 7 modes showcased by Coim Studio using only public Coim packages.
+enum CoimStudioMode {
+  bpmnViewer('BPMN Viewer', Icons.visibility_outlined),
+  bpmnEditor('BPMN Editor', Icons.account_tree_outlined),
+  erdViewer('ERD Viewer', Icons.table_view_outlined),
+  erdEditor('ERD Editor', Icons.schema_outlined),
+  collabBpmn('Collab BPMN', Icons.groups_outlined),
+  collabErd('Collab ERD', Icons.hub_outlined),
+  liveMonitor('Live Monitor', Icons.monitor_heart_outlined);
+
+  const CoimStudioMode(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
 
 void main() {
   runApp(const BpmnExampleApp());
@@ -22,13 +39,20 @@ class BpmnExampleApp extends StatefulWidget {
 }
 
 class _BpmnExampleAppState extends State<BpmnExampleApp> {
-  bool _darkMode = false;
+  static const String _envMode = String.fromEnvironment('COIM_INITIAL_MODE');
+  static const bool _envDark = bool.fromEnvironment('COIM_DARK_MODE');
+
+  bool _darkMode = _envDark;
   Locale _locale = const Locale('en');
+  CoimStudioMode _mode = CoimStudioMode.values.firstWhere(
+    (m) => m.name == _envMode,
+    orElse: () => CoimStudioMode.bpmnEditor,
+  );
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'bpmn-dart Reference Studio',
+      title: 'Coim Studio',
       debugShowCheckedModeBanner: false,
       locale: _locale,
       supportedLocales: BpmnLocalizations.supportedLocales,
@@ -51,12 +75,191 @@ class _BpmnExampleAppState extends State<BpmnExampleApp> {
         colorSchemeSeed: const Color(0xFF3B82F6),
         brightness: Brightness.dark,
       ),
-      home: BpmnStudioHome(
+      home: _CoimStudioShell(
+        mode: _mode,
         darkMode: _darkMode,
         locale: _locale,
+        onSelectMode: (next) => setState(() => _mode = next),
         onToggleDarkMode: () => setState(() => _darkMode = !_darkMode),
         onChangeLocale: (next) => setState(() => _locale = next),
       ),
+    );
+  }
+}
+
+class _CoimStudioShell extends StatelessWidget {
+  const _CoimStudioShell({
+    required this.mode,
+    required this.darkMode,
+    required this.locale,
+    required this.onSelectMode,
+    required this.onToggleDarkMode,
+    required this.onChangeLocale,
+  });
+
+  final CoimStudioMode mode;
+  final bool darkMode;
+  final Locale locale;
+  final ValueChanged<CoimStudioMode> onSelectMode;
+  final VoidCallback onToggleDarkMode;
+  final ValueChanged<Locale> onChangeLocale;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = switch (mode) {
+      CoimStudioMode.bpmnEditor => BpmnStudioHome(
+          darkMode: darkMode,
+          locale: locale,
+          onToggleDarkMode: onToggleDarkMode,
+          onChangeLocale: onChangeLocale,
+        ),
+      CoimStudioMode.bpmnViewer => Scaffold(
+          appBar: AppBar(
+            title: const Text('Standalone BPMN Viewer'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: CoimBpmnViewer.xml(
+            sampleBpmnDocuments.first.xml,
+            theme: darkMode ? BpmnThemeData.dark() : BpmnThemeData.light(),
+          ),
+        ),
+      CoimStudioMode.erdViewer => Scaffold(
+          appBar: AppBar(
+            title: const Text('Standalone ERD Viewer'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: ErdViewerStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.erdEditor => Scaffold(
+          appBar: AppBar(
+            title: const Text('Coim ERD Editor'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: ErdEditorStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.collabBpmn => Scaffold(
+          appBar: AppBar(
+            title: const Text('Collaborative BPMN'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: CollabBpmnStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.collabErd => Scaffold(
+          appBar: AppBar(
+            title: const Text('Collaborative ERD'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: CollabErdStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.liveMonitor => Scaffold(
+          appBar: AppBar(
+            title: const Text('Live Read-Only Monitor'),
+            actions: <Widget>[
+              IconButton(
+                tooltip: darkMode ? 'Light theme' : 'Dark theme',
+                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+                onPressed: onToggleDarkMode,
+              ),
+            ],
+          ),
+          body: CollabBpmnStudioPage(darkMode: darkMode, monitorOnly: true),
+        ),
+    };
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= 900) {
+          return Row(
+            children: <Widget>[
+              Material(
+                elevation: 2,
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                child: NavigationRail(
+                  selectedIndex: mode.index,
+                  labelType: NavigationRailLabelType.all,
+                  onDestinationSelected: (i) =>
+                      onSelectMode(CoimStudioMode.values[i]),
+                  destinations: <NavigationRailDestination>[
+                    for (final m in CoimStudioMode.values)
+                      NavigationRailDestination(
+                        icon: Icon(m.icon),
+                        label: Text(
+                          m.label,
+                          style: const TextStyle(fontSize: 10),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: content),
+            ],
+          );
+        }
+
+        // Phone & narrow tablet: scrollable compact bottom mode strip.
+        return Column(
+          children: <Widget>[
+            Expanded(child: content),
+            Material(
+              elevation: 4,
+              color: Theme.of(context).colorScheme.surfaceContainerLow,
+              child: SafeArea(
+                top: false,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  child: Row(
+                    children: <Widget>[
+                      for (final m in CoimStudioMode.values)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: ChoiceChip(
+                            avatar: Icon(m.icon, size: 15),
+                            label: Text(m.label, style: const TextStyle(fontSize: 11)),
+                            selected: m == mode,
+                            showCheckmark: false,
+                            onSelected: (_) => onSelectMode(m),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -112,7 +315,7 @@ class BpmnStudioHome extends StatefulWidget {
 
 class _BpmnStudioHomeState extends State<BpmnStudioHome> {
   SampleBpmnDocument _activeDoc = sampleBpmnDocuments.first;
-  late BpmnModelerController _controller;
+  late CoimBpmnController _controller;
   late String _baselineXml;
 
   bool _viewerMode = false;
@@ -137,7 +340,7 @@ class _BpmnStudioHomeState extends State<BpmnStudioHome> {
     }
   }
 
-  void _configureController(BpmnModelerController ctrl) {
+  void _configureController(CoimBpmnController ctrl) {
     ctrl.registerLintRule(const _ExampleTaskNamingRule());
     ctrl.registerElementTemplatesJson(builtInElementTemplatesJson);
     ctrl.feelContextVariables = const <FeelVariableInfo>[
@@ -166,7 +369,7 @@ class _BpmnStudioHomeState extends State<BpmnStudioHome> {
 
   void _initController(SampleBpmnDocument sample) {
     final theme = widget.darkMode ? BpmnThemeData.dark() : BpmnThemeData.light();
-    final ctrl = BpmnModelerController(
+    final ctrl = CoimBpmnController(
       profile: sample.profile,
       theme: theme,
       readOnly: _viewerMode,
@@ -198,7 +401,7 @@ class _BpmnStudioHomeState extends State<BpmnStudioHome> {
   void _createNewDiagram([String kind = 'process']) {
     _controller.dispose();
     final theme = widget.darkMode ? BpmnThemeData.dark() : BpmnThemeData.light();
-    final ctrl = BpmnModelerController(
+    final ctrl = CoimBpmnController(
       profile: BpmnModdleProfile.standard,
       theme: theme,
       readOnly: _viewerMode,
@@ -673,13 +876,12 @@ class _BpmnStudioHomeState extends State<BpmnStudioHome> {
         ),
       ),
       body: _viewerMode
-          ? BpmnViewer(
+          ? CoimBpmnViewer.xml(
+              _loadedXml,
               key: ValueKey<String>('viewer::$_loadedTitle'),
-              xml: _loadedXml,
-              controller: _controller,
               theme: _controller.theme,
             )
-          : BpmnModeler(
+          : CoimBpmnEditor(
               key: ValueKey<String>('modeler::$_loadedTitle'),
               controller: _controller,
               theme: _controller.theme,

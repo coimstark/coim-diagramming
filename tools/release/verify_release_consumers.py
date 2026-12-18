@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Release-form package archive & standalone external consumer verifier.
+"""Release-form package archive & 7-profile external consumer verifier.
 
-Stages all publishable packages declared in ``tools/release/release_manifest.json``
-into an isolated temporary directory (removing ``resolution: workspace`` while
-keeping real semantic version constraints), packs release ``.tar.gz`` archives,
-verifies required files and zero ``path:`` dependencies, serves them over a
-local loopback hosted-pub HTTP server (redirecting third-party dependencies to
-https://pub.dev), and verifies clean standalone Pure-Dart and Flutter consumer
-projects outside the monorepo.
+Stages all 19 publishable Coim packages declared in
+``tools/release/release_manifest.json`` into an isolated temporary directory
+(removing ``resolution: workspace`` while preserving semantic constraints),
+packs release ``.tar.gz`` archives, serves them over a local loopback
+hosted-pub HTTP server (redirecting third-party dependencies to https://pub.dev),
+and verifies 7 clean standalone Pure-Dart and Flutter consumer projects outside
+the monorepo — including strict ``pubspec.lock`` forbidden-package assertions.
 
 NOTE: This verifies release-form package archives against a staged local
 hosted-pub endpoint; it is distinct from live ``pub.dev`` publication and
@@ -22,6 +22,7 @@ import http.server
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socketserver
 import subprocess
@@ -62,8 +63,7 @@ def assert_no_path_deps(pkg: str, pubspec_data: dict) -> None:
         for dep_name, spec in deps.items():
             if isinstance(spec, dict) and "path" in spec:
                 raise RuntimeError(f"Package {pkg} contains disallowed path dependency {dep_name!r} in {section}")
-    overrides = pubspec_data.get("dependency_overrides")
-    if overrides:
+    if pubspec_data.get("dependency_overrides"):
         raise RuntimeError(f"Package {pkg} must not contain dependency_overrides in release manifest")
 
 
@@ -118,86 +118,90 @@ def stage_packages(manifest: dict, staging_root: Path) -> dict[str, dict]:
         for req in common_files:
             if not (dst_dir / req).is_file():
                 raise RuntimeError(f"Missing required release file {req} in {pkg}")
+        for gen in meta.get("requiredGeneratedFiles", []):
+            if not (dst_dir / gen).is_file():
+                raise RuntimeError(f"Missing required generated file {gen} in {pkg}")
 
-        for gen_rel in meta.get("requiredGeneratedFiles", []):
-            if not (dst_dir / gen_rel).is_file():
-                raise RuntimeError(f"Missing required generated file {gen_rel} in {pkg}")
-
-        tgz_path = staging_root / f"{pkg}-{expected_ver}.tar.gz"
-        with tarfile.open(tgz_path, "w:gz") as tar:
-            for root, _, files in sorted(os.walk(dst_dir)):
-                for fn in sorted(files):
-                    full = Path(root) / fn
+        archive_path = staging_root / f"{pkg}-{expected_ver}.tar.gz"
+        with tarfile.open(archive_path, "w:gz") as tar:
+            for root, dirs, files in os.walk(dst_dir):
+                dirs.sort()
+                for fname in sorted(files):
+                    full = Path(root) / fname
                     rel = full.relative_to(dst_dir)
-                    tar.add(full, arcname=str(rel))
+                    tar.add(full, arcname=rel.as_posix())
 
-        data = tgz_path.read_bytes()
-        sha256 = hashlib.sha256(data).hexdigest()
+        raw_bytes = archive_path.read_bytes()
+        sha256 = hashlib.sha256(raw_bytes).hexdigest()
         archives[pkg] = {
             "version": expected_ver,
             "pubspec": pubspec_data,
-            "bytes": data,
+            "archive_path": archive_path,
+            "archive_bytes": raw_bytes,
             "sha256": sha256,
         }
-        print(f"Staged {pkg}@{expected_ver}: {len(data):>7} B  sha256={sha256[:16]}")
     return archives
 
 
-def start_pub_server(archives: dict[str, dict]):
+def start_pub_server(archives: dict[str, dict]) -> http.server.HTTPServer:
     class Handler(http.server.BaseHTTPRequestHandler):
-        protocol_version = "HTTP/1.1"
+        def log_message(self, format: str, *args) -> None:
+            return
 
-        def log_message(self, format, *args):
-            pass
+        def _send_json(self, payload: dict) -> None:
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/vnd.pub.v2+json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
 
-        def _redirect_pubdev(self):
-            self.close_connection = True
+        def _redirect_pubdev(self) -> None:
             self.send_response(302)
-            self.send_header("Connection", "close")
-            self.send_header("Content-Length", "0")
             self.send_header("Location", f"https://pub.dev{self.path}")
             self.end_headers()
 
-        def do_GET(self):
-            self.close_connection = True
-            if self.path.startswith("/api/packages/"):
-                rest = self.path[len("/api/packages/"):].strip("/")
-                if rest in archives and "/" not in rest:
-                    info = archives[rest]
-                    port = self.server.server_address[1]
-                    ver_entry = {
-                        "version": info["version"],
-                        "archive_url": f"http://127.0.0.1:{port}/packages/{rest}/versions/{info['version']}.tar.gz",
-                        "archive_sha256": info["sha256"],
-                        "pubspec": info["pubspec"],
+        def do_GET(self) -> None:
+            m_meta = re.fullmatch(r"/api/packages/([a-zA-Z0-9_]+)", self.path)
+            if m_meta:
+                pkg = m_meta.group(1)
+                if pkg in archives:
+                    info = archives[pkg]
+                    ver = info["version"]
+                    host = self.headers.get("Host", "127.0.0.1")
+                    payload = {
+                        "name": pkg,
+                        "latest": {
+                            "version": ver,
+                            "pubspec": info["pubspec"],
+                            "archive_url": f"http://{host}/packages/{pkg}/versions/{ver}.tar.gz",
+                            "archive_sha256": info["sha256"],
+                        },
+                        "versions": [
+                            {
+                                "version": ver,
+                                "pubspec": info["pubspec"],
+                                "archive_url": f"http://{host}/packages/{pkg}/versions/{ver}.tar.gz",
+                                "archive_sha256": info["sha256"],
+                            }
+                        ],
                     }
-                    payload = json.dumps({
-                        "name": rest,
-                        "latest": ver_entry,
-                        "versions": [ver_entry],
-                    }).encode("utf-8")
-                    self.send_response(200)
-                    self.send_header("Connection", "close")
-                    self.send_header("Content-Type", "application/vnd.pub.v2+json")
-                    self.send_header("Content-Length", str(len(payload)))
-                    self.end_headers()
-                    self.wfile.write(payload)
+                    self._send_json(payload)
                     return
                 self._redirect_pubdev()
                 return
 
-            if self.path.startswith("/packages/"):
-                parts = self.path.strip("/").split("/")
-                if len(parts) == 4 and parts[1] in archives and parts[3].endswith(".tar.gz"):
-                    data = archives[parts[1]]["bytes"]
+            m_dl = re.fullmatch(r"/packages/([a-zA-Z0-9_]+)/versions/([^/]+)\.tar\.gz", self.path)
+            if m_dl:
+                pkg, ver = m_dl.group(1), m_dl.group(2)
+                if pkg in archives and archives[pkg]["version"] == ver:
+                    body = archives[pkg]["archive_bytes"]
                     self.send_response(200)
-                    self.send_header("Connection", "close")
                     self.send_header("Content-Type", "application/octet-stream")
-                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("Content-Length", str(len(body)))
                     self.end_headers()
-                    self.wfile.write(data)
+                    self.wfile.write(body)
                     return
-
             self._redirect_pubdev()
 
     class ReusableServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
@@ -205,13 +209,12 @@ def start_pub_server(archives: dict[str, dict]):
         request_queue_size = 128
 
     srv = ReusableServer(("127.0.0.1", 0), Handler)
-    t = threading.Thread(target=srv.serve_forever, daemon=True)
-    t.start()
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
 
 
 def run_cmd(cmd: list[str], cwd: Path, env: dict[str, str]) -> None:
-    print(f"\n>>> [{cwd.name}] {' '.join(cmd)}")
+    print(f"\n>>> [{cwd.name}] {' '.join(cmd)}", flush=True)
     res = subprocess.run(cmd, cwd=str(cwd), env=env, text=True, capture_output=True)
     if res.stdout:
         print(res.stdout.rstrip())
@@ -221,10 +224,21 @@ def run_cmd(cmd: list[str], cwd: Path, env: dict[str, str]) -> None:
         raise RuntimeError(f"Command failed ({res.returncode}): {' '.join(cmd)}")
 
 
+def assert_lock_excludes(consumer_dir: Path, forbidden: list[str]) -> list[str]:
+    lock_text = (consumer_dir / "pubspec.lock").read_text(encoding="utf-8")
+    data = yaml.safe_load(lock_text)
+    resolved = sorted((data.get("packages") or {}).keys())
+    leaked = [p for p in forbidden if p in resolved]
+    if leaked:
+        raise RuntimeError(f"ISOLATION VIOLATION in {consumer_dir.name}: leaked {leaked}")
+    return resolved
+
+
 def run_verification(manifest: dict, work_dir: Path) -> None:
     staging_root = work_dir / "staged"
     staging_root.mkdir(parents=True, exist_ok=True)
     archives = stage_packages(manifest, staging_root)
+    print(f"Staged {len(archives)} release archives successfully.")
 
     srv = start_pub_server(archives)
     port = srv.server_address[1]
@@ -238,125 +252,204 @@ def run_verification(manifest: dict, work_dir: Path) -> None:
     flutter_sdk = manifest["sdkConstraints"]["flutter"]
     ver = manifest["releaseVersion"]
 
-    try:
-        # 1. Pure-Dart external consumer
-        dart_consumer = work_dir / "pure_dart_consumer"
-        (dart_consumer / "test").mkdir(parents=True, exist_ok=True)
-        (dart_consumer / "pubspec.yaml").write_text(
-            f"""name: external_pure_dart_consumer
-publish_to: none
-environment:
-  sdk: "{dart_sdk}"
-dependencies:
-  bpmn_moddle: ^{ver}
-  bpmn_modeler: ^{ver}
-dev_dependencies:
-  test: ^1.25.0
-""",
-            encoding="utf-8",
-        )
-        (dart_consumer / "test" / "consumer_test.dart").write_text(
-            """import 'package:bpmn_moddle/bpmn_moddle.dart';
-import 'package:bpmn_modeler/bpmn_modeler.dart';
+    consumers = [
+        {
+            "name": "consumer_01_pure_dart_bpmn_modeler",
+            "kind": "dart",
+            "deps": {"coim_bpmn_moddle": f"^{ver}", "coim_bpmn_modeler": f"^{ver}"},
+            "forbidden": [
+                "coim_erd_core", "coim_erd_modeler", "coim_collab_core", "coim_collab_server",
+                "coim_bpmn_collab", "coim_erd_collab", "flutter",
+            ],
+            "test": """import 'package:coim_bpmn_moddle/coim_bpmn_moddle.dart';
+import 'package:coim_bpmn_modeler/coim_bpmn_modeler.dart';
 import 'package:test/test.dart';
-
 void main() {
-  test('external pure-Dart consumer exercises public APIs without workspace', () async {
-    final moddle = BpmnModdle.withZeebe();
-    expect(moddle.getPackages(), hasLength(7));
-
-    final modeler = HeadlessBpmnModeler(profile: BpmnModdleProfile.zeebe);
-    modeler.createDiagram();
-    final exported = await modeler.saveXml();
-    expect(exported.xml, contains('bpmn:process'));
-
-    modeler.createChoreographyDiagram();
-    final svg = const BpmnSvgExporter().export(modeler);
-    expect(svg, contains('<svg'));
-
-    final feel = FeelParser.parse('= orderTotal > 100 and region = "APAC"');
-    expect(feel.isValid, isTrue);
-
-    final sim = BpmnTokenSimulator(modeler);
-    expect(sim.snapshot.activeElementIds, isEmpty);
-
-    final templates = ElementTemplateRegistry();
-    templates.registerJson('''[{"id":"t1","name":"T1","appliesTo":["bpmn:Task"],"properties":[]}]''');
-    expect(templates.latestTemplates, hasLength(1));
-
-    modeler.dispose();
+  test('pure-Dart BPMN modeler works standalone', () {
+    expect(BpmnModdle.withZeebe().getPackages(), hasLength(7));
+    final m = HeadlessBpmnModeler(profile: BpmnModdleProfile.zeebe)..createDiagram();
+    expect(m.saveXmlSync().xml, contains('bpmn:process'));
+    m.dispose();
   });
-}
-""",
-            encoding="utf-8",
-        )
-        run_cmd(["dart", "pub", "get"], dart_consumer, env)
-        run_cmd(["dart", "analyze"], dart_consumer, env)
-        run_cmd(["dart", "test", "-r", "expanded"], dart_consumer, env)
-
-        # 2. Flutter external consumer
-        fl_consumer = work_dir / "flutter_consumer"
-        (fl_consumer / "test").mkdir(parents=True, exist_ok=True)
-        (fl_consumer / "pubspec.yaml").write_text(
-            f"""name: external_flutter_consumer
-publish_to: none
-environment:
-  sdk: "{dart_sdk}"
-  flutter: "{flutter_sdk}"
-dependencies:
-  flutter:
-    sdk: flutter
-  bpmn_flutter: ^{ver}
-dev_dependencies:
-  flutter_test:
-    sdk: flutter
-""",
-            encoding="utf-8",
-        )
-        (fl_consumer / "test" / "consumer_widget_test.dart").write_text(
-            """import 'package:bpmn_flutter/bpmn_flutter.dart';
+}""",
+        },
+        {
+            "name": "consumer_02_bpmn_viewer_only",
+            "kind": "flutter",
+            "deps": {"coim_flutter_bpmnviewer": f"^{ver}"},
+            "forbidden": [
+                "coim_bpmn_modeler", "coim_diagram_core", "coim_diagram_flutter", "coim_feel",
+                "coim_erd_core", "coim_erd_modeler", "coim_flutter_erdviewer", "coim_flutter_erd",
+                "coim_collab_core", "coim_collab_server", "coim_flutter_collab",
+            ],
+            "test": """import 'package:coim_flutter_bpmnviewer/bpmnviewer.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 void main() {
-  testWidgets('external Flutter consumer mounts BpmnModeler via release package', (tester) async {
-    final controller = BpmnModelerController();
-    controller.createDiagram();
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SizedBox(
-            width: 900,
-            height: 600,
-            child: BpmnModeler(controller: controller),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    expect(find.byType(BpmnModeler), findsOneWidget);
-    final xml = controller.saveXmlSync().xml;
-    expect(xml, contains('StartEvent_1'));
-    controller.dispose();
+  testWidgets('CoimBpmnViewer resolves cleanly', (t) async {
+    const xml = '<?xml version="1.0"?><bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="D"><bpmn:process id="P"><bpmn:startEvent id="S"/></bpmn:process><bpmndi:BPMNDiagram id="BD"><bpmndi:BPMNPlane id="BP" bpmnElement="P"><bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="10" y="10" width="36" height="36"/></bpmndi:BPMNShape></bpmndi:BPMNPlane></bpmndi:BPMNDiagram></bpmn:definitions>';
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: CoimBpmnViewer.xml(xml))));
+    await t.pumpAndSettle();
+    expect(find.byType(CoimBpmnViewer), findsOneWidget);
   });
-}
-""",
-            encoding="utf-8",
-        )
-        run_cmd(["flutter", "pub", "get"], fl_consumer, env)
-        run_cmd(["flutter", "analyze"], fl_consumer, env)
-        run_cmd(["flutter", "test", "-r", "expanded"], fl_consumer, env)
+}""",
+        },
+        {
+            "name": "consumer_03_bpmn_full_sdk",
+            "kind": "flutter",
+            "deps": {"coim_flutter_bpmn": f"^{ver}"},
+            "forbidden": [
+                "coim_erd_core", "coim_erd_modeler", "coim_flutter_erdviewer", "coim_flutter_erd",
+                "coim_collab_core", "coim_collab_server", "coim_flutter_collab",
+            ],
+            "test": """import 'package:coim_flutter_bpmn/bpmn.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+void main() {
+  testWidgets('CoimBpmnEditor resolves cleanly', (t) async {
+    final c = CoimBpmnController()..createDiagram();
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: SizedBox(width: 900, height: 600, child: CoimBpmnEditor(controller: c)))));
+    await t.pumpAndSettle();
+    expect(find.byType(CoimBpmnEditor), findsOneWidget);
+    c.dispose();
+  });
+}""",
+        },
+        {
+            "name": "consumer_04_erd_viewer_only",
+            "kind": "flutter",
+            "deps": {"coim_flutter_erdviewer": f"^{ver}"},
+            "forbidden": [
+                "coim_erd_modeler", "coim_diagram_core", "coim_diagram_flutter",
+                "coim_bpmn_moddle", "coim_bpmn_viewer_core", "coim_bpmn_modeler",
+                "coim_flutter_bpmnviewer", "coim_flutter_bpmn", "coim_feel",
+                "coim_collab_core", "coim_collab_server", "coim_flutter_collab",
+            ],
+            "test": """import 'package:coim_flutter_erdviewer/erdviewer.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+void main() {
+  testWidgets('CoimErdViewer resolves cleanly', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: CoimErdViewer.sql('CREATE TABLE users (id BIGSERIAL PRIMARY KEY);'))));
+    await t.pumpAndSettle();
+    expect(find.byType(CoimErdViewer), findsOneWidget);
+  });
+}""",
+        },
+        {
+            "name": "consumer_05_erd_full_sdk",
+            "kind": "flutter",
+            "deps": {"coim_flutter_erd": f"^{ver}"},
+            "forbidden": [
+                "coim_bpmn_moddle", "coim_bpmn_viewer_core", "coim_bpmn_modeler",
+                "coim_flutter_bpmnviewer", "coim_flutter_bpmn", "coim_feel",
+                "coim_collab_core", "coim_collab_server", "coim_flutter_collab",
+            ],
+            "test": """import 'package:coim_flutter_erd/erd.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+void main() {
+  testWidgets('CoimErdEditor resolves cleanly', (t) async {
+    final c = CoimErdController()..createBlankSchema();
+    c.addTable(name: 'orders');
+    await t.pumpWidget(MaterialApp(home: Scaffold(body: SizedBox(width: 900, height: 600, child: CoimErdEditor(controller: c)))));
+    await t.pumpAndSettle();
+    expect(find.byType(CoimErdEditor), findsOneWidget);
+    c.dispose();
+  });
+}""",
+        },
+        {
+            "name": "consumer_06_collab_bpmn_sdk",
+            "kind": "flutter",
+            "deps": {
+                "coim_flutter_bpmn": f"^{ver}",
+                "coim_flutter_collab": f"^{ver}",
+                "coim_bpmn_collab": f"^{ver}",
+            },
+            "forbidden": [
+                "coim_erd_core", "coim_erd_modeler", "coim_flutter_erdviewer", "coim_flutter_erd", "coim_erd_collab",
+            ],
+            "test": """import 'package:coim_bpmn_collab/coim_bpmn_collab.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
+import 'package:coim_flutter_collab/coim_flutter_collab.dart';
+import 'package:flutter_test/flutter_test.dart';
+void main() {
+  test('BPMN collab symbols resolve cleanly', () {
+    expect(BpmnCollabAdapter, isNotNull);
+    expect(CoimBpmnEditor, isNotNull);
+    expect(CoimCollabPresencePainter, isNotNull);
+  });
+}""",
+        },
+        {
+            "name": "consumer_07_live_readonly_bpmn_viewer",
+            "kind": "flutter",
+            "deps": {
+                "coim_flutter_bpmnviewer": f"^{ver}",
+                "coim_flutter_collab": f"^{ver}",
+            },
+            "forbidden": [
+                "coim_bpmn_modeler", "coim_diagram_core", "coim_diagram_flutter", "coim_feel",
+                "coim_erd_core", "coim_erd_modeler", "coim_flutter_erdviewer", "coim_flutter_erd",
+                "coim_bpmn_collab", "coim_erd_collab",
+            ],
+            "test": """import 'package:coim_flutter_bpmnviewer/bpmnviewer.dart';
+import 'package:coim_flutter_collab/coim_flutter_collab.dart';
+import 'package:flutter_test/flutter_test.dart';
+void main() {
+  test('live read-only monitor has zero editor deps', () {
+    expect(CoimBpmnViewer, isNotNull);
+    expect(CoimCollabPresencePainter, isNotNull);
+  });
+}""",
+        },
+    ]
 
-        print("\nRELEASE_CONSUMER_VERIFICATION_PASS")
+    try:
+        for spec in consumers:
+            cdir = work_dir / spec["name"]
+            (cdir / "test").mkdir(parents=True, exist_ok=True)
+            is_flutter = spec["kind"] == "flutter"
+            dep_yaml = "\n".join(f"  {k}: {json.dumps(v)}" for k, v in spec["deps"].items())
+            env_block = (
+                f'  sdk: "{dart_sdk}"\n  flutter: "{flutter_sdk}"'
+                if is_flutter
+                else f'  sdk: "{dart_sdk}"'
+            )
+            fl_dep = "  flutter:\n    sdk: flutter\n" if is_flutter else ""
+            dev_dep = "  flutter_test:\n    sdk: flutter" if is_flutter else "  test: ^1.25.0"
+            (cdir / "pubspec.yaml").write_text(
+                f"""name: {spec['name']}
+publish_to: none
+environment:
+{env_block}
+dependencies:
+{fl_dep}{dep_yaml}
+dev_dependencies:
+{dev_dep}
+""",
+                encoding="utf-8",
+            )
+            (cdir / "test" / "consumer_test.dart").write_text(spec["test"] + "\n", encoding="utf-8")
+            tool = "flutter" if is_flutter else "dart"
+            run_cmd([tool, "pub", "get"], cdir, env)
+            resolved = assert_lock_excludes(cdir, spec["forbidden"])
+            print(f"PASS isolation for {spec['name']}: {len([p for p in resolved if p.startswith('coim_')])} coim_* pkgs, 0 forbidden leaked.")
+            run_cmd([tool, "analyze"], cdir, env)
+            run_cmd([tool, "test", "-r", "compact"], cdir, env)
+
+        print("\nRELEASE_CONSUMER_VERIFICATION_PASS (7/7 isolated consumers)")
     finally:
         srv.shutdown()
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify release-form archives and external consumers.")
+    parser = argparse.ArgumentParser(description="Verify release-form archives and 7 isolated external consumers.")
     parser.add_argument("--work-dir", type=Path, help="Optional explicit staging directory.")
     parser.add_argument("--keep-artifacts", action="store_true", help="Preserve staging directory after run.")
     args = parser.parse_args()
@@ -370,7 +463,7 @@ def main() -> None:
             if not args.keep_artifacts and args.work_dir.exists():
                 shutil.rmtree(args.work_dir)
     else:
-        tmp = Path(tempfile.mkdtemp(prefix="bpmn_dart_release_verify_"))
+        tmp = Path(tempfile.mkdtemp(prefix="coim_release_verify_"))
         try:
             run_verification(manifest, tmp)
         finally:

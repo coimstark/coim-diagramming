@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="408" viewBox="56 36 528 408">
+  <rect x="56" y="36" width="528" height="408" fill="#f8fafc"/>
+  <defs>
+    <marker id="sequenceflow-end" viewBox="0 0 20 20" refX="11" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 5 L 11 10 L 1 15 Z" fill="#1e293b" stroke="#1e293b" stroke-width="1"/></marker>
+    <marker id="conditional-flow-start" viewBox="0 0 20 20" refX="-1" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 0 10 L 8 6 L 16 10 L 8 14 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/></marker>
+    <marker id="conditional-default-flow-slash" viewBox="0 0 20 20" refX="0" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 6 4 L 10 16" stroke="#1e293b" stroke-width="1.5" fill="none"/></marker>
+    <marker id="messageflow-start" viewBox="0 0 20 20" refX="6" refY="6" markerWidth="20" markerHeight="20" orient="auto"><circle cx="6" cy="6" r="3.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/></marker>
+    <marker id="messageflow-end" viewBox="0 0 20 20" refX="8.5" refY="5" markerWidth="20" markerHeight="20" orient="auto"><path d="m 1 5 l 0 -3 l 7 3 l -7 3 z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/></marker>
+    <marker id="association-start" viewBox="0 0 20 20" refX="1" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 11 5 L 1 10 L 11 15" fill="none" stroke="#1e293b" stroke-width="1.5"/></marker>
+    <marker id="association-end" viewBox="0 0 20 20" refX="11" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 5 L 11 10 L 1 15" fill="none" stroke="#1e293b" stroke-width="1.5"/></marker>
+  </defs>
+  <g class="bpmn-layer-containers">
+    <g data-element-id="Part_Portal" transform="translate(80 60)">
+      <rect x="0" y="0" width="460" height="80" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="230" y="40" text-anchor="middle" dominant-baseline="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="12">Customer Portal</text>
+    </g>
+    <g data-element-id="Part_Erp" transform="translate(80 340)">
+      <rect x="0" y="0" width="220" height="80" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="110" y="40" text-anchor="middle" dominant-baseline="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="12">ERP Backend</text>
+    </g>
+    <g data-element-id="Part_Pay" transform="translate(340 340)">
+      <rect x="0" y="0" width="220" height="80" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="110" y="40" text-anchor="middle" dominant-baseline="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="12">Payment Gateway</text>
+    </g>
+  </g>
+  <g class="bpmn-layer-shapes">
+    <g data-element-id="Conv_Order" transform="translate(160 210)">
+      <polygon points="12,0 36,0 48,21 36,42 12,42 0,21" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    </g>
+    <g data-element-id="SubConv_Settle" transform="translate(390 210)">
+      <polygon points="12,0 36,0 48,21 36,42 12,42 0,21" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+      <rect x="19" y="30" width="10" height="10" fill="none" stroke="#1e293b" stroke-width="1"/>
+      <path d="M 24 32 L 24 38 M 21 35 L 27 35" fill="none" stroke="#1e293b" stroke-width="1.2"/>
+    </g>
+  </g>
+  <g class="bpmn-layer-connections">
+    <g data-element-id="Link_1"><polyline points="184,140 184,210" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="184,140 184,210" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g data-element-id="Link_2"><polyline points="184,252 184,340" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="184,252 184,340" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g data-element-id="Link_3"><polyline points="280,340 402,252" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="280,340 402,252" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g data-element-id="Link_4"><polyline points="426,252 426,340" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="426,252 426,340" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+  <g class="bpmn-layer-boundaries">
+  </g>
+  <g class="bpmn-layer-labels">
+    <text data-element-id="Conv_Order_label" x="184" y="254.8" text-anchor="middle" dominant-baseline="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="12"><tspan x="184" dy="0">Order</tspan><tspan x="184" dy="14.4">Placement</tspan></text>
+    <text data-element-id="SubConv_Settle_label" x="414" y="254.8" text-anchor="middle" dominant-baseline="middle" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="12"><tspan x="414" dy="0">Settlement</tspan><tspan x="414" dy="14.4">Flow</tspan></text>
+  </g>
+</svg>

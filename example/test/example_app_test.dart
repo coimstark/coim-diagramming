@@ -1,6 +1,6 @@
 import 'package:bpmn_example/main.dart';
 import 'package:bpmn_example/sample_diagrams.dart';
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,18 +23,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(sampleBpmnDocuments.first.title), findsOneWidget);
-      expect(find.byType(BpmnModeler), findsOneWidget);
+      expect(find.byType(CoimBpmnEditor), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
 
     // Switch to Viewer mode and back
     await tester.tap(find.byTooltip('Switch to Viewer'));
     await tester.pumpAndSettle();
-    expect(find.byType(BpmnViewer), findsOneWidget);
+    expect(find.byType(CoimBpmnViewer), findsOneWidget);
 
     await tester.tap(find.byTooltip('Switch to Modeler'));
     await tester.pumpAndSettle();
-    expect(find.byType(BpmnModeler), findsOneWidget);
+    expect(find.byType(CoimBpmnEditor), findsOneWidget);
 
     // Toggle status visualization, diff overlay, & dark mode
     await tester.tap(find.byTooltip('Process Status Visualization'));
@@ -45,9 +45,9 @@ void main() {
 
     await tester.tap(find.byTooltip('Dark theme'));
     await tester.pumpAndSettle();
-    final modelerWidget = tester.widget<BpmnModeler>(find.byType(BpmnModeler));
+    final modelerWidget = tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor));
     expect(
-      modelerWidget.controller.theme.diagramTheme.backgroundColor,
+      modelerWidget.controller!.theme.diagramTheme.backgroundColor,
       BpmnThemeData.dark().diagramTheme.backgroundColor,
     );
 
@@ -154,13 +154,13 @@ void main() {
     );
     await tester.tap(tplSample);
     await tester.pumpAndSettle();
-    final ctrl = tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+    final ctrl = tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
     final connectorTask = ctrl.modeler.elementRegistry.get('Task_Connector')!;
     ctrl.modeler.selection.select(connectorTask);
     await tester.pumpAndSettle();
     expect(find.text('HTTP REST Connector'), findsOneWidget);
     expect(find.text('Endpoint URL'), findsOneWidget);
-    expect(ctrl.feelContextVariables.any((v) => v.name == 'orderTotal'), isTrue);
+    expect(ctrl.feelContextVariables.any((FeelVariableInfo v) => v.name == 'orderTotal'), isTrue);
 
     // Verify Paste XML dialog handles malformed XML cleanly & imports valid XML
     await tester.tap(find.byIcon(Icons.menu));

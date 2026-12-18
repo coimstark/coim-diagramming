@@ -1,51 +1,50 @@
-# AGENTS.md — `bpmn-dart` Engineering Guide
+# AGENTS.md — Coim Native Diagramming Ecosystem Guide
 
 ## Overview
 
-`bpmn-dart` is a native Dart & Flutter BPMN 2.0.2 SDK modeled on the `bpmn-io`
-ecosystem (`bpmn-js`, `diagram-js`, `bpmn-moddle`, `moddle`, `moddle-xml`,
-`bpmn-auto-layout`, `bpmnlint`, `bpmn-js-token-simulation`, `bpmn-js-differ`,
-`bpmn-js-properties-panel`).
+**Coim** is a modular, pay-for-what-you-use native Dart & Flutter diagramming
+ecosystem (zero WebView, zero embedded browser, zero JS runtime in production).
+It preserves the complete `bpmn-dart` BPMN 2.0.2 SDK (`baseline-bpmn-dart-v0.1.0`)
+while adding viewer-first public packages, a full native ERD domain, and an
+optional pure-Dart + Flutter live collaboration stack.
 
-Zero WebView, zero embedded browser, zero JS runtime in production.
+## Public Consumer Packages
 
-## Workspace Packages (Dart 3.14 Pub Workspace)
+Each domain publishes exactly two public Flutter packages (no separate modeler
+package); the full domain SDK re-exports its viewer:
 
-- `packages/diagram_core` — Pure Dart diagram engine (graph, commands, undo/redo, rules, events, geometry, routing, spatial index).
-- `packages/bpmn_moddle` — Pure Dart BPMN 2.0.2 + DI + vendor extensions metamodel and streaming XML reader/writer.
-- `packages/bpmn_modeler` — Pure Dart BPMN modeling engine (rules, updater, behaviors, auto-layout, differ, linter, token simulator).
-- `packages/diagram_flutter` — Flutter Canvas/CustomPainter diagram renderer, viewport, hit testing, desktop/tablet/mobile interactions.
-- `packages/bpmn_flutter` — Public Flutter BPMN Viewer/Modeler widgets, palette, context pad, properties editor, minimap, simulation UI.
-- `tools/codegen` — Deterministic Dart code generator from upstream moddle JSON descriptors.
-- `tools/upstream` — Upstream repo cloning, pinning (`upstream/manifest.json`), and source audit scripts.
-- `tools/differential` — Node.js/Dart differential test oracle comparing native Dart behavior against pinned upstream JS packages (dev/test only).
-- `benchmarks` — Reproducible performance benchmark suite.
-- `example` — Reference Flutter application consuming `bpmn_flutter` public APIs.
+- `coim_flutter_bpmnviewer` (`import 'package:coim_flutter_bpmnviewer/bpmnviewer.dart';`)
+- `coim_flutter_bpmn` (`import 'package:coim_flutter_bpmn/bpmn.dart';`)
+- `coim_flutter_erdviewer` (`import 'package:coim_flutter_erdviewer/erdviewer.dart';`)
+- `coim_flutter_erd` (`import 'package:coim_flutter_erd/erd.dart';`)
+
+Future convention (not yet implemented): `coim_flutter_{dmn,cmmn,uml,flowchart,mindmap,workflow}` + `*viewer`.
+
+## 19 Workspace Packages (4-Tier Acyclic Topology)
+
+- **Tier 1 (leaf pure Dart):** `coim_diagram_scene`, `coim_bpmn_moddle`, `coim_feel`
+- **Tier 2:** `coim_diagram_core`, `coim_diagram_flutter_viewer`, `coim_bpmn_viewer_core`, `coim_erd_core`, `coim_collab_core`
+- **Tier 3:** `coim_diagram_flutter`, `coim_bpmn_modeler`, `coim_erd_modeler`, `coim_flutter_bpmnviewer`, `coim_flutter_erdviewer`, `coim_collab_server`, `coim_flutter_collab`
+- **Tier 4:** `coim_flutter_bpmn`, `coim_flutter_erd`, `coim_bpmn_collab`, `coim_erd_collab`
 
 ## Common Commands
 
 ```bash
-# Resolve Pub workspace dependencies
 flutter pub get
-
-# Sync / checkout pinned upstream repos (for audit or differential tests)
-node tools/upstream/sync.mjs --checkout
-node tools/upstream/audit.mjs
-
-# Regenerate typed moddle models deterministically
-dart run tools/codegen/bin/generate_moddle.dart
-
-# Static analysis & tests
-dart analyze
-dart test packages/bpmn_moddle
-
-# Differential verification against pinned bpmn-moddle
-node tools/differential/compare_moddle.mjs
+dart run tools/codegen/bin/verify_codegen.dart
+python3 tools/benchmarks/measure_footprint.py
+dart run benchmarks/bin/run_ecosystem_benchmarks.dart
+python3 tools/release/verify_release_consumers.py
+python3 tools/release/verify_repo_reproducibility.py
+node tools/differential/compare_moddle.mjs --verify-oracle
 ```
 
 ## Non-Negotiables
 
-1. Pure Dart packages (`diagram_core`, `bpmn_moddle`, `bpmn_modeler`) must never import `package:flutter`.
-2. Generated files (`*.g.dart`) must remain deterministic (re-running codegen produces zero diff) and be committed to the repo.
-3. Preserve unknown XML namespaces, attributes, and `ExtensionElements` (`ModdleAnyElement`) cleanly across XML round-trips.
-4. Respect upstream licenses and attribution (`THIRD_PARTY_NOTICES.md`).
+1. Pure-Dart packages must never import `package:flutter`, `dart:ui`, `dart:html`, `dart:js`, or `dart:ffi`.
+2. Generic foundation (`coim_diagram_scene`, `coim_diagram_core`, `coim_diagram_flutter_viewer`, `coim_diagram_flutter`) must never import `coim_bpmn_*`, `coim_erd_*`, `coim_feel`, or `coim_collab_*`.
+3. ERD packages must never import `coim_bpmn_*` or `coim_feel`.
+4. Viewer packages must never depend on editors, `coim_diagram_core`, `coim_diagram_flutter`, `coim_feel`, simulation, templates, or collaboration.
+5. Collaboration foundation (`coim_collab_core`, `coim_collab_server`, `coim_flutter_collab`) must never import domain packages or editing engines.
+6. Generated files (`*.g.dart`) must remain SHA-256 deterministic and committed.
+7. Do NOT publish externally to `pub.dev` or push Git remotes without explicit owner authorization.

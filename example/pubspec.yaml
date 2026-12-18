@@ -1,15 +1,23 @@
 name: bpmn_example
-description: Reference Flutter application demonstrating bpmn_flutter capabilities.
+description: Coim Studio reference Flutter application demonstrating BPMN viewer/editor, ERD viewer/editor, and live collaboration across smartphone, tablet, and desktop.
 version: 1.0.0+1
 publish_to: none
 resolution: workspace
 
 environment:
   sdk: ^3.14.0
-  flutter: ">=3.38.0"
+  flutter: ">=3.50.0"
 
 dependencies:
-  bpmn_flutter: ^0.1.0
+  coim_bpmn_collab: ^0.1.0
+  coim_collab_core: ^0.1.0
+  coim_collab_server: ^0.1.0
+  coim_erd_collab: ^0.1.0
+  coim_flutter_bpmn: ^0.1.0
+  coim_flutter_bpmnviewer: ^0.1.0
+  coim_flutter_collab: ^0.1.0
+  coim_flutter_erd: ^0.1.0
+  coim_flutter_erdviewer: ^0.1.0
   file_picker: ^13.6.3
   flutter:
     sdk: flutter

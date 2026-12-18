@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Used only by Coim Studio's optional live collaboration demo modes. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="bpmn_example"
         android:name="${applicationName}"

@@ -5,11 +5,25 @@ environment:
   sdk: ^3.14.0
 
 workspace:
-  - packages/diagram_core
-  - packages/bpmn_moddle
-  - packages/bpmn_modeler
-  - packages/diagram_flutter
-  - packages/bpmn_flutter
+  - packages/coim_diagram_scene
+  - packages/coim_diagram_core
+  - packages/coim_diagram_flutter_viewer
+  - packages/coim_diagram_flutter
+  - packages/coim_bpmn_moddle
+  - packages/coim_feel
+  - packages/coim_bpmn_viewer_core
+  - packages/coim_bpmn_modeler
+  - packages/coim_flutter_bpmnviewer
+  - packages/coim_flutter_bpmn
+  - packages/coim_erd_core
+  - packages/coim_erd_modeler
+  - packages/coim_flutter_erdviewer
+  - packages/coim_flutter_erd
+  - packages/coim_collab_core
+  - packages/coim_collab_server
+  - packages/coim_bpmn_collab
+  - packages/coim_erd_collab
+  - packages/coim_flutter_collab
   - tools/codegen
   - benchmarks
   - example

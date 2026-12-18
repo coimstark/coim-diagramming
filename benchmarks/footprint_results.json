@@ -1,0 +1,145 @@
+{
+  "platform": "macos-arm64",
+  "mode": "release",
+  "resolution": "staged-local-hosted-pub (zero dependency_overrides, zero path deps)",
+  "results": [
+    {
+      "name": "app_01_empty_baseline",
+      "totalPackages": 8,
+      "coimPackages": [],
+      "coimPackageCount": 0,
+      "forbiddenVerifiedAbsent": 4,
+      "appFrameworkBytes": 6330736,
+      "appFrameworkDeltaBytes": 0,
+      "appFrameworkDeltaKb": 0.0,
+      "appBundleBytes": 37877104,
+      "buildSeconds": 31.16
+    },
+    {
+      "name": "app_02_bpmn_viewer_only",
+      "totalPackages": 15,
+      "coimPackages": [
+        "coim_bpmn_moddle",
+        "coim_bpmn_viewer_core",
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_flutter_bpmnviewer"
+      ],
+      "coimPackageCount": 5,
+      "forbiddenVerifiedAbsent": 13,
+      "appFrameworkBytes": 11381840,
+      "appFrameworkDeltaBytes": 5051104,
+      "appFrameworkDeltaKb": 4932.7,
+      "appBundleBytes": 42929203,
+      "buildSeconds": 36.19
+    },
+    {
+      "name": "app_03_bpmn_full_sdk",
+      "totalPackages": 20,
+      "coimPackages": [
+        "coim_bpmn_moddle",
+        "coim_bpmn_modeler",
+        "coim_bpmn_viewer_core",
+        "coim_diagram_core",
+        "coim_diagram_flutter",
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_feel",
+        "coim_flutter_bpmn",
+        "coim_flutter_bpmnviewer"
+      ],
+      "coimPackageCount": 10,
+      "forbiddenVerifiedAbsent": 9,
+      "appFrameworkBytes": 16055728,
+      "appFrameworkDeltaBytes": 9724992,
+      "appFrameworkDeltaKb": 9497.1,
+      "appBundleBytes": 47608460,
+      "buildSeconds": 37.52
+    },
+    {
+      "name": "app_04_erd_viewer_only",
+      "totalPackages": 12,
+      "coimPackages": [
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_erd_core",
+        "coim_flutter_erdviewer"
+      ],
+      "coimPackageCount": 4,
+      "forbiddenVerifiedAbsent": 14,
+      "appFrameworkBytes": 10397840,
+      "appFrameworkDeltaBytes": 4067104,
+      "appFrameworkDeltaKb": 3971.8,
+      "appBundleBytes": 41945189,
+      "buildSeconds": 37.19
+    },
+    {
+      "name": "app_05_erd_full_sdk",
+      "totalPackages": 16,
+      "coimPackages": [
+        "coim_diagram_core",
+        "coim_diagram_flutter",
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_erd_core",
+        "coim_erd_modeler",
+        "coim_flutter_erd",
+        "coim_flutter_erdviewer"
+      ],
+      "coimPackageCount": 8,
+      "forbiddenVerifiedAbsent": 11,
+      "appFrameworkBytes": 12267408,
+      "appFrameworkDeltaBytes": 5936672,
+      "appFrameworkDeltaKb": 5797.5,
+      "appBundleBytes": 43816843,
+      "buildSeconds": 34.46
+    },
+    {
+      "name": "app_06_collab_bpmn",
+      "totalPackages": 24,
+      "coimPackages": [
+        "coim_bpmn_collab",
+        "coim_bpmn_moddle",
+        "coim_bpmn_modeler",
+        "coim_bpmn_viewer_core",
+        "coim_collab_core",
+        "coim_collab_server",
+        "coim_diagram_core",
+        "coim_diagram_flutter",
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_feel",
+        "coim_flutter_bpmn",
+        "coim_flutter_bpmnviewer",
+        "coim_flutter_collab"
+      ],
+      "coimPackageCount": 14,
+      "forbiddenVerifiedAbsent": 5,
+      "appFrameworkBytes": 16285328,
+      "appFrameworkDeltaBytes": 9954592,
+      "appFrameworkDeltaKb": 9721.3,
+      "appBundleBytes": 47838002,
+      "buildSeconds": 39.06
+    },
+    {
+      "name": "app_07_live_readonly_bpmn_viewer",
+      "totalPackages": 17,
+      "coimPackages": [
+        "coim_bpmn_moddle",
+        "coim_bpmn_viewer_core",
+        "coim_collab_core",
+        "coim_diagram_flutter_viewer",
+        "coim_diagram_scene",
+        "coim_flutter_bpmnviewer",
+        "coim_flutter_collab"
+      ],
+      "coimPackageCount": 7,
+      "forbiddenVerifiedAbsent": 10,
+      "appFrameworkBytes": 11709840,
+      "appFrameworkDeltaBytes": 5379104,
+      "appFrameworkDeltaKb": 5253.0,
+      "appBundleBytes": 43258092,
+      "buildSeconds": 35.56
+    }
+  ]
+}

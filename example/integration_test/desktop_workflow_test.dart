@@ -1,6 +1,6 @@
 import 'package:bpmn_example/main.dart';
 import 'package:bpmn_example/sample_diagrams.dart';
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 import 'package:flutter/gestures.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -16,11 +16,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(sampleBpmnDocuments.first.title), findsOneWidget);
-    expect(find.byType(BpmnModeler), findsOneWidget);
+    expect(find.byType(CoimBpmnEditor), findsOneWidget);
     expect(find.byType(BpmnPalette), findsOneWidget);
     expect(find.byType(BpmnPropertiesPanel), findsOneWidget);
 
-    final ctrl = tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+    final ctrl = tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
     final canvasFinder = find.byType(DiagramCanvasWidget);
     final canvasCenter = tester.getCenter(canvasFinder);
 
@@ -109,7 +109,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
     await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     await tester.pumpAndSettle();
-    expect(find.byType(BpmnSearchOverlay), findsOneWidget);
+    expect(find.byType(CoimBpmnSearchOverlay), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
 
@@ -194,7 +194,7 @@ void main() {
     binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
 
-    expect(find.byType(BpmnModeler), findsOneWidget);
+    expect(find.byType(CoimBpmnEditor), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

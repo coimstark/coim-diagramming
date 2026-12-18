@@ -1,11 +1,12 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "brand": "Coim",
   "releaseVersion": "0.1.0",
   "releaseDate": "2026-12-19",
-  "repository": "https://github.com/bpmn-dart/bpmn-dart",
+  "repository": "https://github.com/coimstark/coim-diagramming",
   "sdkConstraints": {
     "dart": "^3.14.0",
-    "flutter": ">=3.38.0"
+    "flutter": ">=3.50.0"
   },
   "requiredCommonFiles": [
     "LICENSE",
@@ -17,30 +18,58 @@
     {
       "tier": 1,
       "description": "Leaf pure-Dart packages (publish in parallel first)",
-      "packages": ["diagram_core", "bpmn_moddle"]
+      "packages": [
+        "coim_diagram_scene",
+        "coim_bpmn_moddle",
+        "coim_feel"
+      ]
     },
     {
       "tier": 2,
-      "description": "Pure-Dart modeling engine & generic Flutter engine (publish after Tier 1 is live)",
-      "packages": ["bpmn_modeler", "diagram_flutter"]
+      "description": "Domain viewers, editing core, ERD core, collab core & Flutter viewer foundation",
+      "packages": [
+        "coim_diagram_core",
+        "coim_diagram_flutter_viewer",
+        "coim_bpmn_viewer_core",
+        "coim_erd_core",
+        "coim_collab_core"
+      ]
     },
     {
       "tier": 3,
-      "description": "Public Flutter BPMN SDK (publish after Tier 2 is live)",
-      "packages": ["bpmn_flutter"]
+      "description": "Modelers, public viewer packages, Flutter editing/collab foundations & collab server",
+      "packages": [
+        "coim_diagram_flutter",
+        "coim_bpmn_modeler",
+        "coim_erd_modeler",
+        "coim_flutter_bpmnviewer",
+        "coim_flutter_erdviewer",
+        "coim_collab_server",
+        "coim_flutter_collab"
+      ]
+    },
+    {
+      "tier": 4,
+      "description": "Full public domain SDKs and domain collaboration adapters",
+      "packages": [
+        "coim_flutter_bpmn",
+        "coim_flutter_erd",
+        "coim_bpmn_collab",
+        "coim_erd_collab"
+      ]
     }
   ],
   "packages": {
-    "diagram_core": {
+    "coim_diagram_scene": {
       "version": "0.1.0",
-      "path": "packages/diagram_core",
+      "path": "packages/coim_diagram_scene",
       "kind": "dart",
       "publishTool": "dart",
       "internalDependencies": {}
     },
-    "bpmn_moddle": {
+    "coim_bpmn_moddle": {
       "version": "0.1.0",
-      "path": "packages/bpmn_moddle",
+      "path": "packages/coim_bpmn_moddle",
       "kind": "dart",
       "publishTool": "dart",
       "internalDependencies": {},
@@ -57,40 +86,200 @@
         "lib/src/generated/zeebe_types.g.dart"
       ]
     },
-    "bpmn_modeler": {
+    "coim_feel": {
       "version": "0.1.0",
-      "path": "packages/bpmn_modeler",
+      "path": "packages/coim_feel",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {}
+    },
+    "coim_diagram_core": {
+      "version": "0.1.0",
+      "path": "packages/coim_diagram_core",
       "kind": "dart",
       "publishTool": "dart",
       "internalDependencies": {
-        "bpmn_moddle": "^0.1.0",
-        "diagram_core": "^0.1.0"
+        "coim_diagram_scene": "^0.1.0"
       }
     },
-    "diagram_flutter": {
+    "coim_diagram_flutter_viewer": {
       "version": "0.1.0",
-      "path": "packages/diagram_flutter",
+      "path": "packages/coim_diagram_flutter_viewer",
       "kind": "flutter",
       "publishTool": "flutter",
       "internalDependencies": {
-        "diagram_core": "^0.1.0"
+        "coim_diagram_scene": "^0.1.0"
       }
     },
-    "bpmn_flutter": {
+    "coim_bpmn_viewer_core": {
       "version": "0.1.0",
-      "path": "packages/bpmn_flutter",
+      "path": "packages/coim_bpmn_viewer_core",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_bpmn_moddle": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_erd_core": {
+      "version": "0.1.0",
+      "path": "packages/coim_erd_core",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_collab_core": {
+      "version": "0.1.0",
+      "path": "packages/coim_collab_core",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_diagram_flutter": {
+      "version": "0.1.0",
+      "path": "packages/coim_diagram_flutter",
       "kind": "flutter",
       "publishTool": "flutter",
       "internalDependencies": {
-        "bpmn_moddle": "^0.1.0",
-        "bpmn_modeler": "^0.1.0",
-        "diagram_core": "^0.1.0",
-        "diagram_flutter": "^0.1.0"
+        "coim_diagram_core": "^0.1.0",
+        "coim_diagram_flutter_viewer": "^0.1.0"
+      }
+    },
+    "coim_bpmn_modeler": {
+      "version": "0.1.0",
+      "path": "packages/coim_bpmn_modeler",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_bpmn_moddle": "^0.1.0",
+        "coim_bpmn_viewer_core": "^0.1.0",
+        "coim_diagram_core": "^0.1.0",
+        "coim_feel": "^0.1.0"
+      }
+    },
+    "coim_erd_modeler": {
+      "version": "0.1.0",
+      "path": "packages/coim_erd_modeler",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_diagram_core": "^0.1.0",
+        "coim_erd_core": "^0.1.0"
+      }
+    },
+    "coim_flutter_bpmnviewer": {
+      "version": "0.1.0",
+      "path": "packages/coim_flutter_bpmnviewer",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "coim_bpmn_moddle": "^0.1.0",
+        "coim_bpmn_viewer_core": "^0.1.0",
+        "coim_diagram_flutter_viewer": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_flutter_erdviewer": {
+      "version": "0.1.0",
+      "path": "packages/coim_flutter_erdviewer",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "coim_diagram_flutter_viewer": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0",
+        "coim_erd_core": "^0.1.0"
+      }
+    },
+    "coim_collab_server": {
+      "version": "0.1.0",
+      "path": "packages/coim_collab_server",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_collab_core": "^0.1.0"
+      }
+    },
+    "coim_flutter_collab": {
+      "version": "0.1.0",
+      "path": "packages/coim_flutter_collab",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "coim_collab_core": "^0.1.0",
+        "coim_diagram_flutter_viewer": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_flutter_bpmn": {
+      "version": "0.1.0",
+      "path": "packages/coim_flutter_bpmn",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "coim_bpmn_moddle": "^0.1.0",
+        "coim_bpmn_modeler": "^0.1.0",
+        "coim_bpmn_viewer_core": "^0.1.0",
+        "coim_diagram_core": "^0.1.0",
+        "coim_diagram_flutter": "^0.1.0",
+        "coim_diagram_flutter_viewer": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0",
+        "coim_feel": "^0.1.0",
+        "coim_flutter_bpmnviewer": "^0.1.0"
+      }
+    },
+    "coim_flutter_erd": {
+      "version": "0.1.0",
+      "path": "packages/coim_flutter_erd",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "coim_diagram_core": "^0.1.0",
+        "coim_diagram_flutter": "^0.1.0",
+        "coim_diagram_flutter_viewer": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0",
+        "coim_erd_core": "^0.1.0",
+        "coim_erd_modeler": "^0.1.0",
+        "coim_flutter_erdviewer": "^0.1.0"
+      }
+    },
+    "coim_bpmn_collab": {
+      "version": "0.1.0",
+      "path": "packages/coim_bpmn_collab",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_bpmn_moddle": "^0.1.0",
+        "coim_bpmn_modeler": "^0.1.0",
+        "coim_bpmn_viewer_core": "^0.1.0",
+        "coim_collab_core": "^0.1.0",
+        "coim_collab_server": "^0.1.0",
+        "coim_diagram_core": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0"
+      }
+    },
+    "coim_erd_collab": {
+      "version": "0.1.0",
+      "path": "packages/coim_erd_collab",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "coim_collab_core": "^0.1.0",
+        "coim_collab_server": "^0.1.0",
+        "coim_diagram_core": "^0.1.0",
+        "coim_diagram_scene": "^0.1.0",
+        "coim_erd_core": "^0.1.0",
+        "coim_erd_modeler": "^0.1.0"
       }
     }
   },
   "verificationScripts": {
     "codegen": "dart run tools/codegen/bin/verify_codegen.dart",
+    "footprint": "python3 tools/benchmarks/measure_footprint.py",
+    "ecosystemBenchmarks": "dart run benchmarks/bin/run_ecosystem_benchmarks.dart",
     "releaseConsumers": "python3 tools/release/verify_release_consumers.py",
     "repoReproducibility": "python3 tools/release/verify_repo_reproducibility.py",
     "upstreamSync": "node tools/upstream/sync.mjs --checkout",
@@ -106,7 +295,10 @@
     "node tools/differential/compare_simulation.mjs --verify-oracle"
   ],
   "notes": [
-    "Do not publish packages externally without explicit owner authorization.",
-    "Local hosted-pub consumer verification in verify_release_consumers.py is distinct from live pub.dev resolution."
-  ]
+    "Official repository: https://github.com/coimstark/coim-diagramming",
+    "Verified pub.dev publisher target: coim.uk",
+    "Local hosted-pub consumer verification in verify_release_consumers.py is distinct from live pub.dev resolution.",
+    "All 19 packages enforce strict pay-for-what-you-use dependency isolation across viewers, domains, and optional collaboration."
+  ],
+  "homepage": "https://diagrams.coim.uk"
 }

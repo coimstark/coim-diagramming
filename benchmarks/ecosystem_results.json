@@ -1,0 +1,109 @@
+{
+  "generatedAtUtc": "2026-12-18T23:11:03.081892Z",
+  "dartVersion": "3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on \"macos_arm64\"",
+  "os": "macos",
+  "runtimeMode": "native-aot",
+  "bpmnViewerVsModeler500": {
+    "methodology": "Equal 5 warmup iterations each, 20 alternating timed iterations (init vs importXmlSync separated), plus isolated subprocess RSS",
+    "warmupIterations": 5,
+    "timedIterations": 20,
+    "viewerElements": 1000,
+    "viewerInitMedianMs": 0.123,
+    "viewerInitMeanMs": 0.12615,
+    "viewerInitP95Ms": 0.139,
+    "viewerImportMedianMs": 8.271,
+    "viewerImportMeanMs": 8.3049,
+    "viewerImportP95Ms": 8.564,
+    "viewerSubprocessRssMb": 56.515625,
+    "viewerSubprocessMaxRssMb": 57.015625,
+    "modelerElements": 1000,
+    "modelerInitMedianMs": 0.209,
+    "modelerInitMeanMs": 0.20615,
+    "modelerInitP95Ms": 0.225,
+    "modelerImportMedianMs": 8.382,
+    "modelerImportMeanMs": 8.350299999999999,
+    "modelerImportP95Ms": 8.494,
+    "modelerSubprocessRssMb": 55.625,
+    "modelerSubprocessMaxRssMb": 58.125,
+    "isolatedSubprocesses": {
+      "viewer": {
+        "engine": "viewer",
+        "elements": 1000,
+        "warmupIterations": 5,
+        "timedIterations": 20,
+        "initMedianMs": 0.132,
+        "initMeanMs": 0.13190000000000002,
+        "initP95Ms": 0.152,
+        "importMedianMs": 8.316,
+        "importMeanMs": 8.370049999999999,
+        "importP95Ms": 8.771,
+        "currentRssMb": 56.515625,
+        "maxRssMb": 57.015625
+      },
+      "modeler": {
+        "engine": "modeler",
+        "elements": 1000,
+        "warmupIterations": 5,
+        "timedIterations": 20,
+        "initMedianMs": 0.2,
+        "initMeanMs": 0.2006,
+        "initP95Ms": 0.21,
+        "importMedianMs": 8.271,
+        "importMeanMs": 8.2857,
+        "importP95Ms": 8.528,
+        "currentRssMb": 55.625,
+        "maxRssMb": 58.125
+      }
+    }
+  },
+  "erd": {
+    "100": {
+      "tables": 100,
+      "relationships": 99,
+      "sqlBytes": 20433,
+      "jsonBytes": 76960,
+      "parseMs": 1.897,
+      "autoLayoutMs": 0.075,
+      "sceneBuildMs": 0.127,
+      "validateMs": 0.102,
+      "validationIssues": 0,
+      "jsonRoundTripMs": 1.089
+    },
+    "500": {
+      "tables": 500,
+      "relationships": 499,
+      "sqlBytes": 103232,
+      "jsonBytes": 389468,
+      "parseMs": 8.885,
+      "autoLayoutMs": 0.292,
+      "sceneBuildMs": 0.536,
+      "validateMs": 1.233,
+      "validationIssues": 0,
+      "jsonRoundTripMs": 5.376
+    },
+    "1000": {
+      "tables": 1000,
+      "relationships": 999,
+      "sqlBytes": 206732,
+      "jsonBytes": 780977,
+      "parseMs": 25.292,
+      "autoLayoutMs": 0.551,
+      "sceneBuildMs": 1.174,
+      "validateMs": 4.901,
+      "validationIssues": 0,
+      "jsonRoundTripMs": 12.92
+    }
+  },
+  "collaboration": {
+    "opsSent": 1000,
+    "opsReceivedByPeer": 1000,
+    "catchUpClientRevision": 1000,
+    "catchUpMs": 9.025,
+    "totalWallMs": 66.761,
+    "avgBytesPerOp": 293.161,
+    "broadcastLatencyP50Ms": 49.643,
+    "broadcastLatencyP95Ms": 56.605,
+    "broadcastLatencyP99Ms": 57.233,
+    "rssDeltaMb": 1.28125
+  }
+}

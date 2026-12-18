@@ -20,171 +20,171 @@ const SPECIFIC_OVERRIDES = {
   // Purely DOM/SVG browser internals or UI replaced by native Flutter counterparts
   'diagram-js:core/ui': {
     status: 'intentionally_different',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/widgets/diagram_canvas_widget.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/widgets/diagram_canvas_widget.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Browser DOM containers replaced by Flutter CustomPaint layers & Material widgets.'],
   },
   'diagram-js:core/draw': {
     status: 'intentionally_different',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/rendering/diagram_element_renderer.dart, diagram_painters.dart',
-    tests: ['packages/diagram_flutter/test/viewport_and_scene_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/rendering/diagram_element_renderer.dart, diagram_painters.dart',
+    tests: ['packages/coim_diagram_flutter/test/viewport_and_scene_test.dart'],
     knownDifferences: ['Browser SVG DOM element mutation replaced by retained Flutter Scene + 3-layer RepaintBoundary CustomPainters.'],
   },
   'diagram-js:core/i18n': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_core/lib/src/features/diagram_i18n.dart, packages/bpmn_flutter/lib/src/l10n/bpmn_localizations.dart',
+    nativeImplementation: 'packages/coim_diagram_core/lib/src/features/diagram_i18n.dart, packages/coim_flutter_bpmn/lib/src/l10n/bpmn_localizations.dart',
     tests: [
-      'packages/diagram_core/test/core_hardening_regression_test.dart',
-      'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
+      'packages/coim_diagram_core/test/core_hardening_regression_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
     ],
     knownDifferences: ['Replaces browser string-table translation service with native Flutter LocalizationsDelegate (en, de, id) & DiagramTranslator overrides.'],
   },
   'diagram-js:feature/auto-scroll': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_core/lib/src/features/auto_scroll.dart, packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    nativeImplementation: 'packages/coim_diagram_core/lib/src/features/auto_scroll.dart, packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
     tests: [
-      'packages/diagram_core/test/core_hardening_regression_test.dart',
-      'packages/diagram_flutter/test/canvas_interaction_test.dart',
+      'packages/coim_diagram_core/test/core_hardening_regression_test.dart',
+      'packages/coim_diagram_flutter/test/canvas_interaction_test.dart',
     ],
     knownDifferences: ['Replaces DOM mouse edge-scroll interval with pure-Dart AutoScrollController + Flutter edge-drag velocity ticker.'],
   },
   'diagram-js:feature/keep-selection-visible': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_core/lib/src/features/keep_selection_visible.dart, packages/diagram_flutter/lib/src/scene/diagram_viewport.dart',
+    nativeImplementation: 'packages/coim_diagram_core/lib/src/features/keep_selection_visible.dart, packages/coim_diagram_flutter/lib/src/scene/diagram_viewport.dart',
     tests: [
-      'packages/diagram_core/test/core_hardening_regression_test.dart',
-      'packages/diagram_flutter/test/canvas_interaction_test.dart',
+      'packages/coim_diagram_core/test/core_hardening_regression_test.dart',
+      'packages/coim_diagram_flutter/test/canvas_interaction_test.dart',
     ],
     knownDifferences: ['Triggers synchronous viewport scroll on canvas.resized to preserve selected shape visibility.'],
   },
   'diagram-js:feature/scheduler': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_core/lib/src/features/diagram_scheduler.dart',
-    tests: ['packages/diagram_core/test/core_hardening_regression_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_core/lib/src/features/diagram_scheduler.dart',
+    tests: ['packages/coim_diagram_core/test/core_hardening_regression_test.dart'],
     knownDifferences: ['Uses native Dart async Timers & cancellation handles instead of browser setTimeout/requestAnimationFrame shims.'],
   },
   'diagram-js:feature/hover-fix': {
     status: 'not_applicable',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Browser SVG mouseleave/hover DOM quirk workaround; unnecessary in Flutter PointerHoverEvent routing.'],
   },
   'diagram-js:feature/hover-tooltip': {
     status: 'intentionally_different',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/widgets/diagram_canvas_widget.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_context_pad.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/widgets/diagram_canvas_widget.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_context_pad.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Hover state and Flutter Tooltip/Overlay widgets replace DOM SVG hover tooltips.'],
   },
   'diagram-js:feature/mouse': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Unified pointer state machine supports touch, stylus, mouse, and wheel/trackpad across Android, iOS, iPadOS, and macOS.'],
   },
   'diagram-js:feature/interaction-events': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart, hit_tester.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart, hit_tester.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['SpatialIndex + zoom-independent Geometric/Screen hit testing instead of DOM SVG event bubbling.'],
   },
   'diagram-js:feature/tooltips': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/widgets/diagram_overlay.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/widgets/diagram_overlay.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Anchored DiagramOverlayController entries & Flutter Tooltips replace DOM tooltip overlays.'],
   },
   'diagram-js:feature/keyboard': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Supports Ctrl/Cmd+Z, Ctrl/Cmd+Y/Shift+Z, Ctrl/Cmd+C/V/D/A/F/+/-/0, Delete/Backspace, Escape, F2, Arrows, Tab/Shift+Tab, and Space/H/L/C tool hotkeys.'],
   },
   'diagram-js:feature/keyboard-move-selection': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Arrow keys nudge by 1px (10px with Shift) using diagram Modeling.moveElements.'],
   },
   'diagram-js:feature/editor-actions': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/controller/bpmn_modeler_controller.dart, packages/diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/controller/bpmn_modeler_controller.dart, packages/coim_diagram_flutter/lib/src/interaction/diagram_interaction_controller.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Exposed directly via typed methods on BpmnModelerController & keyboard/toolbar bindings rather than stringly-typed action registry.'],
   },
   'bpmn-js:feature/editor-actions': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/controller/bpmn_modeler_controller.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/controller/bpmn_modeler_controller.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Direct typed controller methods (undo, redo, duplicateSelected, alignSelected, distributeSelected, zoomToFit, lint, toggleSimulation).'],
   },
   'bpmn-js:feature/modeling-feedback': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/widgets/bpmn_lint_panel.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_properties_panel.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/widgets/bpmn_lint_panel.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_properties_panel.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Displays native Material validation/rule diagnostics, snackbars, and invalid drop-target indicators.'],
   },
   'bpmn-js:feature/popup-menu': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/widgets/bpmn_replace_menu.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_modeler.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/widgets/bpmn_replace_menu.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_modeler.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Implemented as native searchable BpmnReplaceMenu modal sheet & desktop PopupMenu context menu.'],
   },
   'bpmn-js:feature/search': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/widgets/bpmn_search_bar.dart, packages/diagram_core/lib/src/features/search.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/widgets/bpmn_search_bar.dart, packages/coim_diagram_core/lib/src/features/search.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Fuzzy ID/name/type search overlay navigating selection and viewport on select.'],
   },
   'bpmn-js:feature/context-pad': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/default_context_pad_provider.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_context_pad.dart',
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/default_context_pad_provider.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_context_pad.dart',
     tests: [
-      'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
-      'packages/bpmn_flutter/test/public_api_integration_examples_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
+      'packages/coim_flutter_bpmn/test/public_api_integration_examples_test.dart',
     ],
     knownDifferences: ['Renders wrapping grid beside selection on tablet/desktop and >=44dp bottom bar on phones.'],
   },
   'bpmn-js:feature/palette': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/default_palette_provider.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_palette.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/default_palette_provider.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_palette.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Searchable sidebar on tablet/desktop and searchable bottom sheet on phones.'],
   },
   'bpmn-js:feature/label-editing': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/widgets/direct_editing_overlay.dart, packages/bpmn_modeler/lib/src/modeling/bpmn_commands.dart',
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/widgets/direct_editing_overlay.dart, packages/coim_bpmn_modeler/lib/src/modeling/bpmn_commands.dart',
     tests: [
-      'packages/diagram_flutter/test/canvas_interaction_test.dart',
-      'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
+      'packages/coim_diagram_flutter/test/canvas_interaction_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
     ],
     knownDifferences: ['Native Flutter TextField overlay supporting double-tap, F2, multiline Shift+Enter, and dark theme styling.'],
   },
   'bpmn-font:icon_glyphs': {
     status: 'intentionally_different',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/rendering/bpmn_icon.dart, packages/bpmn_modeler/lib/src/export/bpmn_path_map.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_renderer_and_png_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/rendering/bpmn_icon.dart, packages/coim_bpmn_modeler/lib/src/export/bpmn_path_map.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_renderer_and_png_test.dart'],
     knownDifferences: ['Replaces browser icon webfont with crisp vector CustomPainter BpmnSymbolIcon glyphs backed by BpmnPathMap.'],
   },
   'diagram-js-direct-editing:direct_editing': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/diagram_flutter/lib/src/widgets/direct_editing_overlay.dart',
-    tests: ['packages/diagram_flutter/test/canvas_interaction_test.dart'],
+    nativeImplementation: 'packages/coim_diagram_flutter/lib/src/widgets/direct_editing_overlay.dart',
+    tests: ['packages/coim_diagram_flutter/test/canvas_interaction_test.dart'],
     knownDifferences: ['Native Flutter editable text overlay without contenteditable DOM dependency.'],
   },
   'diagram-js-minimap:minimap': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/widgets/bpmn_minimap.dart',
-    tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/widgets/bpmn_minimap.dart',
+    tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
     knownDifferences: ['Two-layer RepaintBoundary minimap (sceneRevision static layer + viewport lens overlay) supporting tap/drag pan.'],
   },
   'bpmn-js-properties-panel:properties_panel': {
     status: 'verified_native_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/{default_properties_provider.dart,camunda7_properties_provider.dart,zeebe_properties_provider.dart,element_template_properties_provider.dart}, packages/bpmn_flutter/lib/src/widgets/{bpmn_properties_panel.dart,bpmn_feel_editor.dart,bpmn_element_template_picker.dart}',
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/{default_properties_provider.dart,camunda7_properties_provider.dart,zeebe_properties_provider.dart,element_template_properties_provider.dart}, packages/coim_flutter_bpmn/lib/src/widgets/{bpmn_properties_panel.dart,bpmn_feel_editor.dart,bpmn_element_template_picker.dart}',
     tests: [
-      'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
-      'packages/bpmn_flutter/test/advanced_properties_and_templates_test.dart',
-      'packages/bpmn_flutter/test/bpmn_feel_editor_test.dart',
-      'packages/bpmn_flutter/test/public_api_integration_examples_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
+      'packages/coim_flutter_bpmn/test/advanced_properties_and_templates_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_feel_editor_test.dart',
+      'packages/coim_flutter_bpmn/test/public_api_integration_examples_test.dart',
     ],
     knownDifferences: [
       'Covers Standard BPMN, full Camunda 7 (17 groups), full Camunda 8 / Zeebe (14 groups), dynamic CustomExtensionPropertiesProvider, native JSON Element Templates, and native DMN FEEL syntax highlighting/linting/autocomplete without browser CodeMirror or JS dependencies.',
@@ -192,24 +192,24 @@ const SPECIFIC_OVERRIDES = {
   },
   'bpmn-auto-layout:layout': {
     status: 'verified_equivalent',
-    nativeImplementation: 'packages/bpmn_modeler/lib/src/layout/bpmn_auto_layout.dart',
-    tests: ['packages/bpmn_modeler/test/auto_layout_test.dart'],
+    nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/layout/bpmn_auto_layout.dart',
+    tests: ['packages/coim_bpmn_modeler/test/auto_layout_test.dart'],
     differentialEvidence: 'node tools/differential/compare_auto_layout.mjs --verify-oracle (166/166 fixtures + negative control)',
     knownDifferences: ['Adds native multi-pool collaboration and lane-band layout beyond upstream bpmn-auto-layout single-process Sugiyama scope; EventSubProcess/Complex edge cases remain simplified.'],
   },
   'bpmn-js-differ:differ': {
     status: 'verified_equivalent',
-    nativeImplementation: 'packages/bpmn_modeler/lib/src/diff/bpmn_differ.dart',
-    tests: ['packages/bpmn_modeler/test/bpmn_differ_test.dart'],
+    nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/diff/bpmn_differ.dart',
+    tests: ['packages/coim_bpmn_modeler/test/bpmn_differ_test.dart'],
     differentialEvidence: 'node tools/differential/compare_differ.mjs --verify-oracle (28/28 scenarios + negative control)',
     knownDifferences: ['Diffs Moddle semantic properties, add/remove/changed elements, reparenting, and DI layout changes identically to upstream.'],
   },
   'bpmn-js:draw': {
     status: 'verified_equivalent',
-    nativeImplementation: 'packages/bpmn_flutter/lib/src/rendering/bpmn_renderer.dart, packages/bpmn_modeler/lib/src/export/bpmn_svg_exporter.dart, bpmn_path_map.dart',
+    nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/rendering/bpmn_renderer.dart, packages/coim_bpmn_modeler/lib/src/export/bpmn_svg_exporter.dart, bpmn_path_map.dart',
     tests: [
-      'packages/bpmn_flutter/test/bpmn_renderer_and_png_test.dart',
-      'packages/bpmn_modeler/test/bpmn_svg_exporter_test.dart',
+      'packages/coim_flutter_bpmn/test/bpmn_renderer_and_png_test.dart',
+      'packages/coim_bpmn_modeler/test/bpmn_svg_exporter_test.dart',
     ],
     differentialEvidence: 'node tools/differential/compare_rendering.mjs --verify-oracle (6/6 fixtures including complex.bpmn 389/389 elements vs Chrome bpmn-js@18.33.1 + negative control)',
     renderingEvidence: 'Flutter PNG goldens (light/dark) + live iPhone 17 & iPad Pro 11 screenshots inspected via read_file',
@@ -235,21 +235,21 @@ function enrichEntry(entry) {
   if (!status) {
     if (cat === 'metamodel_descriptor') {
       status = 'verified_equivalent';
-      nativeImpl = nativeImpl || 'packages/bpmn_moddle/lib/src/generated/, bpmn_moddle.dart, registry.dart';
-      tests = tests || ['packages/bpmn_moddle/test/codegen_determinism_test.dart', 'packages/bpmn_moddle/test/xml_roundtrip_test.dart', 'packages/bpmn_moddle/test/fuzz_and_property_test.dart'];
+      nativeImpl = nativeImpl || 'packages/coim_bpmn_moddle/lib/src/generated/, bpmn_moddle.dart, registry.dart';
+      tests = tests || ['packages/coim_bpmn_moddle/test/codegen_determinism_test.dart', 'packages/coim_bpmn_moddle/test/xml_roundtrip_test.dart', 'packages/coim_bpmn_moddle/test/fuzz_and_property_test.dart'];
       diffEvidence = 'node tools/differential/compare_moddle.mjs --verify-oracle (612 XML fixtures vs bpmn-moddle@10.4.0)';
       if (entry.upstreamRepo === 'bpmn-moddle') {
         knownDiffs = ['Full OMG BPMN 2.0.2 metamodel including Choreography & Conversation types is parsed, losslessly serialized, and modeled/rendered natively beyond upstream bpmn-js Process/Collaboration scope.'];
       }
     } else if (cat === 'lint_rule') {
       status = 'verified_equivalent';
-      nativeImpl = nativeImpl || 'packages/bpmn_modeler/lib/src/lint/recommended_rules.dart, bpmn_linter.dart';
-      tests = tests || ['packages/bpmn_modeler/test/bpmn_linter_test.dart'];
+      nativeImpl = nativeImpl || 'packages/coim_bpmn_modeler/lib/src/lint/recommended_rules.dart, bpmn_linter.dart';
+      tests = tests || ['packages/coim_bpmn_modeler/test/bpmn_linter_test.dart'];
       diffEvidence = 'node tools/differential/compare_linter.mjs --verify-oracle (212 fixtures vs bpmnlint@12.2.0)';
     } else if (cat === 'bpmn_import') {
       status = 'verified_equivalent';
-      nativeImpl = 'packages/bpmn_modeler/lib/src/import/bpmn_importer.dart, bpmn_tree_walker.dart';
-      tests = ['packages/bpmn_modeler/test/importer_and_roundtrip_test.dart'];
+      nativeImpl = 'packages/coim_bpmn_modeler/lib/src/import/bpmn_importer.dart, bpmn_tree_walker.dart';
+      tests = ['packages/coim_bpmn_modeler/test/importer_and_roundtrip_test.dart'];
       diffEvidence = 'node tools/differential/compare_modeler.mjs --verify-oracle (22 scenarios vs bpmn-js-headless / bpmn-js@18.33.1)';
     } else if (cat === 'bpmn_feature') {
       const headlessDiffFeatures = new Set([
@@ -266,12 +266,12 @@ function enrichEntry(entry) {
       } else {
         status = 'verified_native_equivalent';
       }
-      nativeImpl = nativeImpl || 'packages/bpmn_modeler/lib/src/modeling/, rules/, replace/';
-      tests = tests || ['packages/bpmn_modeler/test/bpmn_rules_and_modeling_test.dart', 'packages/bpmn_modeler/test/replace_and_drilldown_test.dart'];
+      nativeImpl = nativeImpl || 'packages/coim_bpmn_modeler/lib/src/modeling/, rules/, replace/';
+      tests = tests || ['packages/coim_bpmn_modeler/test/bpmn_rules_and_modeling_test.dart', 'packages/coim_bpmn_modeler/test/replace_and_drilldown_test.dart'];
     } else if (cat === 'token_simulation') {
       status = 'verified_equivalent';
-      nativeImpl = 'packages/bpmn_modeler/lib/src/simulation/{token_simulator.dart,token_scope.dart,sim_behaviors.dart,scope_states.dart,scope_traits.dart,sim_utils.dart}, packages/bpmn_flutter/lib/src/widgets/bpmn_simulation_controls.dart';
-      tests = ['packages/bpmn_modeler/test/token_simulator_test.dart'];
+      nativeImpl = 'packages/coim_bpmn_modeler/lib/src/simulation/{token_simulator.dart,token_scope.dart,sim_behaviors.dart,scope_states.dart,scope_traits.dart,sim_utils.dart}, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_simulation_controls.dart';
+      tests = ['packages/coim_bpmn_modeler/test/token_simulator_test.dart'];
       diffEvidence = 'node tools/differential/compare_simulation.mjs --verify-oracle (77/77 scenarios vs bpmn-js-token-simulation@1.1.0 + negative control)';
       knownDiffs = [
         'Verified across all 77 behavioral simulation scenarios (scopes, Start/End/Intermediate/Boundary events, Message/Signal/Error/Escalation/Terminate/Cancel/Compensation, Exclusive/Parallel/Inclusive/EventBased gateways, SubProcesses, EventSubProcesses, concurrent instances, replay history, deadlock & unsupported diagnostics).',
@@ -289,11 +289,11 @@ function enrichEntry(entry) {
       ]);
       const idPart = entry.id.split(':')[1];
       status = pureCoreUiFeatures.has(idPart) ? 'verified_native_equivalent' : 'verified_equivalent';
-      nativeImpl = nativeImpl || 'packages/diagram_core/lib/, packages/diagram_flutter/lib/';
+      nativeImpl = nativeImpl || 'packages/coim_diagram_core/lib/, packages/coim_diagram_flutter/lib/';
       tests = tests || [
-        'packages/diagram_core/test/core_hardening_regression_test.dart',
-        'packages/diagram_core/test/modeling_and_features_test.dart',
-        'packages/diagram_flutter/test/canvas_interaction_test.dart',
+        'packages/coim_diagram_core/test/core_hardening_regression_test.dart',
+        'packages/coim_diagram_core/test/modeling_and_features_test.dart',
+        'packages/coim_diagram_flutter/test/canvas_interaction_test.dart',
       ];
       if (status === 'verified_equivalent') {
         diffEvidence = 'Exercised under node tools/differential/compare_modeler.mjs --verify-oracle (22 scenarios)';
@@ -339,10 +339,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/camunda7_properties_provider.dart, property_moddle_helpers.dart',
+      nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/camunda7_properties_provider.dart, property_moddle_helpers.dart',
       tests: [
-        'packages/bpmn_flutter/test/advanced_properties_and_templates_test.dart',
-        'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
+        'packages/coim_flutter_bpmn/test/advanced_properties_and_templates_test.dart',
+        'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
       ],
       knownDifferences: ['17 native property groups covering Assignee/Candidate/Due/FollowUp/Priority, Service/Script/BusinessRule/CallActivity, Asynchronous Continuations, Forms & FormFields, Execution/Task Listeners, InputOutput Mappings, Connector, Error/Errors, ExternalTask/Job, FieldInjections, Extension Properties, and History TTL with single-transaction undo/redo.'],
     },
@@ -358,10 +358,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/zeebe_properties_provider.dart, property_moddle_helpers.dart',
+      nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/zeebe_properties_provider.dart, property_moddle_helpers.dart',
       tests: [
-        'packages/bpmn_flutter/test/advanced_properties_and_templates_test.dart',
-        'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
+        'packages/coim_flutter_bpmn/test/advanced_properties_and_templates_test.dart',
+        'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
       ],
       knownDifferences: ['14 native property groups covering TaskDefinition (type/retries/FEEL), AssignmentDefinition, PriorityDefinition, TaskSchedule, TaskHeaders, IoMapping, FormDefinition (bindingType/externalReference/versionTag), CalledElement, Script, CalledDecision, ExecutionListeners, Error/Escalation, Message/Subscription, MultiInstance, and Timer/Properties with FEEL editor integration.'],
     },
@@ -377,10 +377,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_modeler, bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_modeler/lib/src/templates/, packages/bpmn_flutter/lib/src/providers/element_template_properties_provider.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_element_template_picker.dart',
+      nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/templates/, packages/coim_flutter_bpmn/lib/src/providers/element_template_properties_provider.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_element_template_picker.dart',
       tests: [
-        'packages/bpmn_modeler/test/element_templates_test.dart',
-        'packages/bpmn_flutter/test/advanced_properties_and_templates_test.dart',
+        'packages/coim_bpmn_modeler/test/element_templates_test.dart',
+        'packages/coim_flutter_bpmn/test/advanced_properties_and_templates_test.dart',
       ],
       knownDifferences: ['Pure-Dart template schema loader, dialect auto-detection, applicability/version upgrades, condition evaluation, constraints, and single-transaction apply/update/unlink/remove/upgrade paired with a searchable mobile-friendly Picker sheet.'],
     },
@@ -396,10 +396,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_modeler, bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_modeler/lib/src/feel/, packages/bpmn_flutter/lib/src/widgets/bpmn_feel_editor.dart',
+      nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/feel/, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_feel_editor.dart',
       tests: [
-        'packages/bpmn_modeler/test/feel_language_test.dart',
-        'packages/bpmn_flutter/test/bpmn_feel_editor_test.dart',
+        'packages/coim_bpmn_modeler/test/feel_language_test.dart',
+        'packages/coim_flutter_bpmn/test/bpmn_feel_editor_test.dart',
       ],
       knownDifferences: ['Replaces browser CodeMirror FEEL integration with pure-Dart DMN FEEL lexer/parser/diagnostics/completion engine and native Flutter TextEditingController syntax highlights, wavy underlines, mobile operator quick-insert chips, and context variable suggestions.'],
     },
@@ -415,8 +415,8 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_flutter/lib/src/providers/default_properties_provider.dart (CustomExtensionPropertiesProvider) & registerModdlePackage',
-      tests: ['packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart'],
+      nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/providers/default_properties_provider.dart (CustomExtensionPropertiesProvider) & registerModdlePackage',
+      tests: ['packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart'],
       knownDifferences: ['Automatically generates editable String/Boolean/Integer/Real fields for dynamic ModdlePackageDescriptor traits plus keyValueList editing of unknown extensionAttrs.'],
     },
   },
@@ -431,10 +431,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_modeler',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_modeler/lib/src/lint/lint_quick_fixes.dart, packages/bpmn_flutter/lib/src/widgets/bpmn_lint_panel.dart',
+      nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/lint/lint_quick_fixes.dart, packages/coim_flutter_bpmn/lib/src/widgets/bpmn_lint_panel.dart',
       tests: [
-        'packages/bpmn_modeler/test/bpmn_linter_test.dart',
-        'packages/bpmn_flutter/test/bpmn_viewer_and_modeler_widget_test.dart',
+        'packages/coim_bpmn_modeler/test/bpmn_linter_test.dart',
+        'packages/coim_flutter_bpmn/test/bpmn_viewer_and_modeler_widget_test.dart',
       ],
       knownDifferences: ['First-party enhancement not built into core bpmnlint JS library: provides undoable quick-fix actions inside BpmnLintPanel.'],
     },
@@ -450,8 +450,8 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_flutter/lib/src/rendering/bpmn_png_exporter.dart',
-      tests: ['packages/bpmn_flutter/test/bpmn_renderer_and_png_test.dart'],
+      nativeImplementation: 'packages/coim_flutter_bpmn/lib/src/rendering/bpmn_png_exporter.dart',
+      tests: ['packages/coim_flutter_bpmn/test/bpmn_renderer_and_png_test.dart'],
       renderingEvidence: 'Generates theme-aware HiDPI PNG bytes matching golden baselines in Light & Dark modes',
       knownDifferences: ['Renders directly via dart:ui PictureRecorder instead of SVG->HTML Canvas browser conversion.'],
     },
@@ -467,10 +467,10 @@ const EXTRA_ENTRIES = [
     targetPackage: 'bpmn_modeler, bpmn_flutter',
     override: {
       status: 'verified_native_equivalent',
-      nativeImplementation: 'packages/bpmn_modeler/lib/src/util/choreography_util.dart, bpmn_modeling.dart, bpmn_rules.dart, bpmn_updater.dart, bpmn_svg_exporter.dart, packages/bpmn_flutter/lib/src/rendering/{bpmn_renderer.dart,bpmn_icon.dart}, providers/',
+      nativeImplementation: 'packages/coim_bpmn_modeler/lib/src/util/choreography_util.dart, bpmn_modeling.dart, bpmn_rules.dart, bpmn_updater.dart, bpmn_svg_exporter.dart, packages/coim_flutter_bpmn/lib/src/rendering/{bpmn_renderer.dart,bpmn_icon.dart}, providers/',
       tests: [
-        'packages/bpmn_modeler/test/choreography_and_conversation_test.dart',
-        'packages/bpmn_flutter/test/choreography_and_conversation_widget_test.dart',
+        'packages/coim_bpmn_modeler/test/choreography_and_conversation_test.dart',
+        'packages/coim_flutter_bpmn/test/choreography_and_conversation_widget_test.dart',
       ],
       renderingEvidence: 'BpmnSvgExporter polygon/band/envelope assertions + BpmnPngExporter light & dark theme raster verification',
       knownDifferences: ['OMG BPMN 2.0.2 standard extension BEYOND upstream bpmn-js Process/Collaboration scope: provides full modeling, participant-band DI lifecycle, double-line ConversationLink routing, context-aware palette/properties, SVG export, and native Canvas rendering without compromising existing Process/Collaboration parity.'],

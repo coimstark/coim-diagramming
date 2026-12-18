@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="248" viewBox="29 36 618 248">
+  <rect x="29" y="36" width="618" height="248" fill="#0f172a"/>
+  <defs>
+    <marker id="sequenceflow-end" viewBox="0 0 20 20" refX="11" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 5 L 11 10 L 1 15 Z" fill="#e2e8f0" stroke="#e2e8f0" stroke-width="1"/></marker>
+    <marker id="conditional-flow-start" viewBox="0 0 20 20" refX="-1" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 0 10 L 8 6 L 16 10 L 8 14 Z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.2"/></marker>
+    <marker id="conditional-default-flow-slash" viewBox="0 0 20 20" refX="0" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 6 4 L 10 16" stroke="#e2e8f0" stroke-width="1.5" fill="none"/></marker>
+    <marker id="messageflow-start" viewBox="0 0 20 20" refX="6" refY="6" markerWidth="20" markerHeight="20" orient="auto"><circle cx="6" cy="6" r="3.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/></marker>
+    <marker id="messageflow-end" viewBox="0 0 20 20" refX="8.5" refY="5" markerWidth="20" markerHeight="20" orient="auto"><path d="m 1 5 l 0 -3 l 7 3 l -7 3 z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/></marker>
+    <marker id="association-start" viewBox="0 0 20 20" refX="1" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 11 5 L 1 10 L 11 15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/></marker>
+    <marker id="association-end" viewBox="0 0 20 20" refX="11" refY="10" markerWidth="10" markerHeight="10" orient="auto"><path d="M 1 5 L 11 10 L 1 15" fill="none" stroke="#e2e8f0" stroke-width="1.5"/></marker>
+  </defs>
+  <g class="bpmn-layer-containers">
+  </g>
+  <g class="bpmn-layer-shapes">
+    <g data-element-id="Start_Inc" transform="translate(80 142)">
+      <circle cx="18" cy="18" r="18" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+    </g>
+    <g data-element-id="Sub_Triage" transform="translate(180 60)">
+      <rect x="0" y="0" width="320" height="200" rx="10" ry="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+      <text x="160" y="18" text-anchor="middle" dominant-baseline="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="12">Triage Stage</text>
+    </g>
+    <g data-element-id="Sub_S" transform="translate(205 142)">
+      <circle cx="18" cy="18" r="18" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+    </g>
+    <g data-element-id="Sub_Diag" transform="translate(285 120)">
+      <rect x="0" y="0" width="100" height="80" rx="10" ry="10" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+      <path d="m 15,20 c 9.966553,-6.27276 -8.000926,-7.91932 2.968968,-14.938 l -8.802728,0 c -10.969894,7.01868 6.997585,8.66524 -2.968967,14.938 z m -7,-12 l 5,0 m -4.5,3 l 4.5,0 m -3,3 l 5,0 m -4,3 l 5,0" fill="#1e293b" stroke="#e2e8f0" stroke-width="0.8"/>
+      <text x="50" y="40" text-anchor="middle" dominant-baseline="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="12">Collect Logs</text>
+    </g>
+    <g data-element-id="Sub_E" transform="translate(430 142)">
+      <circle cx="18" cy="18" r="18" fill="#1e293b" stroke="#e2e8f0" stroke-width="4"/>
+    </g>
+    <g data-element-id="End_Inc" transform="translate(560 142)">
+      <circle cx="18" cy="18" r="18" fill="#1e293b" stroke="#e2e8f0" stroke-width="4"/>
+    </g>
+  </g>
+  <g class="bpmn-layer-connections">
+    <polyline data-element-id="SI1" points="241,160 285,160" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sequenceflow-end)"/>
+    <polyline data-element-id="SI2" points="385,160 430,160" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sequenceflow-end)"/>
+    <polyline data-element-id="I1" points="116,160 180,160" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sequenceflow-end)"/>
+    <polyline data-element-id="I2" points="500,160 560,160" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#sequenceflow-end)"/>
+  </g>
+  <g class="bpmn-layer-boundaries">
+  </g>
+  <g class="bpmn-layer-labels">
+    <text data-element-id="Start_Inc_label" x="98" y="188" text-anchor="middle" dominant-baseline="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="12">Alert</text>
+    <text data-element-id="End_Inc_label" x="578" y="188" text-anchor="middle" dominant-baseline="middle" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="12">Resolved</text>
+  </g>
+</svg>

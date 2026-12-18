@@ -1,0 +1,38 @@
+name: Release Ecosystem Coordinator
+
+# Manual topological release validator checking all 4 dependency tiers on pub.dev.
+# Does NOT hold long-lived tokens; validates readiness and prints the exact
+# package-specific tag sequence to trigger OIDC publishing safely.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Ecosystem version to verify (e.g. 0.1.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check-tiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate release manifest & topological tier status on pub.dev
+        run: |
+          python3 - "${{ inputs.version }}" <<'PY'
+          import json, sys, urllib.request, urllib.error, pathlib
+          target_ver = sys.argv[1]
+          manifest = json.loads(pathlib.Path("tools/release/release_manifest.json").read_text())
+          for tier in manifest["publicationTiers"]:
+              print(f"\n=== Tier {tier['tier']}: {tier['description']} ===")
+              for pkg in tier["packages"]:
+                  url = f"https://pub.dev/api/packages/{pkg}/versions/{target_ver}"
+                  try:
+                      with urllib.request.urlopen(url, timeout=10) as r:
+                          status = f"PUBLISHED ({r.status})"
+                  except urllib.error.HTTPError as e:
+                      status = f"PENDING ({e.code}) -> git tag {pkg}-v{target_ver}"
+                  print(f"  {pkg}: {status}")
+          PY

@@ -1,6 +1,6 @@
 import 'package:bpmn_example/main.dart';
 import 'package:bpmn_example/sample_diagrams.dart';
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -36,13 +36,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(sampleBpmnDocuments.first.title), findsOneWidget);
-    expect(find.byType(BpmnModeler), findsOneWidget);
+    expect(find.byType(CoimBpmnEditor), findsOneWidget);
 
     // 1. Canvas touch navigation: pan & zoom
-    final canvasFinder = find.byType(BpmnModeler);
+    final canvasFinder = find.byType(CoimBpmnEditor);
     final center = tester.getCenter(canvasFinder);
     final ctrlBefore =
-        tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+        tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
     final panBefore = ctrlBefore.viewport.pan;
     await tester.dragFrom(center, const Offset(-60, -35));
     await tester.pumpAndSettle();
@@ -67,7 +67,7 @@ void main() {
     // 2. Load Connector Templates & FEEL Routing sample
     await _openSample(tester, 'Connector Templates & FEEL Routing');
     final zfCtrl =
-        tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+        tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
 
     // 3. Select templated task -> inspect Template & FEEL editor -> update & undo/redo
     final connectorTask = zfCtrl.modeler.elementRegistry.get('Task_Connector')!;
@@ -146,7 +146,7 @@ void main() {
     // 5. SubProcess Drilldown workflow
     await _openSample(tester, 'Order Verification (Sub-Process Drilldown)');
     final subCtrl =
-        tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+        tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
     final collapsedSub =
         subCtrl.modeler.elementRegistry.get('Sub_Verify')! as DiagramShape;
     subCtrl.drillInto(collapsedSub);
@@ -176,7 +176,7 @@ void main() {
     await tester.tap(find.byTooltip('Dark theme'));
     await tester.pumpAndSettle();
     final darkCtrl =
-        tester.widget<BpmnModeler>(find.byType(BpmnModeler)).controller;
+        tester.widget<CoimBpmnEditor>(find.byType(CoimBpmnEditor)).controller!;
     expect(
       darkCtrl.theme.diagramTheme.backgroundColor,
       BpmnThemeData.dark().diagramTheme.backgroundColor,

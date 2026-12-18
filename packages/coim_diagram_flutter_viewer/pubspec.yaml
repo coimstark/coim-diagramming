@@ -1,0 +1,33 @@
+name: coim_diagram_flutter_viewer
+description: "Lightweight native Flutter read-only diagram canvas with layered CustomPainters, viewport culling, pan/zoom, overlays, and accessibility."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_flutter_viewer
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_diagram_flutter_viewer/
+topics:
+  - diagram
+  - canvas
+  - viewer
+  - flutter
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_scene: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

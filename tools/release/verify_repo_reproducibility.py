@@ -137,7 +137,7 @@ def main() -> None:
                 raise RuntimeError(f"Snapshot unexpectedly contains {forbidden}")
 
         # Verify all required generated files exist in snapshot
-        moddle_meta = manifest["packages"]["bpmn_moddle"]
+        moddle_meta = manifest["packages"]["coim_bpmn_moddle"]
         for gen_rel in moddle_meta["requiredGeneratedFiles"]:
             p = snap / moddle_meta["path"] / gen_rel
             if not p.is_file():
@@ -148,7 +148,24 @@ def main() -> None:
         run_step(["dart", "run", "tools/codegen/bin/verify_codegen.dart"], snap)
         if not args.skip_tests:
             run_step(
-                ["dart", "test", "packages/bpmn_moddle", "packages/diagram_core", "packages/bpmn_modeler", "-r", "compact"],
+                [
+                    "dart",
+                    "test",
+                    "packages/coim_diagram_scene",
+                    "packages/coim_diagram_core",
+                    "packages/coim_bpmn_moddle",
+                    "packages/coim_feel",
+                    "packages/coim_bpmn_viewer_core",
+                    "packages/coim_bpmn_modeler",
+                    "packages/coim_erd_core",
+                    "packages/coim_erd_modeler",
+                    "packages/coim_collab_core",
+                    "packages/coim_collab_server",
+                    "packages/coim_bpmn_collab",
+                    "packages/coim_erd_collab",
+                    "-r",
+                    "compact",
+                ],
                 snap,
             )
 

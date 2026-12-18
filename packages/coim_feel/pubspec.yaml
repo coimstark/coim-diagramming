@@ -1,0 +1,29 @@
+name: coim_feel
+description: "Pure-Dart FEEL expression parser, syntax diagnostics, semantic highlighter tokens, and context-aware autocomplete engine."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_feel
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_feel/
+topics:
+  - feel
+  - dmn
+  - expression
+  - parser
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0

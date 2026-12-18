@@ -31,7 +31,7 @@ function runJson(cmd, args, cwd) {
 const oracleArgs = [path.join(__dirname, 'rendering_oracle.mjs')];
 const dartArgs = [
   'run',
-  'packages/bpmn_modeler/tool/rendering_diff_runner.dart',
+  'packages/coim_bpmn_modeler/tool/rendering_diff_runner.dart',
   repoRoot,
 ];
 if (outDir) {

@@ -1,0 +1,41 @@
+name: coim_flutter_collab
+description: "Optional native Flutter collaboration UI with presence painter, participant bar, Follow mode, comment threads, conflict banner, and history."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_collab
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_collab/
+topics:
+  - collaboration
+  - presence
+  - diagram
+  - flutter
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_collab_core: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+screenshots:
+  - description: "Dual-client collaborative BPMN editing with live presence"
+    path: screenshots/collab_bpmn_desktop.png
+  - description: "Live read-only BPMN monitoring with zero editing UI"
+    path: screenshots/collab_live_monitor.png

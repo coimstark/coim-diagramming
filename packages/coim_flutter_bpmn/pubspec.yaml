@@ -1,0 +1,47 @@
+name: coim_flutter_bpmn
+description: "Full native Flutter BPMN 2.0.2 SDK (re-exporting the viewer) with editor, properties, Camunda/Zeebe, templates, FEEL, lint, and simulation."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_bpmn
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_bpmn/
+topics:
+  - bpmn
+  - editor
+  - flutter
+  - workflow
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_bpmn_moddle: ^0.1.0
+  coim_bpmn_modeler: ^0.1.0
+  coim_bpmn_viewer_core: ^0.1.0
+  coim_diagram_core: ^0.1.0
+  coim_diagram_flutter: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_feel: ^0.1.0
+  coim_flutter_bpmnviewer: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+screenshots:
+  - description: "CoimBpmnEditor full desktop workspace with palette, properties, and minimap"
+    path: screenshots/bpmn_editor_desktop.png
+  - description: "CoimBpmnEditor dark mode on macOS"
+    path: screenshots/bpmn_editor_dark.png

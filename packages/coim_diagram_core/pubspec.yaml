@@ -1,0 +1,31 @@
+name: coim_diagram_core
+description: "Pure-Dart generic diagram modeling engine with transactional command stack, undo/redo, rules, snapping, routing, and extension services."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_core
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_diagram_core/
+topics:
+  - diagram
+  - modeling
+  - layout
+  - undo-redo
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_scene: ^0.1.0
+  collection: ^1.19.1
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0

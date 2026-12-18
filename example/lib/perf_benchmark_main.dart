@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -149,7 +149,7 @@ Future<void> _runSuite() async {
 
   for (final n in const <int>[50, 250, 500, 2500, 5000]) {
     final xml = _generateSyntheticBpmnXml(n);
-    final ctrl = BpmnModelerController();
+    final ctrl = CoimBpmnController();
 
     _appHostKey.currentState?.setController(ctrl);
     await _nextFrame();
@@ -245,7 +245,7 @@ Future<void> _runSuite() async {
   // Also benchmark a realistic complex topology (nested SubProcesses, multi-Pool, Lanes, dense flows, multiline labels, large extensions)
   {
     final complexXml = _generateComplexFlutterBenchXml();
-    final ctrl = BpmnModelerController();
+    final ctrl = CoimBpmnController();
     _appHostKey.currentState?.setController(ctrl);
     await _nextFrame();
 
@@ -334,9 +334,9 @@ class _PerfHost extends StatefulWidget {
 }
 
 class _PerfHostState extends State<_PerfHost> {
-  BpmnModelerController? _ctrl;
+  CoimBpmnController? _ctrl;
 
-  void setController(BpmnModelerController? ctrl) {
+  void setController(CoimBpmnController? ctrl) {
     if (!mounted) return;
     setState(() => _ctrl = ctrl);
   }
@@ -350,8 +350,8 @@ class _PerfHostState extends State<_PerfHost> {
         height: 800,
         child: c == null
             ? const Center(child: Text('Benchmark Host'))
-            : BpmnModeler(
-                key: ValueKey<BpmnModelerController>(c),
+            : CoimBpmnEditor(
+                key: ValueKey<CoimBpmnController>(c),
                 controller: c,
               ),
       ),

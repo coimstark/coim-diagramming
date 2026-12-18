@@ -71,3 +71,50 @@ Measured inside live `BpmnModeler` (Metal Impeller):
 | Pan frames within `<= 8.33 ms` (120 Hz budget) | 41% | **100%** | **+59 pp** |
 | Drag Preview UI Thread `p50` | 3.62 ms | **0.27 ms** | **13.4x faster** |
 | Pure-Dart AOT `importXmlSync` | 311.05 ms | **222.02 ms** | **1.40x faster** |
+
+## 5. Measured Release Footprints & Dependency Isolation (`macos_arm64 --release`)
+
+Measured via `python3 tools/benchmarks/measure_footprint.py` against 7 clean
+standalone Flutter apps outside the monorepo resolving release-form `.tar.gz`
+archives over a staged loopback `PUB_HOSTED_URL` server (**zero**
+`dependency_overrides`, **zero** `path:` dependencies). Saved in
+[`benchmarks/footprint_results.json`](../benchmarks/footprint_results.json).
+
+| App Profile | Total Pkgs | `coim_*` Pkgs | `App.framework` (KiB) | Delta vs Baseline (KiB) | `.app` Bundle (MiB) | Forbidden Verified Absent |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `app_01_empty_baseline` | 8 | 0 | 6,182.4 | +0.0 | 36.12 | 4 |
+| `app_02_bpmn_viewer_only` | 15 | 5 | 11,115.1 | **+4,932.7** | 40.94 | 13 |
+| `app_03_bpmn_full_sdk` | 20 | 10 | 15,679.4 | **+9,497.1** | 45.40 | 9 |
+| `app_04_erd_viewer_only` | 12 | 4 | 10,154.1 | **+3,971.8** | 40.00 | 14 |
+| `app_05_erd_full_sdk` | 16 | 8 | 11,979.9 | **+5,797.5** | 41.79 | 11 |
+| `app_06_collab_bpmn` | 24 | 14 | 15,903.6 | **+9,721.3** | 45.62 | 5 |
+| `app_07_live_readonly_bpmn_viewer` | 17 | 7 | 11,435.4 | **+5,253.0** | 41.25 | 10 |
+
+Key takeaways:
+- **BPMN viewer-only (`coim_flutter_bpmnviewer`)** adds **48.1% less** AOT delta than the full BPMN SDK (`+4.82 MiB` vs `+9.27 MiB`, saving `4.46 MiB` and 5 `coim_*` packages).
+- **ERD viewer-only (`coim_flutter_erdviewer`)** adds **31.5% less** AOT delta than the full ERD SDK (`+3.88 MiB` vs `+5.66 MiB`, saving `1.78 MiB` and 4 `coim_*` packages).
+- **Collaboration-enabled BPMN (`app_06_collab_bpmn`)** wires `CollabSessionController`, `WebSocketCollabTransport`, `BpmnCollabAdapter`, `CoimCollabCanvasBridge`, `CoimCollabPresencePainter`, `CoimCollabParticipantBar`, `CoimCollabConflictBanner`, `CoimCollabCommentsPanel`, `CoimCollabCommentBadges`, and `CoimCollabHistoryDrawer` — adding **`+224.2 KiB`** AOT delta over `app_03_bpmn_full_sdk`.
+- **Live read-only BPMN monitoring (`app_07_live_readonly_bpmn_viewer`)** wires `CollabSessionController` (viewer role), `WebSocketCollabTransport`, `CollabReadOnlyBridge`, `CoimCollabCanvasBridge`, `CoimCollabPresencePainter`, `CoimCollabParticipantBar`, and `CoimCollabCommentBadges` — adding **`+320.3 KiB`** over `app_02_bpmn_viewer_only` while pulling strictly 7 `coim_*` packages with **zero** `coim_bpmn_modeler`, `coim_diagram_core`, `coim_diagram_flutter`, or `coim_feel` (and staying **4.14 MiB smaller** than `app_03_bpmn_full_sdk`).
+- **Methodology correction:** An earlier probe revision only referenced collaboration types via `debugPrint('$Type')`, allowing Flutter AOT tree-shaking to eliminate collaboration runtime code (resulting in identical sizes). Probes `app_06` and `app_07` now instantiate and mount full runtime collaboration widget trees.
+
+## 6. Ecosystem Benchmarks (ERD, Viewer vs Modeler, Collaboration — Native AOT)
+
+Measured via Native AOT compilation (`dart compile exe benchmarks/bin/run_ecosystem_benchmarks.dart`) on `macos_arm64` (Dart `3.14.3`). Saved in [`benchmarks/ecosystem_results.json`](../benchmarks/ecosystem_results.json).
+
+- **BPMN 500-Node (`1,000` elements) Viewer vs Modeler (5 equal warmups each, 20 alternating timed runs + isolated subprocess RSS):**
+  - `HeadlessBpmnViewer`: init `0.123 ms` median (`0.126 ms` mean, `0.139 ms` p95) | `importXmlSync` **`8.27 ms`** median (`8.30 ms` mean, `8.56 ms` p95) | isolated subprocess `maxRss = 57.0 MiB` (`56.5 MiB` current RSS)
+  - `HeadlessBpmnModeler`: init `0.209 ms` median (`0.206 ms` mean, `0.225 ms` p95) | `importXmlSync` **`8.38 ms`** median (`8.35 ms` mean, `8.49 ms` p95) | isolated subprocess `maxRss = 58.1 MiB` (`55.6 MiB` current RSS)
+  - **Methodology correction:** An earlier run executed inside the Dart JIT VM with 1 warmup and 1 timed run, causing `HeadlessBpmnViewer` (`23.96 ms`) to pay cold JIT compilation before `HeadlessBpmnModeler` (`16.25 ms`) executed. Under Native AOT with equal warmup and alternating runs, `HeadlessBpmnViewer` initializes **41% faster** (`0.123 ms` vs `0.209 ms`), imports slightly faster at median (`8.27 ms` vs `8.38 ms`), and peaks slightly lower in RSS (`57.0 MiB` vs `58.1 MiB`).
+- **ERD Multi-Schema SQL Benchmarks (Native AOT):**
+
+| Tables | Relationships | SQL Bytes | JSON Bytes | Parse (ms) | AutoLayout (ms) | Scene Build (ms) | Validate (ms) | JSON Round-Trip (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 100 | 99 | 20,433 | 76,960 | 1.90 | 0.08 | 0.13 | 0.10 | 1.09 |
+| 500 | 499 | 103,232 | 389,468 | 8.89 | 0.29 | 0.54 | 1.23 | 5.38 |
+| 1,000 | 999 | 206,732 | 780,977 | 25.29 | 0.55 | 1.17 | 4.90 | 12.92 |
+
+- **Live Collaboration Loopback WebSocket (`1,000` burst ops, `maxOpsPerSecond: 10000`, Native AOT):**
+  - Delivered: **`1,000 / 1,000`** (`66.76 ms` total wall time, `1.28 MiB` RSS delta)
+  - Wire payload: **`293.2 B/op`** average
+  - Broadcast latency: `p50 = 49.64 ms`, `p95 = 56.61 ms`, `p99 = 57.23 ms` (burst-queued)
+  - Cold reconnect catch-up to `rev 1,000`: **`9.03 ms`**

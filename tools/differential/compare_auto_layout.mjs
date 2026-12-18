@@ -23,7 +23,7 @@ function runJson(cmd, args, cwd) {
 const oracle = runJson('node', [path.join(__dirname, 'auto_layout_oracle.mjs')], __dirname);
 const dart = runJson(
   'dart',
-  ['run', 'packages/bpmn_modeler/tool/auto_layout_diff_runner.dart', repoRoot],
+  ['run', 'packages/coim_bpmn_modeler/tool/auto_layout_diff_runner.dart', repoRoot],
   repoRoot,
 );
 

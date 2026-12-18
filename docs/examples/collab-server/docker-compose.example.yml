@@ -1,0 +1,22 @@
+# Self-hosted Coim Collaboration Server example (behind your TLS reverse proxy)
+# Replace placeholder tokens before running. Do NOT commit real tokens.
+services:
+  coim-collab:
+    build:
+      context: ../../..
+      dockerfile: packages/coim_collab_server/Dockerfile
+    image: coim-collab-server:0.1.0
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 256m
+    cpus: "0.5"
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      COIM_EDITOR_TOKEN: "${COIM_EDITOR_TOKEN:-replace-with-strong-random-token}"
+      COIM_VIEWER_TOKEN: "${COIM_VIEWER_TOKEN:-replace-with-strong-random-viewer-token}"
+    volumes:
+      - collab_data:/data
+
+volumes:
+  collab_data:

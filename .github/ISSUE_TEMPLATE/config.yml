@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation & Guides
+    url: https://diagrams.coim.uk/docs
+    about: Read installation, architecture, mobile, and deployment guides.
+  - name: Security Vulnerability Report
+    url: https://github.com/coimstark/coim-diagramming/security/advisories/new
+    about: Report security issues privately instead of opening a public issue.

@@ -91,7 +91,7 @@ const oracle = runJson(
 );
 const dart = runJson(
   'dart',
-  ['run', 'packages/bpmn_modeler/tool/simulation_diff_runner.dart', repoRoot],
+  ['run', 'packages/coim_bpmn_modeler/tool/simulation_diff_runner.dart', repoRoot],
   repoRoot,
 );
 

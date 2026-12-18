@@ -1,0 +1,30 @@
+name: coim_diagram_scene
+description: "Domain-independent pure-Dart diagram scene graph, geometry, spatial index, selection, search, and read-only canvas contracts for Coim."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_scene
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_diagram_scene/
+topics:
+  - diagram
+  - scene-graph
+  - geometry
+  - spatial-index
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  collection: ^1.19.1
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0

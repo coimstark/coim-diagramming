@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a bug in any Coim diagramming package.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - coim_flutter_bpmnviewer
+        - coim_flutter_bpmn
+        - coim_flutter_erdviewer
+        - coim_flutter_erd
+        - coim_flutter_collab
+        - coim_bpmn_moddle
+        - coim_bpmn_viewer_core
+        - coim_bpmn_modeler
+        - coim_bpmn_collab
+        - coim_erd_core
+        - coim_erd_modeler
+        - coim_erd_collab
+        - coim_diagram_scene
+        - coim_diagram_core
+        - coim_diagram_flutter_viewer
+        - coim_diagram_flutter
+        - coim_feel
+        - coim_collab_core
+        - coim_collab_server
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package Version & Flutter/Dart Version
+      placeholder: "e.g. 0.1.0 | Flutter 3.50.3 | Dart 3.14.3"
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Affected Platforms
+      options:
+        - label: Android
+        - label: iOS / iPadOS
+        - label: macOS
+        - label: Windows
+        - label: Linux
+        - label: Pure Dart / CLI / Server
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal XML, SQL, or Dart code snippet demonstrating the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true

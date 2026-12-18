@@ -1,0 +1,31 @@
+name: coim_bpmn_moddle
+description: "Pure-Dart BPMN 2.0.2 metamodel with BPMNDI, Camunda 7, Zeebe, and color descriptors plus lossless streaming XML parsing and export."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_bpmn_moddle
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_bpmn_moddle/
+topics:
+  - bpmn
+  - xml
+  - moddle
+  - workflow
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  collection: ^1.19.1
+  meta: ^1.17.0
+  xml: ^7.2.0
+
+dev_dependencies:
+  test: ^1.25.0

@@ -1,5 +1,5 @@
-name: bpmn_benchmarks
-description: Reproducible performance benchmark suite for bpmn-dart.
+name: coim_benchmarks
+description: Reproducible performance benchmark suite for the Coim native diagramming ecosystem.
 publish_to: none
 resolution: workspace
 
@@ -8,6 +8,14 @@ environment:
 
 dependencies:
   benchmark_harness: ^2.4.0
-  bpmn_modeler: ^0.1.0
-  bpmn_moddle: ^0.1.0
-  diagram_core: ^0.1.0
+  coim_bpmn_collab: ^0.1.0
+  coim_bpmn_moddle: ^0.1.0
+  coim_bpmn_modeler: ^0.1.0
+  coim_bpmn_viewer_core: ^0.1.0
+  coim_collab_core: ^0.1.0
+  coim_collab_server: ^0.1.0
+  coim_diagram_core: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_erd_collab: ^0.1.0
+  coim_erd_core: ^0.1.0
+  coim_erd_modeler: ^0.1.0

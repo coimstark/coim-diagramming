@@ -1,4 +1,4 @@
-import 'package:bpmn_flutter/bpmn_flutter.dart';
+import 'package:coim_flutter_bpmn/bpmn.dart';
 
 /// Built-in representative BPMN 2.0.2 sample models for the example app.
 final class SampleBpmnDocument {
@@ -355,7 +355,11 @@ const String _orderFulfillmentXml = '''
       <bpmndi:BPMNEdge id="Flow_No_di" bpmnElement="Flow_No"><di:waypoint x="415" y="114" /><di:waypoint x="680" y="114" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="440" y="260" /><di:waypoint x="680" y="260" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_SLA_di" bpmnElement="Flow_SLA"><di:waypoint x="438" y="300" /><di:waypoint x="530" y="300" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Msg_Confirm_di" bpmnElement="Msg_Confirm"><di:waypoint x="370" y="300" /><di:waypoint x="370" y="385" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_Confirm_di" bpmnElement="Msg_Confirm">
+        <di:waypoint x="370" y="300" />
+        <di:waypoint x="370" y="385" />
+        <bpmndi:BPMNLabel><dc:Bounds x="268" y="316" width="84" height="16" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

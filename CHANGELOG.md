@@ -1,17 +1,25 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 — 2026-12-19
 
-Initial production release of the `bpmn-dart` native Dart & Flutter BPMN 2.0.2 SDK (`diagram_core`, `bpmn_moddle`, `bpmn_modeler`, `diagram_flutter`, `bpmn_flutter`). Zero WebView, zero browser, zero JavaScript runtime in production.
+Initial public launch of the **Coim Native Diagramming Ecosystem** (`19` packages across `4` acyclic tiers, MIT license for original Coim code):
 
-### Core Packages & Features
-- **`diagram_core`**: Framework-independent pure-Dart diagram engine (`CommandStack` with atomic transactions & rollback, `EventBus`, `Rules`, QuadTree `SpatialIndex`, `ManhattanLayout`, `GeometricConnectionDocking`, snapping, align/distribute, copy/paste, space tool, auto-place, auto-resize, `AutoScrollController`, `KeepSelectionVisible`, `DiagramScheduler`, `DiagramTranslator`).
-- **`bpmn_moddle`**: Deterministic code-generated BPMN 2.0.2 + BPMNDI + DC + DI + `bioc`/`color` + Camunda 7 + Camunda 8 / Zeebe metamodel (`10` `*.g.dart` files verified via FIPS 180-4 SHA-256 `tools/codegen/bin/verify_codegen.dart`), dynamic `ModdlePackageDescriptor` registration, lossless XML round-trip, and structured parse/security diagnostics.
-- **`bpmn_modeler`**: Headless BPMN modeling engine (`HeadlessBpmnModeler`, 26 behaviors, `BpmnRules`, `BpmnUpdater`, `BpmnLayouter`, `BpmnReplace`, `BpmnImporter` with multi-plane drilldown), `BpmnAutoLayout` (incl. collaborations/lanes), `BpmnDiffer`, `BpmnLinter` (29 rules + undoable `BpmnLintQuickFixProvider`), `BpmnTokenSimulator` (full `TokenScope` / `SimulatorSubscription` / 17 behaviors / replay history / deadlock diagnostics), pure-Dart DMN FEEL lexer/parser/variable extractor/completion (`FeelParser`, `FeelCompletion`), pure-Dart JSON Element Templates engine (`ElementTemplateRegistry`, `ElementTemplateApplicator`), OMG BPMN 2.0.2 Choreography & Conversation modeling, and `BpmnSvgExporter`.
-- **`diagram_flutter`**: BPMN-agnostic Flutter Canvas renderer (`DiagramCanvasWidget`, `RepaintBoundary` layers, bounded `Path`/`TextPainter` caches, adaptive LOD), mobile-first multi-touch/stylus/mouse/keyboard gesture state machine, inline `DiagramDirectEditor`, overlays, and `Semantics`.
-- **`bpmn_flutter`**: Public responsive Flutter SDK (`BpmnViewer`, `BpmnModeler`, `BpmnModelerController`, two-layer `BpmnMinimap`, `BpmnElementRenderer`, vector `BpmnSymbolIcon`, `BpmnPngExporter`), full Camunda 7 (17 groups) & Camunda 8 / Zeebe (14 groups) properties panels, searchable `BpmnElementTemplatePicker`, native `BpmnFeelEditor`, Choreography & Conversation rendering/palette/properties, `BpmnLintPanel`, `BpmnSimulationControls`, `BpmnLocalizations` (`en`, `de`, `id`), and public extension contracts.
+### Public Consumer Packages
+- **`coim_flutter_bpmnviewer`** — Lightweight native Flutter BPMN 2.0.2 viewer (zero editor, simulation, FEEL, Element Template, or collaboration dependencies).
+- **`coim_flutter_bpmn`** — Full native Flutter BPMN 2.0.2 SDK (re-exporting `coim_flutter_bpmnviewer`) with adaptive editor, properties panels (Standard, Camunda 7, Camunda 8/Zeebe), native JSON Element Templates, FEEL editor, `bpmnlint`-compatible linting, structural diffing, auto-layout, Choreography & Conversation support, and native token simulation.
+- **`coim_flutter_erdviewer`** — Lightweight native Flutter Crow's Foot ERD viewer (zero editor or BPMN dependencies).
+- **`coim_flutter_erd`** — Full native Flutter ERD SDK (re-exporting `coim_flutter_erdviewer`) with adaptive schema editing, PostgreSQL/MySQL/SQLite/SQL Server SQL DDL import/export, JSON codec, validation, and auto-layout.
 
-### Release Engineering & Verification
-- **166 audited capabilities** in `upstream/compatibility_matrix.json`: `109 verified_equivalent`, `52 verified_native_equivalent`, `4 intentionally_different`, `1 not_applicable`, `0 partially_implemented`.
-- **7 upstream differential oracles** (`--verify-oracle` negative controls): `compare_moddle` (`612/612`), `compare_modeler` (`22/22`), `compare_differ` (`28/28`), `compare_linter` (`212/212`, `2,387` exact rule reports), `compare_auto_layout` (`166/166`), `compare_rendering` (`6/6`, incl. `04_data_artifacts_colors` `28/28` & `complex.bpmn` `389/389`), and `compare_simulation` (`77/77`).
-- **Permanent release tooling** under `tools/release/`: `release_manifest.json`, `verify_release_consumers.py`, and `verify_repo_reproducibility.py`.
+### Shared Foundation, Headless & Collaboration Packages
+- **Tier 1:** `coim_diagram_scene`, `coim_bpmn_moddle`, `coim_feel`
+- **Tier 2:** `coim_diagram_core`, `coim_diagram_flutter_viewer`, `coim_bpmn_viewer_core`, `coim_erd_core`, `coim_collab_core`
+- **Tier 3:** `coim_diagram_flutter`, `coim_bpmn_modeler`, `coim_erd_modeler`, `coim_collab_server`, `coim_flutter_collab`
+- **Tier 4:** `coim_bpmn_collab`, `coim_erd_collab`
+
+### Highlights & Release Fixes
+- Fixed `Msg_Confirm_di` message-flow label overlap in the reference Order Fulfillment BPMN diagram.
+- Corrected ecosystem benchmark methodology to Native AOT with equal warmups, alternating timed iterations, separated init vs import timing, and isolated subprocess RSS.
+- Wired real runtime collaboration controllers, transports, and widgets into AOT footprint probes (`app_06_collab_bpmn` and `app_07_live_readonly_bpmn_viewer`).
+- Added self-hosted multi-stage Dart AOT container (`packages/coim_collab_server/Dockerfile`) and deployment guide (`docs/server-deployment.md`).
+- Added OIDC automated package publishing workflow (`.github/workflows/publish-package.yml`) using disjoint `<package>-v<version>` tags.
+- Updated package metadata, standalone READMEs, licensing/upstream attribution, and honest `flutter: ">=3.50.0"` constraints across all 19 packages.
