@@ -28,7 +28,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - run: python3 -c "import yaml" || pip3 install --user pyyaml
+      - run: python3 -c "import yaml" || pip3 install --user --break-system-packages pyyaml || pip3 install --user pyyaml
       - run: flutter pub get
       - name: Verify deterministic moddle codegen (SHA-256 + clean snapshot)
         run: dart run tools/codegen/bin/verify_codegen.dart
@@ -120,7 +120,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - run: python3 -c "import yaml" || pip3 install --user pyyaml
+      - run: python3 -c "import yaml" || pip3 install --user --break-system-packages pyyaml || pip3 install --user pyyaml
       - run: flutter pub get
       - run: |
           flutter analyze \

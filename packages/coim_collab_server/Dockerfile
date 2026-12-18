@@ -21,7 +21,7 @@ RUN sed -i '/^resolution:[[:space:]]*workspace[[:space:]]*$/d' \
       > packages/coim_collab_core/pubspec_overrides.yaml
 
 WORKDIR /src/packages/coim_collab_server
-RUN dart pub get && dart compile exe bin/coim_collab_server.dart -o /out/coim_collab_server
+RUN mkdir -p /out && dart pub get && dart compile exe bin/coim_collab_server.dart -o /out/coim_collab_server
 
 FROM gcr.io/distroless/cc-debian12:nonroot
 WORKDIR /app
