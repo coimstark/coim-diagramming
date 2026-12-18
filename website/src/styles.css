@@ -153,6 +153,9 @@ h3 { font-size: 17px; line-height: 1.35; margin: 0 0 8px; }
 /* Cards & Grids */
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid-2 > *, .grid-3 > *, .hero-grid > * { min-width: 0; }
+.code-wrap { max-width: 100%; min-width: 0; }
+.preview-frame { max-width: 100%; min-width: 0; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
