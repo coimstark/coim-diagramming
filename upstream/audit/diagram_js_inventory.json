@@ -1,0 +1,1072 @@
+{
+  "totalFiles": 214,
+  "coreGroups": {
+    "root": [
+      {
+        "path": "Diagram.js",
+        "browserDependent": false
+      }
+    ],
+    "command": [
+      {
+        "path": "command/CommandInterceptor.js",
+        "browserDependent": false
+      },
+      {
+        "path": "command/CommandStack.js",
+        "browserDependent": false
+      },
+      {
+        "path": "command/index.js",
+        "browserDependent": false
+      }
+    ],
+    "core": [
+      {
+        "path": "core/Canvas.js",
+        "browserDependent": true
+      },
+      {
+        "path": "core/ElementFactory.js",
+        "browserDependent": false
+      },
+      {
+        "path": "core/ElementRegistry.js",
+        "browserDependent": true
+      },
+      {
+        "path": "core/EventBus.js",
+        "browserDependent": false
+      },
+      {
+        "path": "core/GraphicsFactory.js",
+        "browserDependent": true
+      },
+      {
+        "path": "core/index.js",
+        "browserDependent": false
+      }
+    ],
+    "draw": [
+      {
+        "path": "draw/BaseRenderer.js",
+        "browserDependent": true
+      },
+      {
+        "path": "draw/DefaultRenderer.js",
+        "browserDependent": true
+      },
+      {
+        "path": "draw/Styles.js",
+        "browserDependent": false
+      },
+      {
+        "path": "draw/index.js",
+        "browserDependent": false
+      }
+    ],
+    "i18n": [
+      {
+        "path": "i18n/I18N.js",
+        "browserDependent": false
+      },
+      {
+        "path": "i18n/index.js",
+        "browserDependent": false
+      },
+      {
+        "path": "i18n/translate/index.js",
+        "browserDependent": false
+      },
+      {
+        "path": "i18n/translate/translate.js",
+        "browserDependent": false
+      }
+    ],
+    "layout": [
+      {
+        "path": "layout/BaseLayouter.js",
+        "browserDependent": false
+      },
+      {
+        "path": "layout/ConnectionDocking.js",
+        "browserDependent": false
+      },
+      {
+        "path": "layout/CroppingConnectionDocking.js",
+        "browserDependent": false
+      },
+      {
+        "path": "layout/LayoutUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "layout/ManhattanLayout.js",
+        "browserDependent": false
+      }
+    ],
+    "model": [
+      {
+        "path": "model/index.js",
+        "browserDependent": false
+      }
+    ],
+    "navigation": [
+      {
+        "path": "navigation/keyboard-move/KeyboardMove.js",
+        "browserDependent": false
+      },
+      {
+        "path": "navigation/keyboard-move/index.js",
+        "browserDependent": false
+      },
+      {
+        "path": "navigation/movecanvas/MoveCanvas.js",
+        "browserDependent": true
+      },
+      {
+        "path": "navigation/movecanvas/index.js",
+        "browserDependent": false
+      },
+      {
+        "path": "navigation/zoomscroll/ZoomScroll.js",
+        "browserDependent": true
+      },
+      {
+        "path": "navigation/zoomscroll/ZoomUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "navigation/zoomscroll/index.js",
+        "browserDependent": false
+      }
+    ],
+    "ui": [
+      {
+        "path": "ui/index.js",
+        "browserDependent": false
+      }
+    ],
+    "util": [
+      {
+        "path": "util/AttachUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/ClickTrap.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Collections.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Cursor.js",
+        "browserDependent": true
+      },
+      {
+        "path": "util/Elements.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/EscapeUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Event.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Geometry.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/GraphicsUtil.js",
+        "browserDependent": true
+      },
+      {
+        "path": "util/IdGenerator.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/LineIntersection.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Math.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/ModelUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Mouse.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Platform.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/PositionUtil.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/Removal.js",
+        "browserDependent": false
+      },
+      {
+        "path": "util/RenderUtil.js",
+        "browserDependent": true
+      },
+      {
+        "path": "util/SvgTransformUtil.js",
+        "browserDependent": true
+      },
+      {
+        "path": "util/Text.js",
+        "browserDependent": true
+      }
+    ]
+  },
+  "featureCount": 49,
+  "features": [
+    {
+      "name": "align-elements",
+      "files": [
+        "features/align-elements/AlignElements.js",
+        "features/align-elements/index.js"
+      ],
+      "init": [
+        "alignElements"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "attach-support",
+      "files": [
+        "features/attach-support/AttachSupport.js",
+        "features/attach-support/index.js"
+      ],
+      "init": [
+        "attachSupport"
+      ],
+      "depends": [
+        "RulesModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "auto-place",
+      "files": [
+        "features/auto-place/AutoPlace.js",
+        "features/auto-place/AutoPlaceSelectionBehavior.js",
+        "features/auto-place/AutoPlaceUtil.js",
+        "features/auto-place/index.js"
+      ],
+      "init": [
+        "autoPlaceSelectionBehavior"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "auto-resize",
+      "files": [
+        "features/auto-resize/AutoResize.js",
+        "features/auto-resize/AutoResizeProvider.js",
+        "features/auto-resize/index.js"
+      ],
+      "init": [
+        "autoResize"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [
+        "element.autoResize"
+      ],
+      "browserDependent": false
+    },
+    {
+      "name": "auto-scroll",
+      "files": [
+        "features/auto-scroll/AutoScroll.js",
+        "features/auto-scroll/index.js"
+      ],
+      "init": [
+        "autoScroll"
+      ],
+      "depends": [
+        "DraggingModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "bendpoints",
+      "files": [
+        "features/bendpoints/BendpointMove.js",
+        "features/bendpoints/BendpointMovePreview.js",
+        "features/bendpoints/BendpointSnapping.js",
+        "features/bendpoints/BendpointUtil.js",
+        "features/bendpoints/Bendpoints.js",
+        "features/bendpoints/ConnectionSegmentMove.js",
+        "features/bendpoints/GeometricUtil.js",
+        "features/bendpoints/index.js"
+      ],
+      "init": [
+        "bendpoints",
+        "bendpointSnapping",
+        "bendpointMovePreview"
+      ],
+      "depends": [
+        "DraggingModule",
+        "RulesModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "change-support",
+      "files": [
+        "features/change-support/ChangeSupport.js",
+        "features/change-support/index.js"
+      ],
+      "init": [
+        "changeSupport"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "clipboard",
+      "files": [
+        "features/clipboard/Clipboard.js",
+        "features/clipboard/index.js"
+      ],
+      "init": [],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "complex-preview",
+      "files": [
+        "features/complex-preview/ComplexPreview.js",
+        "features/complex-preview/index.js"
+      ],
+      "init": [
+        "complexPreview"
+      ],
+      "depends": [
+        "PreviewSupportModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "connect",
+      "files": [
+        "features/connect/Connect.js",
+        "features/connect/ConnectPreview.js",
+        "features/connect/index.js"
+      ],
+      "init": [
+        "connectPreview"
+      ],
+      "depends": [
+        "SelectionModule",
+        "RulesModule",
+        "DraggingModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "connection-preview",
+      "files": [
+        "features/connection-preview/ConnectionPreview.js",
+        "features/connection-preview/index.js"
+      ],
+      "init": [
+        "connectionPreview"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "context-pad",
+      "files": [
+        "features/context-pad/ContextPad.js",
+        "features/context-pad/index.js"
+      ],
+      "init": [],
+      "depends": [
+        "InteractionEventsModule",
+        "SchedulerModule",
+        "OverlaysModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "copy-paste",
+      "files": [
+        "features/copy-paste/CopyPaste.js",
+        "features/copy-paste/index.js"
+      ],
+      "init": [
+        "copyPaste"
+      ],
+      "depends": [
+        "ClipboardModule",
+        "CreateModule",
+        "MouseModule",
+        "RulesModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "create",
+      "files": [
+        "features/create/Create.js",
+        "features/create/CreateConnectPreview.js",
+        "features/create/CreatePreview.js",
+        "features/create/index.js"
+      ],
+      "init": [
+        "create",
+        "createPreview"
+      ],
+      "depends": [
+        "DraggingModule",
+        "PreviewSupportModule",
+        "RulesModule",
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "distribute-elements",
+      "files": [
+        "features/distribute-elements/DistributeElements.js",
+        "features/distribute-elements/index.js"
+      ],
+      "init": [
+        "distributeElements"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "dragging",
+      "files": [
+        "features/dragging/Dragging.js",
+        "features/dragging/index.js"
+      ],
+      "init": [],
+      "depends": [
+        "HoverFixModule",
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "editor-actions",
+      "files": [
+        "features/editor-actions/EditorActions.js",
+        "features/editor-actions/index.js"
+      ],
+      "init": [
+        "editorActions"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "global-connect",
+      "files": [
+        "features/global-connect/GlobalConnect.js",
+        "features/global-connect/index.js"
+      ],
+      "init": [],
+      "depends": [
+        "ConnectModule",
+        "RulesModule",
+        "DraggingModule",
+        "ToolManagerModule",
+        "MouseModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "grid-snapping",
+      "files": [
+        "features/grid-snapping/GridSnapping.js",
+        "features/grid-snapping/GridUtil.js",
+        "features/grid-snapping/behavior/ResizeBehavior.js",
+        "features/grid-snapping/behavior/SpaceToolBehavior.js",
+        "features/grid-snapping/behavior/index.js",
+        "features/grid-snapping/index.js"
+      ],
+      "init": [
+        "gridSnapping"
+      ],
+      "depends": [
+        "GridSnappingBehaviorModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "hand-tool",
+      "files": [
+        "features/hand-tool/HandTool.js",
+        "features/hand-tool/index.js"
+      ],
+      "init": [
+        "handTool"
+      ],
+      "depends": [
+        "ToolManagerModule",
+        "MouseModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "hover-fix",
+      "files": [
+        "features/hover-fix/HoverFix.js",
+        "features/hover-fix/index.js"
+      ],
+      "init": [
+        "hoverFix"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "hover-tooltip",
+      "files": [
+        "features/hover-tooltip/HoverTooltip.js",
+        "features/hover-tooltip/index.js"
+      ],
+      "init": [
+        "hoverTooltip"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "interaction-events",
+      "files": [
+        "features/interaction-events/InteractionEvents.js",
+        "features/interaction-events/index.js"
+      ],
+      "init": [
+        "interactionEvents"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "keep-selection-visible",
+      "files": [
+        "features/keep-selection-visible/KeepSelectionVisible.js",
+        "features/keep-selection-visible/index.js"
+      ],
+      "init": [
+        "keepSelectionVisible"
+      ],
+      "depends": [
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "keyboard",
+      "files": [
+        "features/keyboard/Keyboard.js",
+        "features/keyboard/KeyboardBindings.js",
+        "features/keyboard/KeyboardUtil.js",
+        "features/keyboard/index.js"
+      ],
+      "init": [
+        "keyboard",
+        "keyboardBindings"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "keyboard-move-selection",
+      "files": [
+        "features/keyboard-move-selection/KeyboardMoveSelection.js",
+        "features/keyboard-move-selection/index.js"
+      ],
+      "init": [
+        "keyboardMoveSelection"
+      ],
+      "depends": [
+        "KeyboardModule",
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "label-support",
+      "files": [
+        "features/label-support/LabelSupport.js",
+        "features/label-support/index.js"
+      ],
+      "init": [
+        "labelSupport"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "lasso-tool",
+      "files": [
+        "features/lasso-tool/LassoTool.js",
+        "features/lasso-tool/index.js"
+      ],
+      "init": [
+        "lassoTool"
+      ],
+      "depends": [
+        "ToolManagerModule",
+        "MouseModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "modeling",
+      "files": [
+        "features/modeling/Modeling.js",
+        "features/modeling/cmd/AlignElementsHandler.js",
+        "features/modeling/cmd/AppendShapeHandler.js",
+        "features/modeling/cmd/CreateConnectionHandler.js",
+        "features/modeling/cmd/CreateElementsHandler.js",
+        "features/modeling/cmd/CreateLabelHandler.js",
+        "features/modeling/cmd/CreateShapeHandler.js",
+        "features/modeling/cmd/DeleteConnectionHandler.js",
+        "features/modeling/cmd/DeleteElementsHandler.js",
+        "features/modeling/cmd/DeleteShapeHandler.js",
+        "features/modeling/cmd/DistributeElementsHandler.js",
+        "features/modeling/cmd/LayoutConnectionHandler.js",
+        "features/modeling/cmd/MoveConnectionHandler.js",
+        "features/modeling/cmd/MoveElementsHandler.js",
+        "features/modeling/cmd/MoveShapeHandler.js",
+        "features/modeling/cmd/NoopHandler.js",
+        "features/modeling/cmd/ReconnectConnectionHandler.js",
+        "features/modeling/cmd/ReplaceShapeHandler.js",
+        "features/modeling/cmd/ResizeShapeHandler.js",
+        "features/modeling/cmd/SpaceToolHandler.js",
+        "features/modeling/cmd/ToggleShapeCollapseHandler.js",
+        "features/modeling/cmd/UpdateAttachmentHandler.js",
+        "features/modeling/cmd/UpdateWaypointsHandler.js",
+        "features/modeling/cmd/helper/AnchorsHelper.js",
+        "features/modeling/cmd/helper/MoveClosure.js",
+        "features/modeling/cmd/helper/MoveHelper.js",
+        "features/modeling/index.js"
+      ],
+      "init": [
+        "modeling"
+      ],
+      "depends": [
+        "CommandModule",
+        "ChangeSupportModule",
+        "SelectionModule",
+        "RulesModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "mouse",
+      "files": [
+        "features/mouse/Mouse.js",
+        "features/mouse/index.js"
+      ],
+      "init": [
+        "mouse"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "move",
+      "files": [
+        "features/move/Move.js",
+        "features/move/MovePreview.js",
+        "features/move/index.js"
+      ],
+      "init": [
+        "move",
+        "movePreview"
+      ],
+      "depends": [
+        "InteractionEventsModule",
+        "SelectionModule",
+        "OutlineModule",
+        "RulesModule",
+        "DraggingModule",
+        "PreviewSupportModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "ordering",
+      "files": [
+        "features/ordering/OrderingProvider.js"
+      ],
+      "init": [],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "outline",
+      "files": [
+        "features/outline/MultiSelectionOutline.js",
+        "features/outline/Outline.js",
+        "features/outline/index.js"
+      ],
+      "init": [
+        "outline",
+        "multiSelectionOutline"
+      ],
+      "depends": [
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "overlays",
+      "files": [
+        "features/overlays/Overlays.js",
+        "features/overlays/index.js"
+      ],
+      "init": [
+        "overlays"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "palette",
+      "files": [
+        "features/palette/Palette.js",
+        "features/palette/PaletteTooltip.js",
+        "features/palette/PaletteTooltipComponent.js",
+        "features/palette/index.js"
+      ],
+      "init": [
+        "palette",
+        "paletteTooltip"
+      ],
+      "depends": [
+        "HoverTooltipModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "popup-menu",
+      "files": [
+        "features/popup-menu/PopupMenu.js",
+        "features/popup-menu/PopupMenuBreadcrumbs.js",
+        "features/popup-menu/PopupMenuComponent.js",
+        "features/popup-menu/PopupMenuHeader.js",
+        "features/popup-menu/PopupMenuItem.js",
+        "features/popup-menu/PopupMenuList.js",
+        "features/popup-menu/index.js"
+      ],
+      "init": [
+        "popupMenu"
+      ],
+      "depends": [
+        "Search"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "preview-support",
+      "files": [
+        "features/preview-support/PreviewSupport.js",
+        "features/preview-support/index.js"
+      ],
+      "init": [
+        "previewSupport"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "replace",
+      "files": [
+        "features/replace/Replace.js",
+        "features/replace/ReplaceSelectionBehavior.js",
+        "features/replace/index.js"
+      ],
+      "init": [
+        "replace",
+        "replaceSelectionBehavior"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "resize",
+      "files": [
+        "features/resize/Resize.js",
+        "features/resize/ResizeHandles.js",
+        "features/resize/ResizePreview.js",
+        "features/resize/ResizeUtil.js",
+        "features/resize/index.js"
+      ],
+      "init": [
+        "resize",
+        "resizePreview",
+        "resizeHandles"
+      ],
+      "depends": [
+        "RulesModule",
+        "DraggingModule",
+        "PreviewSupportModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "root-elements",
+      "files": [
+        "features/root-elements/RootElementsBehavior.js",
+        "features/root-elements/index.js"
+      ],
+      "init": [
+        "rootElementsBehavior"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "rules",
+      "files": [
+        "features/rules/RuleProvider.js",
+        "features/rules/Rules.js",
+        "features/rules/index.js"
+      ],
+      "init": [
+        "rules"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [
+        "shape.resize"
+      ],
+      "browserDependent": false
+    },
+    {
+      "name": "scheduler",
+      "files": [
+        "features/scheduler/Scheduler.js",
+        "features/scheduler/index.js"
+      ],
+      "init": [],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "search",
+      "files": [
+        "features/search/index.js",
+        "features/search/search.js"
+      ],
+      "init": [],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "search-pad",
+      "files": [
+        "features/search-pad/SearchPad.js",
+        "features/search-pad/index.js"
+      ],
+      "init": [],
+      "depends": [
+        "TranslateModule",
+        "OverlaysModule",
+        "SelectionModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "selection",
+      "files": [
+        "features/selection/Selection.js",
+        "features/selection/SelectionBehavior.js",
+        "features/selection/SelectionVisuals.js",
+        "features/selection/index.js"
+      ],
+      "init": [
+        "selectionVisuals",
+        "selectionBehavior"
+      ],
+      "depends": [
+        "InteractionEventsModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": false
+    },
+    {
+      "name": "snapping",
+      "files": [
+        "features/snapping/CreateMoveSnapping.js",
+        "features/snapping/ResizeSnapping.js",
+        "features/snapping/SnapContext.js",
+        "features/snapping/SnapUtil.js",
+        "features/snapping/Snapping.js",
+        "features/snapping/index.js"
+      ],
+      "init": [
+        "createMoveSnapping",
+        "resizeSnapping",
+        "snapping"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "space-tool",
+      "files": [
+        "features/space-tool/SpaceTool.js",
+        "features/space-tool/SpaceToolPreview.js",
+        "features/space-tool/SpaceUtil.js",
+        "features/space-tool/index.js"
+      ],
+      "init": [
+        "spaceToolPreview"
+      ],
+      "depends": [
+        "DraggingModule",
+        "RulesModule",
+        "ToolManagerModule",
+        "PreviewSupportModule",
+        "MouseModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "tool-manager",
+      "files": [
+        "features/tool-manager/ToolManager.js",
+        "features/tool-manager/index.js"
+      ],
+      "init": [
+        "toolManager"
+      ],
+      "depends": [
+        "DraggingModule"
+      ],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    },
+    {
+      "name": "tooltips",
+      "files": [
+        "features/tooltips/Tooltips.js",
+        "features/tooltips/index.js"
+      ],
+      "init": [
+        "tooltips"
+      ],
+      "depends": [],
+      "commands": [],
+      "rules": [],
+      "browserDependent": true
+    }
+  ]
+}

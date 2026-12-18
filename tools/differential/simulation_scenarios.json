@@ -1,0 +1,577 @@
+[
+  {
+    "name": "simple",
+    "fixture": "Simulator.simple.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "simple_wait_and_continue",
+    "fixture": "Simulator.simple.bpmn",
+    "actions": [
+      { "kind": "waitAtElement", "elementId": "TASK" },
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "TASK", "findScopeOnElement": "TASK" }
+    ]
+  },
+  {
+    "name": "end_event",
+    "fixture": "Simulator.end-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "process_multiple_starts",
+    "fixture": "Simulator.process-multiple-starts.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START_1" },
+      { "kind": "trigger", "elementId": "START_2" }
+    ]
+  },
+  {
+    "name": "process_implicit_start_no_start_events",
+    "fixture": "Simulator.process-implicit-start-no-start-events.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "TASK" }
+    ]
+  },
+  {
+    "name": "process_implicit_start_none_event",
+    "fixture": "Simulator.process-implicit-start-none-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "process_implicit_start_collaboration",
+    "fixture": "Simulator.process-implicit-start-collaboration.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "MESSAGE_THROW" }
+    ]
+  },
+  {
+    "name": "exclusive_gateway_fork_join",
+    "fixture": "Simulator.exclusive-gateway-fork-join.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "G_A", "activeOutgoing": "Flow_2" },
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "parallel_gateway",
+    "fixture": "Simulator.parallel-gateway.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "parallel_gateway_stuck",
+    "fixture": "Simulator.parallel-gateway-stuck.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "parallel_gateway_join_complete",
+    "fixture": "Simulator.parallel-gateway-join.bpmn",
+    "actions": [
+      { "kind": "waitAtElement", "elementId": "Activity_1" },
+      { "kind": "trigger", "elementId": "StartEvent_1" },
+      { "kind": "trigger", "elementId": "Timer_1" },
+      { "kind": "trigger", "elementId": "Activity_1" }
+    ]
+  },
+  {
+    "name": "parallel_gateway_join_repeated_timer",
+    "fixture": "Simulator.parallel-gateway-join.bpmn",
+    "actions": [
+      { "kind": "waitAtElement", "elementId": "Activity_1" },
+      { "kind": "trigger", "elementId": "StartEvent_1" },
+      { "kind": "trigger", "elementId": "Timer_1" },
+      { "kind": "trigger", "elementId": "Timer_1" }
+    ]
+  },
+  {
+    "name": "parallel_gateway_join_concurrent_instances",
+    "fixture": "Simulator.parallel-gateway-join.bpmn",
+    "actions": [
+      { "kind": "waitAtElement", "elementId": "Activity_1" },
+      { "kind": "trigger", "elementId": "StartEvent_1" },
+      { "kind": "trigger", "elementId": "Activity_1" },
+      { "kind": "trigger", "elementId": "StartEvent_1" },
+      { "kind": "trigger", "elementId": "Timer_1" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_sync",
+    "fixture": "Simulator.inclusive-gateway-sync.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "F_GATE", "activeOutgoing": ["Flow_3", "Flow_5"] },
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_single_token_pass_through",
+    "fixture": "Simulator.inclusive-gateway-single-token-pass-through.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_default_flow",
+    "fixture": "Simulator.inclusive-gateway-default-flow.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "F_GATE", "activeOutgoing": ["Flow_4"] },
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_fork_join",
+    "fixture": "Simulator.inclusive-gateway-fork-join.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "INC_FORK", "activeOutgoing": ["Flow_2", "Flow_3"] },
+      { "kind": "setConfig", "elementId": "INC_FORK_JOIN", "activeOutgoing": ["Flow_4", "Flow_5"] },
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_no_outgoings",
+    "fixture": "Simulator.inclusive-gateway-no-outgoings.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_multiple_starts",
+    "fixture": "Simulator.inclusive-gateway-multiple-starts.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "F_GATE", "activeOutgoing": ["Flow_3", "Flow_4", "Flow_5"] },
+      { "kind": "waitAtElement", "elementId": "PausedActivity" },
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_boundary_event",
+    "fixture": "Simulator.inclusive-gateway-boundary-event.bpmn",
+    "actions": [
+      { "kind": "setConfig", "elementId": "F_GATE", "activeOutgoing": ["Flow_3", "Flow_4", "Flow_5"] },
+      { "kind": "waitAtElement", "elementId": "PausedActivity" },
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "TimerEvent", "findScopeOnElement": "PausedActivity" }
+    ]
+  },
+  {
+    "name": "inclusive_gateway_link_collapsed_subprocess",
+    "fixture": "Simulator.inclusive-gateway-link-collapsed-subprocess.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_0" },
+      { "kind": "trigger", "elementId": "TimerEvent" }
+    ]
+  },
+  {
+    "name": "event_based_gateway",
+    "fixture": "Simulator.event-based-gateway.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "M_CATCH" }
+    ]
+  },
+  {
+    "name": "event_based_gateway_same_events",
+    "fixture": "Simulator.event-based-gateway-same-events.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "WAIT_B" }
+    ]
+  },
+  {
+    "name": "catch_event",
+    "fixture": "Simulator.catch-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "CATCH", "findScopeOnElement": "CATCH" }
+    ]
+  },
+  {
+    "name": "link_event",
+    "fixture": "Simulator.link-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "data_objects",
+    "fixture": "Simulator.data-objects.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "task_join",
+    "fixture": "Simulator.task-join.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "token_sink_task",
+    "fixture": "Simulator.token-sink-task.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "boundary_interrupting_task",
+    "fixture": "Simulator.boundary-interrupting-task.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "B_RUPTING" }
+    ]
+  },
+  {
+    "name": "boundary_non_interrupting_task",
+    "fixture": "Simulator.boundary-non-interrupting-task.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "B_NRUPTING" }
+    ]
+  },
+  {
+    "name": "boundary_interrupting_sub_process",
+    "fixture": "Simulator.boundary-interrupting-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "B_RUPTING" }
+    ]
+  },
+  {
+    "name": "boundary_non_interrupting_sub_process",
+    "fixture": "Simulator.boundary-non-interrupting-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "B_NRUPTING" }
+    ]
+  },
+  {
+    "name": "sub_process",
+    "fixture": "Simulator.sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "sub_process_empty_continuation",
+    "fixture": "Simulator.sub-process-empty-continuation.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "sub_process_multiple_starts",
+    "fixture": "Simulator.sub-process-multiple-starts.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "collapsed_sub_process_event_sub_process",
+    "fixture": "Simulator.collapsed-sub-process-event-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "collapsed_sub_process_compensation_event_sub_process",
+    "fixture": "Simulator.collapsed-sub-process-compensation-event-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "collapsed_sub_process_link_events",
+    "fixture": "Simulator.collapsed-sub-process-link-events.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "event_sub_process_interrupting",
+    "fixture": "Simulator.event-sub-process-interrupting.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "START_SUB" }
+    ]
+  },
+  {
+    "name": "event_sub_process_non_interrupting",
+    "fixture": "Simulator.event-sub-process-non-interrupting.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "trigger", "elementId": "START_SUB" }
+    ]
+  },
+  {
+    "name": "event_sub_process_cancelation",
+    "fixture": "Simulator.event-sub-process-cancelation.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "event_sub_process_implicit_start",
+    "fixture": "Simulator.event-sub-process-implicit-start.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "terminate",
+    "fixture": "Simulator.terminate.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "terminate_nested_scopes",
+    "fixture": "Simulator.terminate-nested-scopes.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "error_no_catch",
+    "fixture": "Simulator.error-no-catch.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "error_trigger_event_sub_process",
+    "fixture": "Simulator.error-trigger-event-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "error_trigger_boundary",
+    "fixture": "Simulator.error-trigger-boundary.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "error_catch_all_boundary_none",
+    "fixture": "Simulator.error-catch-all-boundary-none.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "error_catch_all_inner_event_sub_none",
+    "fixture": "Simulator.error-catch-all-inner-event-sub-none.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "error_rethrow",
+    "fixture": "Simulator.error-rethrow.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "escalation_trigger_boundary_event",
+    "fixture": "Simulator.escalation-trigger-boundary-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "escalation_catch_all_boundary_none",
+    "fixture": "Simulator.escalation-catch-all-boundary-none.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "StartEvent_1" }
+    ]
+  },
+  {
+    "name": "escalation_rethrow",
+    "fixture": "Simulator.escalation-rethrow.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_trigger_start_event",
+    "fixture": "Simulator.signal-trigger-start-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_trigger_event_based_gateway",
+    "fixture": "Simulator.signal-trigger-event-based-gateway.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_trigger_event_sub_process",
+    "fixture": "Simulator.signal-trigger-event-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_trigger_boundary_event",
+    "fixture": "Simulator.signal-trigger-boundary-event.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_consume",
+    "fixture": "Simulator.signal-consume.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "signal_rethrow",
+    "fixture": "Simulator.signal-rethrow.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "transaction_cancel_trigger_cancel_boundary",
+    "fixture": "Simulator.transaction-cancel-trigger-cancel-boundary.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "transaction_compensation",
+    "fixture": "Simulator.transaction-compensation.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "transaction_error",
+    "fixture": "Simulator.transaction-error.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "transaction_terminate",
+    "fixture": "Simulator.transaction-terminate.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_booking",
+    "fixture": "Simulator.compensation-booking.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_once",
+    "fixture": "Simulator.compensation-once.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_intermediate_throw",
+    "fixture": "Simulator.compensation-intermediate-throw.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_end",
+    "fixture": "Simulator.compensation-end.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_event_sub_process",
+    "fixture": "Simulator.compensation-event-sub-process.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_nested",
+    "fixture": "Simulator.compensation-nested.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_error",
+    "fixture": "Simulator.compensation-error.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "compensation_after_error_recovery",
+    "fixture": "Simulator.compensation-after-error-recovery.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "message_flow_pool_pool",
+    "fixture": "Simulator.message-flow-pool-pool.bpmn",
+    "actions": [
+      { "kind": "signal", "elementId": "M_FLOW" }
+    ]
+  },
+  {
+    "name": "message_flow_send_receive_tasks",
+    "fixture": "Simulator.message-flow-send-receive-tasks.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "message_flow_throw_catch_events",
+    "fixture": "Simulator.message-flow-throw-catch-events.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  },
+  {
+    "name": "message_flow_trigger_start_event",
+    "fixture": "Simulator.message-flow-trigger-start-event.bpmn",
+    "actions": [
+      { "kind": "signal", "elementId": "M_FLOW" }
+    ]
+  },
+  {
+    "name": "message_flow_trigger_event_based_gateway",
+    "fixture": "Simulator.message-flow-trigger-event-based-gateway.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" },
+      { "kind": "signal", "elementId": "M_FLOW" }
+    ]
+  },
+  {
+    "name": "message_flow_signal_active_participant",
+    "fixture": "Simulator.message-flow-signal-active-participant.bpmn",
+    "actions": [
+      { "kind": "trigger", "elementId": "START" }
+    ]
+  }
+]

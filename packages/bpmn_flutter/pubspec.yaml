@@ -1,0 +1,34 @@
+name: bpmn_flutter
+description: Native Flutter BPMN 2.0.2 viewer, responsive mobile/desktop modeler, properties panel, minimap, lint, and simulation.
+version: 0.1.0
+repository: https://github.com/bpmn-dart/bpmn-dart
+issue_tracker: https://github.com/bpmn-dart/bpmn-dart/issues
+topics:
+  - bpmn
+  - flutter
+  - modeler
+  - workflow
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.38.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  bpmn_modeler: ^0.1.0
+  bpmn_moddle: ^0.1.0
+  diagram_core: ^0.1.0
+  diagram_flutter: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

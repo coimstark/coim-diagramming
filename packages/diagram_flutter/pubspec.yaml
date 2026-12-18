@@ -1,0 +1,33 @@
+name: diagram_flutter
+description: Flutter Canvas rendering, viewport controller, spatial hit testing, and mobile/tablet/desktop diagram interactions.
+version: 0.1.0
+repository: https://github.com/bpmn-dart/bpmn-dart
+issue_tracker: https://github.com/bpmn-dart/bpmn-dart/issues
+topics:
+  - diagram
+  - canvas
+  - flutter
+  - graph
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.38.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  diagram_core: ^0.1.0
+  flutter:
+    sdk: flutter
+  path_drawing: ^1.0.1
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

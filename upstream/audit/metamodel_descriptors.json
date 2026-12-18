@@ -1,0 +1,2249 @@
+{
+  "descriptorCount": 8,
+  "descriptors": [
+    {
+      "repo": "bpmn-in-color-moddle",
+      "relativePath": "bpmn-in-color-moddle/resources/bpmn-in-color.json",
+      "name": "BPMN in Color",
+      "prefix": "color",
+      "uri": "http://www.omg.org/spec/BPMN/non-normative/color/1.0",
+      "xml": null,
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 3,
+      "abstractTypesCount": 0,
+      "concreteTypesCount": 3,
+      "specialFeatures": {
+        "isAttr": 4,
+        "isMany": 0,
+        "isReference": 0,
+        "isBody": 0,
+        "redefines": 0,
+        "default": 0,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "ColoredLabel",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ColoredShape",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ColoredEdge",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 1
+        }
+      ]
+    },
+    {
+      "repo": "bpmn-moddle",
+      "relativePath": "bpmn-moddle/resources/bpmn-io/json/bioc.json",
+      "name": "bpmn.io colors for BPMN",
+      "prefix": "bioc",
+      "uri": "http://bpmn.io/schema/bpmn/biocolor/1.0",
+      "xml": null,
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 2,
+      "abstractTypesCount": 0,
+      "concreteTypesCount": 2,
+      "specialFeatures": {
+        "isAttr": 4,
+        "isMany": 0,
+        "isReference": 0,
+        "isBody": 0,
+        "redefines": 0,
+        "default": 0,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "ColoredShape",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ColoredEdge",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        }
+      ]
+    },
+    {
+      "repo": "bpmn-moddle",
+      "relativePath": "bpmn-moddle/resources/bpmn/json/bpmn.json",
+      "name": "BPMN20",
+      "prefix": "bpmn",
+      "uri": "http://www.omg.org/spec/BPMN/20100524/MODEL",
+      "xml": {
+        "tagAlias": "lowerCase",
+        "typePrefix": "t"
+      },
+      "associationsCount": 0,
+      "enumerationsCount": 9,
+      "enumerations": [
+        {
+          "name": "ProcessType",
+          "literalCount": 3,
+          "literals": [
+            "None",
+            "Public",
+            "Private"
+          ]
+        },
+        {
+          "name": "GatewayDirection",
+          "literalCount": 4,
+          "literals": [
+            "Unspecified",
+            "Converging",
+            "Diverging",
+            "Mixed"
+          ]
+        },
+        {
+          "name": "EventBasedGatewayType",
+          "literalCount": 2,
+          "literals": [
+            "Parallel",
+            "Exclusive"
+          ]
+        },
+        {
+          "name": "RelationshipDirection",
+          "literalCount": 4,
+          "literals": [
+            "None",
+            "Forward",
+            "Backward",
+            "Both"
+          ]
+        },
+        {
+          "name": "ItemKind",
+          "literalCount": 2,
+          "literals": [
+            "Physical",
+            "Information"
+          ]
+        },
+        {
+          "name": "ChoreographyLoopType",
+          "literalCount": 4,
+          "literals": [
+            "None",
+            "Standard",
+            "MultiInstanceSequential",
+            "MultiInstanceParallel"
+          ]
+        },
+        {
+          "name": "AssociationDirection",
+          "literalCount": 3,
+          "literals": [
+            "None",
+            "One",
+            "Both"
+          ]
+        },
+        {
+          "name": "MultiInstanceBehavior",
+          "literalCount": 4,
+          "literals": [
+            "None",
+            "One",
+            "All",
+            "Complex"
+          ]
+        },
+        {
+          "name": "AdHocOrdering",
+          "literalCount": 2,
+          "literals": [
+            "Parallel",
+            "Sequential"
+          ]
+        }
+      ],
+      "typesCount": 137,
+      "abstractTypesCount": 17,
+      "concreteTypesCount": 120,
+      "specialFeatures": {
+        "isAttr": 167,
+        "isMany": 102,
+        "isReference": 113,
+        "isBody": 2,
+        "redefines": 0,
+        "default": 30,
+        "serialize": 0,
+        "xmlSerialize": 21
+      },
+      "types": [
+        {
+          "name": "Interface",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Operation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "EndPoint",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Auditing",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "GlobalTask",
+          "superClass": [
+            "CallableElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Monitoring",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Performer",
+          "superClass": [
+            "ResourceRole"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Process",
+          "superClass": [
+            "FlowElementsContainer",
+            "CallableElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 13
+        },
+        {
+          "name": "LaneSet",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Lane",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "GlobalManualTask",
+          "superClass": [
+            "GlobalTask"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "ManualTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "UserTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Rendering",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "HumanPerformer",
+          "superClass": [
+            "Performer"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "PotentialOwner",
+          "superClass": [
+            "HumanPerformer"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "GlobalUserTask",
+          "superClass": [
+            "GlobalTask"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Gateway",
+          "superClass": [
+            "FlowNode"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "EventBasedGateway",
+          "superClass": [
+            "Gateway"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ComplexGateway",
+          "superClass": [
+            "Gateway"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ExclusiveGateway",
+          "superClass": [
+            "Gateway"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "InclusiveGateway",
+          "superClass": [
+            "Gateway"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ParallelGateway",
+          "superClass": [
+            "Gateway"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "RootElement",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "Relationship",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "BaseElement",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "Extension",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ExtensionDefinition",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ExtensionAttributeDefinition",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "ExtensionElements",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Documentation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Event",
+          "superClass": [
+            "FlowNode",
+            "InteractionNode"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "IntermediateCatchEvent",
+          "superClass": [
+            "CatchEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "IntermediateThrowEvent",
+          "superClass": [
+            "ThrowEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "EndEvent",
+          "superClass": [
+            "ThrowEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "StartEvent",
+          "superClass": [
+            "CatchEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ThrowEvent",
+          "superClass": [
+            "Event"
+          ],
+          "isAbstract": true,
+          "propertyCount": 5
+        },
+        {
+          "name": "CatchEvent",
+          "superClass": [
+            "Event"
+          ],
+          "isAbstract": true,
+          "propertyCount": 6
+        },
+        {
+          "name": "BoundaryEvent",
+          "superClass": [
+            "CatchEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "EventDefinition",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "CancelEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "ErrorEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "TerminateEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "EscalationEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Escalation",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "CompensateEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "TimerEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "LinkEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "MessageEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ConditionalEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "SignalEventDefinition",
+          "superClass": [
+            "EventDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Signal",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ImplicitThrowEvent",
+          "superClass": [
+            "ThrowEvent"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "DataState",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ItemAwareElement",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "DataAssociation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "DataInput",
+          "superClass": [
+            "ItemAwareElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "DataOutput",
+          "superClass": [
+            "ItemAwareElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "InputSet",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "OutputSet",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "Property",
+          "superClass": [
+            "ItemAwareElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "DataInputAssociation",
+          "superClass": [
+            "DataAssociation"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "DataOutputAssociation",
+          "superClass": [
+            "DataAssociation"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "InputOutputSpecification",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "DataObject",
+          "superClass": [
+            "FlowElement",
+            "ItemAwareElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "InputOutputBinding",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Assignment",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "DataStore",
+          "superClass": [
+            "RootElement",
+            "ItemAwareElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "DataStoreReference",
+          "superClass": [
+            "ItemAwareElement",
+            "FlowElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "DataObjectReference",
+          "superClass": [
+            "ItemAwareElement",
+            "FlowElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ConversationLink",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "ConversationAssociation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "CallConversation",
+          "superClass": [
+            "ConversationNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Conversation",
+          "superClass": [
+            "ConversationNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "SubConversation",
+          "superClass": [
+            "ConversationNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ConversationNode",
+          "superClass": [
+            "InteractionNode",
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "GlobalConversation",
+          "superClass": [
+            "Collaboration"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "PartnerEntity",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "PartnerRole",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "CorrelationProperty",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Error",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "CorrelationKey",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Expression",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "FormalExpression",
+          "superClass": [
+            "Expression"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Message",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ItemDefinition",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "FlowElement",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "SequenceFlow",
+          "superClass": [
+            "FlowElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "FlowElementsContainer",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "CallableElement",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "FlowNode",
+          "superClass": [
+            "FlowElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 3
+        },
+        {
+          "name": "CorrelationPropertyRetrievalExpression",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "CorrelationPropertyBinding",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Resource",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ResourceParameter",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "CorrelationSubscription",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "MessageFlow",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "MessageFlowAssociation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "InteractionNode",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "Participant",
+          "superClass": [
+            "InteractionNode",
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "ParticipantAssociation",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ParticipantMultiplicity",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Collaboration",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 12
+        },
+        {
+          "name": "ChoreographyActivity",
+          "superClass": [
+            "FlowNode"
+          ],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "CallChoreography",
+          "superClass": [
+            "ChoreographyActivity"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "SubChoreography",
+          "superClass": [
+            "ChoreographyActivity",
+            "FlowElementsContainer"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ChoreographyTask",
+          "superClass": [
+            "ChoreographyActivity"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Choreography",
+          "superClass": [
+            "Collaboration",
+            "FlowElementsContainer"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "GlobalChoreographyTask",
+          "superClass": [
+            "Choreography"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "TextAnnotation",
+          "superClass": [
+            "Artifact"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Group",
+          "superClass": [
+            "Artifact"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Association",
+          "superClass": [
+            "Artifact"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Category",
+          "superClass": [
+            "RootElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Artifact",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "CategoryValue",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Activity",
+          "superClass": [
+            "FlowNode"
+          ],
+          "isAbstract": true,
+          "propertyCount": 11
+        },
+        {
+          "name": "ServiceTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "SubProcess",
+          "superClass": [
+            "Activity",
+            "FlowElementsContainer",
+            "InteractionNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "LoopCharacteristics",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "MultiInstanceLoopCharacteristics",
+          "superClass": [
+            "LoopCharacteristics"
+          ],
+          "isAbstract": false,
+          "propertyCount": 11
+        },
+        {
+          "name": "StandardLoopCharacteristics",
+          "superClass": [
+            "LoopCharacteristics"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "CallActivity",
+          "superClass": [
+            "Activity",
+            "InteractionNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Task",
+          "superClass": [
+            "Activity",
+            "InteractionNode"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "SendTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "ReceiveTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "ScriptTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "BusinessRuleTask",
+          "superClass": [
+            "Task"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "AdHocSubProcess",
+          "superClass": [
+            "SubProcess"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Transaction",
+          "superClass": [
+            "SubProcess"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "GlobalScriptTask",
+          "superClass": [
+            "GlobalTask"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "GlobalBusinessRuleTask",
+          "superClass": [
+            "GlobalTask"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ComplexBehaviorDefinition",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ResourceRole",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "ResourceParameterBinding",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ResourceAssignmentExpression",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Import",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Definitions",
+          "superClass": [
+            "BaseElement"
+          ],
+          "isAbstract": false,
+          "propertyCount": 11
+        }
+      ]
+    },
+    {
+      "repo": "bpmn-moddle",
+      "relativePath": "bpmn-moddle/resources/bpmn/json/bpmndi.json",
+      "name": "BPMNDI",
+      "prefix": "bpmndi",
+      "uri": "http://www.omg.org/spec/BPMN/20100524/DI",
+      "xml": null,
+      "associationsCount": 0,
+      "enumerationsCount": 2,
+      "enumerations": [
+        {
+          "name": "ParticipantBandKind",
+          "literalCount": 6,
+          "literals": [
+            "top_initiating",
+            "middle_initiating",
+            "bottom_initiating",
+            "top_non_initiating",
+            "middle_non_initiating",
+            "bottom_non_initiating"
+          ]
+        },
+        {
+          "name": "MessageVisibleKind",
+          "literalCount": 2,
+          "literals": [
+            "initiating",
+            "non_initiating"
+          ]
+        }
+      ],
+      "typesCount": 6,
+      "abstractTypesCount": 0,
+      "concreteTypesCount": 6,
+      "specialFeatures": {
+        "isAttr": 13,
+        "isMany": 1,
+        "isReference": 7,
+        "isBody": 0,
+        "redefines": 7,
+        "default": 1,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "BPMNDiagram",
+          "superClass": [
+            "di:Diagram"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "BPMNPlane",
+          "superClass": [
+            "di:Plane"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "BPMNShape",
+          "superClass": [
+            "di:LabeledShape"
+          ],
+          "isAbstract": false,
+          "propertyCount": 8
+        },
+        {
+          "name": "BPMNEdge",
+          "superClass": [
+            "di:LabeledEdge"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "BPMNLabel",
+          "superClass": [
+            "di:Label"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "BPMNLabelStyle",
+          "superClass": [
+            "di:Style"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        }
+      ]
+    },
+    {
+      "repo": "bpmn-moddle",
+      "relativePath": "bpmn-moddle/resources/bpmn/json/dc.json",
+      "name": "DC",
+      "prefix": "dc",
+      "uri": "http://www.omg.org/spec/DD/20100524/DC",
+      "xml": null,
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 7,
+      "abstractTypesCount": 0,
+      "concreteTypesCount": 7,
+      "specialFeatures": {
+        "isAttr": 12,
+        "isMany": 0,
+        "isReference": 0,
+        "isBody": 0,
+        "redefines": 0,
+        "default": 4,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "Boolean",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Integer",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Real",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "String",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Font",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 6
+        },
+        {
+          "name": "Point",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Bounds",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 4
+        }
+      ]
+    },
+    {
+      "repo": "bpmn-moddle",
+      "relativePath": "bpmn-moddle/resources/bpmn/json/di.json",
+      "name": "DI",
+      "prefix": "di",
+      "uri": "http://www.omg.org/spec/DD/20100524/DI",
+      "xml": {
+        "tagAlias": "lowerCase"
+      },
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 11,
+      "abstractTypesCount": 10,
+      "concreteTypesCount": 1,
+      "specialFeatures": {
+        "isAttr": 6,
+        "isMany": 7,
+        "isReference": 6,
+        "isBody": 0,
+        "redefines": 0,
+        "default": 0,
+        "serialize": 0,
+        "xmlSerialize": 1
+      },
+      "types": [
+        {
+          "name": "DiagramElement",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 7
+        },
+        {
+          "name": "Node",
+          "superClass": [
+            "DiagramElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "Edge",
+          "superClass": [
+            "DiagramElement"
+          ],
+          "isAbstract": true,
+          "propertyCount": 3
+        },
+        {
+          "name": "Diagram",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 6
+        },
+        {
+          "name": "Shape",
+          "superClass": [
+            "Node"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Plane",
+          "superClass": [
+            "Node"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "LabeledEdge",
+          "superClass": [
+            "Edge"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "LabeledShape",
+          "superClass": [
+            "Shape"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Label",
+          "superClass": [
+            "Node"
+          ],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Style",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Extension",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 1
+        }
+      ]
+    },
+    {
+      "repo": "camunda-bpmn-moddle",
+      "relativePath": "camunda-bpmn-moddle/resources/camunda.json",
+      "name": "Camunda",
+      "prefix": "camunda",
+      "uri": "http://camunda.org/schema/1.0/bpmn",
+      "xml": {
+        "tagAlias": "lowerCase"
+      },
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 48,
+      "abstractTypesCount": 17,
+      "concreteTypesCount": 31,
+      "specialFeatures": {
+        "isAttr": 104,
+        "isMany": 12,
+        "isReference": 0,
+        "isBody": 5,
+        "redefines": 0,
+        "default": 11,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "Definitions",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "InOutBinding",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": true,
+          "propertyCount": 6
+        },
+        {
+          "name": "In",
+          "superClass": [
+            "InOutBinding"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Out",
+          "superClass": [
+            "InOutBinding"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "AsyncCapable",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 4
+        },
+        {
+          "name": "JobPriorized",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "SignalEventDefinitionExtension",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "ErrorEventDefinitionExtension",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "ErrorEventDefinition",
+          "superClass": [
+            "bpmn:ErrorEventDefinition",
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Error",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "PotentialStarter",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "FormSupported",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 5
+        },
+        {
+          "name": "TemplateSupported",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "Initiator",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "ScriptTask",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "Process",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 5
+        },
+        {
+          "name": "EscalationEventDefinitionExtension",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "FormalExpression",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Assignable",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 6
+        },
+        {
+          "name": "CallActivity",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 10
+        },
+        {
+          "name": "ServiceTaskLike",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "DmnCapable",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "ExternalCapable",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "TaskPriorized",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Properties",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Property",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Connector",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "InputOutput",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "InputOutputParameter",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "InputOutputParameterDefinition",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 0
+        },
+        {
+          "name": "List",
+          "superClass": [
+            "InputOutputParameterDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Map",
+          "superClass": [
+            "InputOutputParameterDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Entry",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Value",
+          "superClass": [
+            "InputOutputParameterDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Script",
+          "superClass": [
+            "InputOutputParameterDefinition"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "Field",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "InputParameter",
+          "superClass": [
+            "InputOutputParameter"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "OutputParameter",
+          "superClass": [
+            "InputOutputParameter"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Collectable",
+          "superClass": [
+            "camunda:AsyncCapable"
+          ],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "FailedJobRetryTimeCycle",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ExecutionListener",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 6
+        },
+        {
+          "name": "TaskListener",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 8
+        },
+        {
+          "name": "FormProperty",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 11
+        },
+        {
+          "name": "FormData",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "FormField",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 8
+        },
+        {
+          "name": "Validation",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Constraint",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ConditionalEventDefinitionExtension",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        }
+      ]
+    },
+    {
+      "repo": "zeebe-bpmn-moddle",
+      "relativePath": "zeebe-bpmn-moddle/resources/zeebe.json",
+      "name": "zeebe",
+      "prefix": "zeebe",
+      "uri": "http://camunda.org/schema/zeebe/1.0",
+      "xml": {
+        "tagAlias": "lowerCase"
+      },
+      "associationsCount": 0,
+      "enumerationsCount": 0,
+      "enumerations": [],
+      "typesCount": 38,
+      "abstractTypesCount": 4,
+      "concreteTypesCount": 34,
+      "specialFeatures": {
+        "isAttr": 60,
+        "isMany": 7,
+        "isReference": 0,
+        "isBody": 1,
+        "redefines": 0,
+        "default": 3,
+        "serialize": 0,
+        "xmlSerialize": 0
+      },
+      "types": [
+        {
+          "name": "ZeebeServiceTask",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "IoMapping",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "InputOutputParameter",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Subscription",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Input",
+          "superClass": [
+            "InputOutputParameter"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "Output",
+          "superClass": [
+            "InputOutputParameter"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "TaskHeaders",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Header",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "TaskDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "LoopCharacteristics",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "CalledElement",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 5
+        },
+        {
+          "name": "UserTaskForm",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "FormDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "LinkedResource",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "LinkedResources",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "UserTask",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 0
+        },
+        {
+          "name": "CalledDecision",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "AssignmentDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "PriorityDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "JobPriorityDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "TaskSchedule",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "Properties",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Property",
+          "superClass": [],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "TemplateSupported",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 3
+        },
+        {
+          "name": "ConfigurationSupported",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "TemplatedRootElement",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 1
+        },
+        {
+          "name": "Script",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 2
+        },
+        {
+          "name": "ExecutionListeners",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "ExecutionListener",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 4
+        },
+        {
+          "name": "TaskListeners",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "TaskListener",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "VersionTag",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Case",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "Stage",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "BindingTypeSupported",
+          "superClass": [],
+          "isAbstract": true,
+          "propertyCount": 2
+        },
+        {
+          "name": "AdHoc",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 3
+        },
+        {
+          "name": "ConditionalFilter",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        },
+        {
+          "name": "AgentDefinition",
+          "superClass": [
+            "Element"
+          ],
+          "isAbstract": false,
+          "propertyCount": 1
+        }
+      ]
+    }
+  ]
+}

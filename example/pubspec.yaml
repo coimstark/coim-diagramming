@@ -1,0 +1,27 @@
+name: bpmn_example
+description: Reference Flutter application demonstrating bpmn_flutter capabilities.
+version: 1.0.0+1
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  bpmn_flutter: ^0.1.0
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

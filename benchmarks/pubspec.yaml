@@ -1,0 +1,13 @@
+name: bpmn_benchmarks
+description: Reproducible performance benchmark suite for bpmn-dart.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  benchmark_harness: ^2.4.0
+  bpmn_modeler: ^0.1.0
+  bpmn_moddle: ^0.1.0
+  diagram_core: ^0.1.0

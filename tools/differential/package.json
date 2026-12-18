@@ -1,0 +1,17 @@
+{
+  "name": "bpmn-dart-differential-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "bpmn-auto-layout": "2.0.0-alpha.2",
+    "bpmn-in-color-moddle": "0.2.0",
+    "bpmn-js": "18.33.1",
+    "bpmn-js-differ": "4.0.0",
+    "bpmn-js-headless": "0.2.0",
+    "bpmn-moddle": "10.4.0",
+    "bpmnlint": "12.2.0",
+    "camunda-bpmn-moddle": "8.0.2",
+    "zeebe-bpmn-moddle": "2.1.0"
+  }
+}

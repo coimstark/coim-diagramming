@@ -1,0 +1,6220 @@
+{
+  "totalFixtures": 1534,
+  "totalBytes": 10714646,
+  "byRepo": {
+    "bpmn-auto-layout": {
+      "count": 334,
+      "totalBytes": 5468307,
+      "files": [
+        {
+          "path": "test/fixtures/artifact.association.bpmn",
+          "bytes": 2848
+        },
+        {
+          "path": "test/fixtures/artifact.collaboration-association.bpmn",
+          "bytes": 3224
+        },
+        {
+          "path": "test/fixtures/artifact.group-without-members.bpmn",
+          "bytes": 6424
+        },
+        {
+          "path": "test/fixtures/artifact.group.bpmn",
+          "bytes": 7131
+        },
+        {
+          "path": "test/fixtures/artifact.without-core-flow.bpmn",
+          "bytes": 1028
+        },
+        {
+          "path": "test/fixtures/blueprint.ai-email-support-agent.bpmn",
+          "bytes": 92072
+        },
+        {
+          "path": "test/fixtures/blueprint.bank-customer-complaint-dispute-handling.bpmn",
+          "bytes": 231259
+        },
+        {
+          "path": "test/fixtures/blueprint.capital-market-trade-exception-remediation-processing.bpmn",
+          "bytes": 35029
+        },
+        {
+          "path": "test/fixtures/blueprint.car-rental-booking-process.bpmn",
+          "bytes": 79629
+        },
+        {
+          "path": "test/fixtures/blueprint.communication-agent.bpmn",
+          "bytes": 29446
+        },
+        {
+          "path": "test/fixtures/blueprint.enforcing-sla.bpmn",
+          "bytes": 19688
+        },
+        {
+          "path": "test/fixtures/blueprint.event-registration.bpmn",
+          "bytes": 26909
+        },
+        {
+          "path": "test/fixtures/blueprint.fraud-detection-process.bpmn",
+          "bytes": 41240
+        },
+        {
+          "path": "test/fixtures/blueprint.intelligent-routing-with-openai.bpmn",
+          "bytes": 28688
+        },
+        {
+          "path": "test/fixtures/blueprint.safeguard-agent.bpmn",
+          "bytes": 50504
+        },
+        {
+          "path": "test/fixtures/blueprint.servicenow-integration-blueprint.bpmn",
+          "bytes": 59583
+        },
+        {
+          "path": "test/fixtures/blueprint.telco-service-order-fulfillment-retail.bpmn",
+          "bytes": 51557
+        },
+        {
+          "path": "test/fixtures/boundary-event.back-loop.bpmn",
+          "bytes": 8045
+        },
+        {
+          "path": "test/fixtures/boundary-event.error-no-ref.bpmn",
+          "bytes": 3732
+        },
+        {
+          "path": "test/fixtures/boundary-event.error.bpmn",
+          "bytes": 3844
+        },
+        {
+          "path": "test/fixtures/boundary-event.escalation-no-ref.bpmn",
+          "bytes": 4355
+        },
+        {
+          "path": "test/fixtures/boundary-event.escalation.bpmn",
+          "bytes": 3884
+        },
+        {
+          "path": "test/fixtures/boundary-event.forward-modeling.bpmn",
+          "bytes": 3751
+        },
+        {
+          "path": "test/fixtures/boundary-event.handler-loop.bpmn",
+          "bytes": 9273
+        },
+        {
+          "path": "test/fixtures/boundary-event.handler-rejoin.bpmn",
+          "bytes": 6184
+        },
+        {
+          "path": "test/fixtures/boundary-event.message-or-timer.bpmn",
+          "bytes": 4328
+        },
+        {
+          "path": "test/fixtures/boundary-event.mixed.bpmn",
+          "bytes": 6535
+        },
+        {
+          "path": "test/fixtures/boundary-event.multiple-errors.bpmn",
+          "bytes": 6532
+        },
+        {
+          "path": "test/fixtures/boundary-event.multiple-escalations.bpmn",
+          "bytes": 5953
+        },
+        {
+          "path": "test/fixtures/boundary-event.multiple.bpmn",
+          "bytes": 4219
+        },
+        {
+          "path": "test/fixtures/boundary-event.on-expanded-sub-process.bpmn",
+          "bytes": 4654
+        },
+        {
+          "path": "test/fixtures/boundary-event.self-loop.bpmn",
+          "bytes": 2550
+        },
+        {
+          "path": "test/fixtures/boundary-event.simple.bpmn",
+          "bytes": 3150
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.absence-request.bpmn",
+          "bytes": 17496
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ai-agent-chat-with-mcp.bpmn",
+          "bytes": 35602
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ai-agent-chat-with-tools.bpmn",
+          "bytes": 28276
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ai-intelligent-routing-azure-ai.bpmn",
+          "bytes": 26457
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ai-intelligent-routing-huggingface.bpmn",
+          "bytes": 44314
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ai-intelligent-routing-openai.bpmn",
+          "bytes": 28820
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.bank-ai-loan-approval.bpmn",
+          "bytes": 93754
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.bank-customer-complaint-dispute-handling.bpmn",
+          "bytes": 231254
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.bank-loan-origination-and-processing.bpmn",
+          "bytes": 40187
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.capital-market-exception-processing.bpmn",
+          "bytes": 35133
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.car-rental-booking-process.bpmn",
+          "bytes": 79621
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ci-cd.bpmn",
+          "bytes": 114392
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.enforcing-sla.bpmn",
+          "bytes": 19711
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.error-handling.bpmn",
+          "bytes": 17806
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.event-registration.bpmn",
+          "bytes": 27045
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.expense-reimbursement.bpmn",
+          "bytes": 17342
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.insurance-personal-property-damage-claim-handling.bpmn",
+          "bytes": 30157
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.order-fulfillment.bpmn",
+          "bytes": 20878
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.telco-service-order-fulfillment-retail.bpmn",
+          "bytes": 51679
+        },
+        {
+          "path": "test/fixtures/camunda-8-tutorials.ticket-booking.bpmn",
+          "bytes": 17537
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.employee-onboarding.bpmn",
+          "bytes": 13805
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.finserv-loan-kyc.bpmn",
+          "bytes": 20084
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.healthcare-priorauth.bpmn",
+          "bytes": 22384
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.insurance-fnol.bpmn",
+          "bytes": 19848
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.lifesci-pharmacovigilance.bpmn",
+          "bytes": 18583
+        },
+        {
+          "path": "test/fixtures/camunda-consulting.order-to-cash.bpmn",
+          "bytes": 12797
+        },
+        {
+          "path": "test/fixtures/collaboration.black-box-participant.bpmn",
+          "bytes": 3385
+        },
+        {
+          "path": "test/fixtures/collaboration.message-flow-between-pools.bpmn",
+          "bytes": 4709
+        },
+        {
+          "path": "test/fixtures/collaboration.message-flow-to-collapsed-child.bpmn",
+          "bytes": 2510
+        },
+        {
+          "path": "test/fixtures/collaboration.message-flows-to-empty-process.bpmn",
+          "bytes": 18831
+        },
+        {
+          "path": "test/fixtures/collaboration.message-flows.bpmn",
+          "bytes": 5511
+        },
+        {
+          "path": "test/fixtures/collaboration.multiple-participants.bpmn",
+          "bytes": 5723
+        },
+        {
+          "path": "test/fixtures/collaboration.opposite-direction-message-flows.bpmn",
+          "bytes": 25662
+        },
+        {
+          "path": "test/fixtures/collaboration.single-participant.bpmn",
+          "bytes": 2566
+        },
+        {
+          "path": "test/fixtures/data-object-and-store.basic.bpmn",
+          "bytes": 3727
+        },
+        {
+          "path": "test/fixtures/data-object-and-store.reference.bpmn",
+          "bytes": 4812
+        },
+        {
+          "path": "test/fixtures/event-sub-process.basic.bpmn",
+          "bytes": 3943
+        },
+        {
+          "path": "test/fixtures/event-sub-process.multiple.bpmn",
+          "bytes": 5614
+        },
+        {
+          "path": "test/fixtures/event.data-association.bpmn",
+          "bytes": 3936
+        },
+        {
+          "path": "test/fixtures/failures/camunda-8-tutorials-rpa-orchestration-uipath.bpmn",
+          "bytes": 45609
+        },
+        {
+          "path": "test/fixtures/failures/collaboration-black-box-only.bpmn",
+          "bytes": 841
+        },
+        {
+          "path": "test/fixtures/failures/cross-scope-sequence-flow.bpmn",
+          "bytes": 4222
+        },
+        {
+          "path": "test/fixtures/failures/duplicate-link-catch.bpmn",
+          "bytes": 3864
+        },
+        {
+          "path": "test/fixtures/failures/invalid-boundary-host.bpmn",
+          "bytes": 2385
+        },
+        {
+          "path": "test/fixtures/failures/invalid-lane-membership.bpmn",
+          "bytes": 1887
+        },
+        {
+          "path": "test/fixtures/failures/invalid-message-flow-endpoint.bpmn",
+          "bytes": 485
+        },
+        {
+          "path": "test/fixtures/failures/invalid-participant-process-reference.bpmn",
+          "bytes": 1232
+        },
+        {
+          "path": "test/fixtures/failures/invalid-sequence-flow-endpoint.bpmn",
+          "bytes": 1277
+        },
+        {
+          "path": "test/fixtures/failures/unknown-visual-type.bpmn",
+          "bytes": 891
+        },
+        {
+          "path": "test/fixtures/failures/unmatched-link-event.bpmn",
+          "bytes": 1808
+        },
+        {
+          "path": "test/fixtures/failures/unsupported-visual-element.bpmn",
+          "bytes": 4030
+        },
+        {
+          "path": "test/fixtures/gateway.exclusive-default.bpmn",
+          "bytes": 5428
+        },
+        {
+          "path": "test/fixtures/gateway.exclusive-no-default.bpmn",
+          "bytes": 5936
+        },
+        {
+          "path": "test/fixtures/gateway.future-incoming.bpmn",
+          "bytes": 5766
+        },
+        {
+          "path": "test/fixtures/gateway.inclusive-split-join.bpmn",
+          "bytes": 6365
+        },
+        {
+          "path": "test/fixtures/gateway.loop-back.bpmn",
+          "bytes": 3726
+        },
+        {
+          "path": "test/fixtures/gateway.multiple-branches.bpmn",
+          "bytes": 7585
+        },
+        {
+          "path": "test/fixtures/gateway.multiple-complex.bpmn",
+          "bytes": 10609
+        },
+        {
+          "path": "test/fixtures/gateway.multiple-incoming-future-node.bpmn",
+          "bytes": 6414
+        },
+        {
+          "path": "test/fixtures/gateway.multiple-with-tasks.bpmn",
+          "bytes": 7218
+        },
+        {
+          "path": "test/fixtures/gateway.multiple.bpmn",
+          "bytes": 6523
+        },
+        {
+          "path": "test/fixtures/gateway.nested.bpmn",
+          "bytes": 9331
+        },
+        {
+          "path": "test/fixtures/gateway.parallel-split-join.bpmn",
+          "bytes": 6361
+        },
+        {
+          "path": "test/fixtures/gateway.parallel.bpmn",
+          "bytes": 8610
+        },
+        {
+          "path": "test/fixtures/gateway.unstructured-convergence.bpmn",
+          "bytes": 4521
+        },
+        {
+          "path": "test/fixtures/lane.cross-lane-sequence-flow.bpmn",
+          "bytes": 4415
+        },
+        {
+          "path": "test/fixtures/lane.empty.bpmn",
+          "bytes": 3851
+        },
+        {
+          "path": "test/fixtures/lane.error-handler.bpmn",
+          "bytes": 7919
+        },
+        {
+          "path": "test/fixtures/lane.multiple.bpmn",
+          "bytes": 3961
+        },
+        {
+          "path": "test/fixtures/lane.nested.bpmn",
+          "bytes": 4684
+        },
+        {
+          "path": "test/fixtures/lane.redundant-ancestor-membership.bpmn",
+          "bytes": 3942
+        },
+        {
+          "path": "test/fixtures/lane.single.bpmn",
+          "bytes": 3639
+        },
+        {
+          "path": "test/fixtures/lane.skipping-lanes.bpmn",
+          "bytes": 5303
+        },
+        {
+          "path": "test/fixtures/link-event.basic.bpmn",
+          "bytes": 4823
+        },
+        {
+          "path": "test/fixtures/link-event.loop.bpmn",
+          "bytes": 5178
+        },
+        {
+          "path": "test/fixtures/link-event.throw-catch.bpmn",
+          "bytes": 4084
+        },
+        {
+          "path": "test/fixtures/link-event.with-ordinary-flow.bpmn",
+          "bytes": 5955
+        },
+        {
+          "path": "test/fixtures/process.application-processing.bpmn",
+          "bytes": 159093
+        },
+        {
+          "path": "test/fixtures/process.error-handling.bpmn",
+          "bytes": 19271
+        },
+        {
+          "path": "test/fixtures/process.independent-flows.bpmn",
+          "bytes": 3563
+        },
+        {
+          "path": "test/fixtures/process.joining-flows.bpmn",
+          "bytes": 2821
+        },
+        {
+          "path": "test/fixtures/scenario.declaration-order-ties.bpmn",
+          "bytes": 5999
+        },
+        {
+          "path": "test/fixtures/scenario.default-loop.bpmn",
+          "bytes": 4529
+        },
+        {
+          "path": "test/fixtures/scenario.determinism.bpmn",
+          "bytes": 9053
+        },
+        {
+          "path": "test/fixtures/scenario.disconnected-component-stability.bpmn",
+          "bytes": 8501
+        },
+        {
+          "path": "test/fixtures/scenario.disconnected-components.bpmn",
+          "bytes": 8501
+        },
+        {
+          "path": "test/fixtures/scenario.disconnected-loop-boundary.bpmn",
+          "bytes": 3511
+        },
+        {
+          "path": "test/fixtures/scenario.disconnected-loop.bpmn",
+          "bytes": 2321
+        },
+        {
+          "path": "test/fixtures/scenario.empty-definitions.bpmn",
+          "bytes": 443
+        },
+        {
+          "path": "test/fixtures/scenario.empty-process.bpmn",
+          "bytes": 629
+        },
+        {
+          "path": "test/fixtures/scenario.happy-path.bpmn",
+          "bytes": 3772
+        },
+        {
+          "path": "test/fixtures/scenario.idempotence.bpmn",
+          "bytes": 9003
+        },
+        {
+          "path": "test/fixtures/scenario.implicit-start.bpmn",
+          "bytes": 3504
+        },
+        {
+          "path": "test/fixtures/scenario.input-expansion-state.bpmn",
+          "bytes": 4344
+        },
+        {
+          "path": "test/fixtures/scenario.input-with-arbitrary-di.bpmn",
+          "bytes": 3083
+        },
+        {
+          "path": "test/fixtures/scenario.input-with-multiple-diagrams.bpmn",
+          "bytes": 2631
+        },
+        {
+          "path": "test/fixtures/scenario.integer-geometry.bpmn",
+          "bytes": 2738
+        },
+        {
+          "path": "test/fixtures/scenario.irreducible-cycle.bpmn",
+          "bytes": 5677
+        },
+        {
+          "path": "test/fixtures/scenario.issue-100.bpmn",
+          "bytes": 12396
+        },
+        {
+          "path": "test/fixtures/scenario.issue-131.bpmn",
+          "bytes": 14596
+        },
+        {
+          "path": "test/fixtures/scenario.issue-79-1.bpmn",
+          "bytes": 3189
+        },
+        {
+          "path": "test/fixtures/scenario.issue-79-2.bpmn",
+          "bytes": 3238
+        },
+        {
+          "path": "test/fixtures/scenario.issue-79-3.bpmn",
+          "bytes": 3197
+        },
+        {
+          "path": "test/fixtures/scenario.linear-no-start.bpmn",
+          "bytes": 2494
+        },
+        {
+          "path": "test/fixtures/scenario.linear.bpmn",
+          "bytes": 3091
+        },
+        {
+          "path": "test/fixtures/scenario.long-branch-edge.bpmn",
+          "bytes": 8692
+        },
+        {
+          "path": "test/fixtures/scenario.loop.bpmn",
+          "bytes": 3878
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-ad-hoc.bpmn",
+          "bytes": 14830
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-event-starts.bpmn",
+          "bytes": 5331
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-start-events.bpmn",
+          "bytes": 10058
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-starts.bpmn",
+          "bytes": 9919
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-sub-processes.bpmn",
+          "bytes": 19865
+        },
+        {
+          "path": "test/fixtures/scenario.multiple-task-gateways-columns.bpmn",
+          "bytes": 10507
+        },
+        {
+          "path": "test/fixtures/scenario.no-outgoing.bpmn",
+          "bytes": 4399
+        },
+        {
+          "path": "test/fixtures/scenario.self-loop.bpmn",
+          "bytes": 5602
+        },
+        {
+          "path": "test/fixtures/scenario.simple.bpmn",
+          "bytes": 3849
+        },
+        {
+          "path": "test/fixtures/scenario.sink-less-cycle.bpmn",
+          "bytes": 3290
+        },
+        {
+          "path": "test/fixtures/scenario.source-less-cycle.bpmn",
+          "bytes": 2689
+        },
+        {
+          "path": "test/fixtures/scenario.translated-origin.bpmn",
+          "bytes": 2193
+        },
+        {
+          "path": "test/fixtures/scenario.unrelated-input-plane.bpmn",
+          "bytes": 3841
+        },
+        {
+          "path": "test/fixtures/sub-process.ad-hoc.bpmn",
+          "bytes": 1127
+        },
+        {
+          "path": "test/fixtures/sub-process.collapsed.bpmn",
+          "bytes": 6953
+        },
+        {
+          "path": "test/fixtures/sub-process.empty.bpmn",
+          "bytes": 2894
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-01-hour.bpmn",
+          "bytes": 6739
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-03-hour.bpmn",
+          "bytes": 6402
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-04-hour.bpmn",
+          "bytes": 7975
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-06-hour.bpmn",
+          "bytes": 12718
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-09-hour.bpmn",
+          "bytes": 13480
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-empty.bpmn",
+          "bytes": 2209
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded-self-loop.bpmn",
+          "bytes": 2930
+        },
+        {
+          "path": "test/fixtures/sub-process.expanded.bpmn",
+          "bytes": 3665
+        },
+        {
+          "path": "test/fixtures/sub-process.mixed.bpmn",
+          "bytes": 8814
+        },
+        {
+          "path": "test/fixtures/sub-process.nested-expanded.bpmn",
+          "bytes": 5173
+        },
+        {
+          "path": "test/fixtures/sub-process.nested.bpmn",
+          "bytes": 5363
+        },
+        {
+          "path": "test/fixtures/sub-process.parent-child-flow.bpmn",
+          "bytes": 4271
+        },
+        {
+          "path": "test/fixtures/sub-process.transaction.bpmn",
+          "bytes": 1107
+        },
+        {
+          "path": "test/fixtures/task.default-flow.bpmn",
+          "bytes": 4806
+        },
+        {
+          "path": "test/fixtures/text-annotation.basic.bpmn",
+          "bytes": 2813
+        },
+        {
+          "path": "test/fixtures/text-annotation.expanded-subprocess.bpmn",
+          "bytes": 4482
+        },
+        {
+          "path": "test/fixtures/text-annotation.positioning.bpmn",
+          "bytes": 2832
+        },
+        {
+          "path": "test/snapshots/artifact.association.bpmn",
+          "bytes": 2881
+        },
+        {
+          "path": "test/snapshots/artifact.collaboration-association.bpmn",
+          "bytes": 3287
+        },
+        {
+          "path": "test/snapshots/artifact.group-without-members.bpmn",
+          "bytes": 6260
+        },
+        {
+          "path": "test/snapshots/artifact.group.bpmn",
+          "bytes": 7259
+        },
+        {
+          "path": "test/snapshots/artifact.without-core-flow.bpmn",
+          "bytes": 1021
+        },
+        {
+          "path": "test/snapshots/blueprint.ai-email-support-agent.bpmn",
+          "bytes": 92120
+        },
+        {
+          "path": "test/snapshots/blueprint.bank-customer-complaint-dispute-handling.bpmn",
+          "bytes": 231567
+        },
+        {
+          "path": "test/snapshots/blueprint.capital-market-trade-exception-remediation-processing.bpmn",
+          "bytes": 35329
+        },
+        {
+          "path": "test/snapshots/blueprint.car-rental-booking-process.bpmn",
+          "bytes": 80404
+        },
+        {
+          "path": "test/snapshots/blueprint.communication-agent.bpmn",
+          "bytes": 29549
+        },
+        {
+          "path": "test/snapshots/blueprint.enforcing-sla.bpmn",
+          "bytes": 18484
+        },
+        {
+          "path": "test/snapshots/blueprint.event-registration.bpmn",
+          "bytes": 27044
+        },
+        {
+          "path": "test/snapshots/blueprint.fraud-detection-process.bpmn",
+          "bytes": 41312
+        },
+        {
+          "path": "test/snapshots/blueprint.intelligent-routing-with-openai.bpmn",
+          "bytes": 28715
+        },
+        {
+          "path": "test/snapshots/blueprint.safeguard-agent.bpmn",
+          "bytes": 50761
+        },
+        {
+          "path": "test/snapshots/blueprint.servicenow-integration-blueprint.bpmn",
+          "bytes": 56535
+        },
+        {
+          "path": "test/snapshots/blueprint.telco-service-order-fulfillment-retail.bpmn",
+          "bytes": 52342
+        },
+        {
+          "path": "test/snapshots/boundary-event.back-loop.bpmn",
+          "bytes": 8204
+        },
+        {
+          "path": "test/snapshots/boundary-event.error-no-ref.bpmn",
+          "bytes": 3813
+        },
+        {
+          "path": "test/snapshots/boundary-event.error.bpmn",
+          "bytes": 3925
+        },
+        {
+          "path": "test/snapshots/boundary-event.escalation-no-ref.bpmn",
+          "bytes": 4449
+        },
+        {
+          "path": "test/snapshots/boundary-event.escalation.bpmn",
+          "bytes": 3965
+        },
+        {
+          "path": "test/snapshots/boundary-event.forward-modeling.bpmn",
+          "bytes": 3704
+        },
+        {
+          "path": "test/snapshots/boundary-event.handler-loop.bpmn",
+          "bytes": 9511
+        },
+        {
+          "path": "test/snapshots/boundary-event.handler-rejoin.bpmn",
+          "bytes": 6315
+        },
+        {
+          "path": "test/snapshots/boundary-event.message-or-timer.bpmn",
+          "bytes": 4422
+        },
+        {
+          "path": "test/snapshots/boundary-event.mixed.bpmn",
+          "bytes": 6675
+        },
+        {
+          "path": "test/snapshots/boundary-event.multiple-errors.bpmn",
+          "bytes": 6672
+        },
+        {
+          "path": "test/snapshots/boundary-event.multiple-escalations.bpmn",
+          "bytes": 6080
+        },
+        {
+          "path": "test/snapshots/boundary-event.multiple.bpmn",
+          "bytes": 4303
+        },
+        {
+          "path": "test/snapshots/boundary-event.on-expanded-sub-process.bpmn",
+          "bytes": 4755
+        },
+        {
+          "path": "test/snapshots/boundary-event.self-loop.bpmn",
+          "bytes": 2596
+        },
+        {
+          "path": "test/snapshots/boundary-event.simple.bpmn",
+          "bytes": 3208
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.absence-request.bpmn",
+          "bytes": 17469
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ai-agent-chat-with-mcp.bpmn",
+          "bytes": 35847
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ai-agent-chat-with-tools.bpmn",
+          "bytes": 27634
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ai-intelligent-routing-azure-ai.bpmn",
+          "bytes": 26468
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ai-intelligent-routing-huggingface.bpmn",
+          "bytes": 44324
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ai-intelligent-routing-openai.bpmn",
+          "bytes": 28825
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.bank-ai-loan-approval.bpmn",
+          "bytes": 92120
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.bank-customer-complaint-dispute-handling.bpmn",
+          "bytes": 231562
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.bank-loan-origination-and-processing.bpmn",
+          "bytes": 40356
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.capital-market-exception-processing.bpmn",
+          "bytes": 35435
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.car-rental-booking-process.bpmn",
+          "bytes": 80404
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ci-cd.bpmn",
+          "bytes": 114545
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.enforcing-sla.bpmn",
+          "bytes": 18479
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.error-handling.bpmn",
+          "bytes": 16160
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.event-registration.bpmn",
+          "bytes": 27152
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.expense-reimbursement.bpmn",
+          "bytes": 17378
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.insurance-personal-property-damage-claim-handling.bpmn",
+          "bytes": 30265
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.order-fulfillment.bpmn",
+          "bytes": 20571
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.telco-service-order-fulfillment-retail.bpmn",
+          "bytes": 52464
+        },
+        {
+          "path": "test/snapshots/camunda-8-tutorials.ticket-booking.bpmn",
+          "bytes": 17733
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.employee-onboarding.bpmn",
+          "bytes": 13798
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.finserv-loan-kyc.bpmn",
+          "bytes": 20347
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.healthcare-priorauth.bpmn",
+          "bytes": 22451
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.insurance-fnol.bpmn",
+          "bytes": 19781
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.lifesci-pharmacovigilance.bpmn",
+          "bytes": 18577
+        },
+        {
+          "path": "test/snapshots/camunda-consulting.order-to-cash.bpmn",
+          "bytes": 12715
+        },
+        {
+          "path": "test/snapshots/collaboration.black-box-participant.bpmn",
+          "bytes": 3483
+        },
+        {
+          "path": "test/snapshots/collaboration.message-flow-between-pools.bpmn",
+          "bytes": 4836
+        },
+        {
+          "path": "test/snapshots/collaboration.message-flow-to-collapsed-child.bpmn",
+          "bytes": 2579
+        },
+        {
+          "path": "test/snapshots/collaboration.message-flows-to-empty-process.bpmn",
+          "bytes": 16174
+        },
+        {
+          "path": "test/snapshots/collaboration.message-flows.bpmn",
+          "bytes": 5431
+        },
+        {
+          "path": "test/snapshots/collaboration.multiple-participants.bpmn",
+          "bytes": 5813
+        },
+        {
+          "path": "test/snapshots/collaboration.opposite-direction-message-flows.bpmn",
+          "bytes": 23245
+        },
+        {
+          "path": "test/snapshots/collaboration.single-participant.bpmn",
+          "bytes": 2645
+        },
+        {
+          "path": "test/snapshots/data-object-and-store.basic.bpmn",
+          "bytes": 3801
+        },
+        {
+          "path": "test/snapshots/data-object-and-store.reference.bpmn",
+          "bytes": 4946
+        },
+        {
+          "path": "test/snapshots/event-sub-process.basic.bpmn",
+          "bytes": 4040
+        },
+        {
+          "path": "test/snapshots/event-sub-process.multiple.bpmn",
+          "bytes": 5740
+        },
+        {
+          "path": "test/snapshots/event.data-association.bpmn",
+          "bytes": 3937
+        },
+        {
+          "path": "test/snapshots/gateway.exclusive-default.bpmn",
+          "bytes": 5539
+        },
+        {
+          "path": "test/snapshots/gateway.exclusive-no-default.bpmn",
+          "bytes": 6004
+        },
+        {
+          "path": "test/snapshots/gateway.future-incoming.bpmn",
+          "bytes": 5891
+        },
+        {
+          "path": "test/snapshots/gateway.inclusive-split-join.bpmn",
+          "bytes": 6546
+        },
+        {
+          "path": "test/snapshots/gateway.loop-back.bpmn",
+          "bytes": 3623
+        },
+        {
+          "path": "test/snapshots/gateway.multiple-branches.bpmn",
+          "bytes": 7656
+        },
+        {
+          "path": "test/snapshots/gateway.multiple-complex.bpmn",
+          "bytes": 10757
+        },
+        {
+          "path": "test/snapshots/gateway.multiple-incoming-future-node.bpmn",
+          "bytes": 6491
+        },
+        {
+          "path": "test/snapshots/gateway.multiple-with-tasks.bpmn",
+          "bytes": 7383
+        },
+        {
+          "path": "test/snapshots/gateway.multiple.bpmn",
+          "bytes": 6627
+        },
+        {
+          "path": "test/snapshots/gateway.nested.bpmn",
+          "bytes": 9467
+        },
+        {
+          "path": "test/snapshots/gateway.parallel-split-join.bpmn",
+          "bytes": 6542
+        },
+        {
+          "path": "test/snapshots/gateway.parallel.bpmn",
+          "bytes": 8726
+        },
+        {
+          "path": "test/snapshots/gateway.unstructured-convergence.bpmn",
+          "bytes": 4574
+        },
+        {
+          "path": "test/snapshots/lane.cross-lane-sequence-flow.bpmn",
+          "bytes": 4575
+        },
+        {
+          "path": "test/snapshots/lane.empty.bpmn",
+          "bytes": 3958
+        },
+        {
+          "path": "test/snapshots/lane.error-handler.bpmn",
+          "bytes": 8104
+        },
+        {
+          "path": "test/snapshots/lane.multiple.bpmn",
+          "bytes": 4049
+        },
+        {
+          "path": "test/snapshots/lane.nested.bpmn",
+          "bytes": 4843
+        },
+        {
+          "path": "test/snapshots/lane.redundant-ancestor-membership.bpmn",
+          "bytes": 4048
+        },
+        {
+          "path": "test/snapshots/lane.single.bpmn",
+          "bytes": 3738
+        },
+        {
+          "path": "test/snapshots/lane.skipping-lanes.bpmn",
+          "bytes": 5269
+        },
+        {
+          "path": "test/snapshots/link-event.basic.bpmn",
+          "bytes": 4932
+        },
+        {
+          "path": "test/snapshots/link-event.loop.bpmn",
+          "bytes": 5390
+        },
+        {
+          "path": "test/snapshots/link-event.throw-catch.bpmn",
+          "bytes": 4163
+        },
+        {
+          "path": "test/snapshots/link-event.with-ordinary-flow.bpmn",
+          "bytes": 6072
+        },
+        {
+          "path": "test/snapshots/process.application-processing.bpmn",
+          "bytes": 160323
+        },
+        {
+          "path": "test/snapshots/process.error-handling.bpmn",
+          "bytes": 16629
+        },
+        {
+          "path": "test/snapshots/process.independent-flows.bpmn",
+          "bytes": 3643
+        },
+        {
+          "path": "test/snapshots/process.joining-flows.bpmn",
+          "bytes": 2879
+        },
+        {
+          "path": "test/snapshots/scenario.declaration-order-ties.bpmn",
+          "bytes": 6109
+        },
+        {
+          "path": "test/snapshots/scenario.default-loop.bpmn",
+          "bytes": 4618
+        },
+        {
+          "path": "test/snapshots/scenario.determinism.bpmn",
+          "bytes": 9246
+        },
+        {
+          "path": "test/snapshots/scenario.disconnected-component-stability.bpmn",
+          "bytes": 8685
+        },
+        {
+          "path": "test/snapshots/scenario.disconnected-components.bpmn",
+          "bytes": 8685
+        },
+        {
+          "path": "test/snapshots/scenario.disconnected-loop-boundary.bpmn",
+          "bytes": 3686
+        },
+        {
+          "path": "test/snapshots/scenario.disconnected-loop.bpmn",
+          "bytes": 2379
+        },
+        {
+          "path": "test/snapshots/scenario.empty-definitions.bpmn",
+          "bytes": 370
+        },
+        {
+          "path": "test/snapshots/scenario.empty-process.bpmn",
+          "bytes": 646
+        },
+        {
+          "path": "test/snapshots/scenario.happy-path.bpmn",
+          "bytes": 3852
+        },
+        {
+          "path": "test/snapshots/scenario.idempotence.bpmn",
+          "bytes": 9197
+        },
+        {
+          "path": "test/snapshots/scenario.implicit-start.bpmn",
+          "bytes": 3601
+        },
+        {
+          "path": "test/snapshots/scenario.input-expansion-state.bpmn",
+          "bytes": 4436
+        },
+        {
+          "path": "test/snapshots/scenario.input-with-arbitrary-di.bpmn",
+          "bytes": 2913
+        },
+        {
+          "path": "test/snapshots/scenario.input-with-multiple-diagrams.bpmn",
+          "bytes": 2351
+        },
+        {
+          "path": "test/snapshots/scenario.integer-geometry.bpmn",
+          "bytes": 2799
+        },
+        {
+          "path": "test/snapshots/scenario.irreducible-cycle.bpmn",
+          "bytes": 5878
+        },
+        {
+          "path": "test/snapshots/scenario.issue-100.bpmn",
+          "bytes": 12435
+        },
+        {
+          "path": "test/snapshots/scenario.issue-131.bpmn",
+          "bytes": 15962
+        },
+        {
+          "path": "test/snapshots/scenario.issue-79-1.bpmn",
+          "bytes": 3269
+        },
+        {
+          "path": "test/snapshots/scenario.issue-79-2.bpmn",
+          "bytes": 3318
+        },
+        {
+          "path": "test/snapshots/scenario.issue-79-3.bpmn",
+          "bytes": 3277
+        },
+        {
+          "path": "test/snapshots/scenario.linear-no-start.bpmn",
+          "bytes": 2525
+        },
+        {
+          "path": "test/snapshots/scenario.linear.bpmn",
+          "bytes": 3134
+        },
+        {
+          "path": "test/snapshots/scenario.long-branch-edge.bpmn",
+          "bytes": 8872
+        },
+        {
+          "path": "test/snapshots/scenario.loop.bpmn",
+          "bytes": 3958
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-ad-hoc.bpmn",
+          "bytes": 15394
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-event-starts.bpmn",
+          "bytes": 5562
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-start-events.bpmn",
+          "bytes": 10841
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-starts.bpmn",
+          "bytes": 10123
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-sub-processes.bpmn",
+          "bytes": 20354
+        },
+        {
+          "path": "test/snapshots/scenario.multiple-task-gateways-columns.bpmn",
+          "bytes": 10656
+        },
+        {
+          "path": "test/snapshots/scenario.no-outgoing.bpmn",
+          "bytes": 4505
+        },
+        {
+          "path": "test/snapshots/scenario.self-loop.bpmn",
+          "bytes": 5707
+        },
+        {
+          "path": "test/snapshots/scenario.simple.bpmn",
+          "bytes": 3679
+        },
+        {
+          "path": "test/snapshots/scenario.sink-less-cycle.bpmn",
+          "bytes": 3357
+        },
+        {
+          "path": "test/snapshots/scenario.source-less-cycle.bpmn",
+          "bytes": 2743
+        },
+        {
+          "path": "test/snapshots/scenario.translated-origin.bpmn",
+          "bytes": 2238
+        },
+        {
+          "path": "test/snapshots/scenario.unrelated-input-plane.bpmn",
+          "bytes": 4594
+        },
+        {
+          "path": "test/snapshots/sub-process.ad-hoc.bpmn",
+          "bytes": 2648
+        },
+        {
+          "path": "test/snapshots/sub-process.collapsed.bpmn",
+          "bytes": 7116
+        },
+        {
+          "path": "test/snapshots/sub-process.empty.bpmn",
+          "bytes": 2985
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-01-hour.bpmn",
+          "bytes": 6701
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-03-hour.bpmn",
+          "bytes": 6546
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-04-hour.bpmn",
+          "bytes": 8238
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-06-hour.bpmn",
+          "bytes": 13203
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-09-hour.bpmn",
+          "bytes": 13796
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-empty.bpmn",
+          "bytes": 2257
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded-self-loop.bpmn",
+          "bytes": 3036
+        },
+        {
+          "path": "test/snapshots/sub-process.expanded.bpmn",
+          "bytes": 3746
+        },
+        {
+          "path": "test/snapshots/sub-process.mixed.bpmn",
+          "bytes": 9025
+        },
+        {
+          "path": "test/snapshots/sub-process.nested-expanded.bpmn",
+          "bytes": 5288
+        },
+        {
+          "path": "test/snapshots/sub-process.nested.bpmn",
+          "bytes": 5470
+        },
+        {
+          "path": "test/snapshots/sub-process.parent-child-flow.bpmn",
+          "bytes": 4365
+        },
+        {
+          "path": "test/snapshots/sub-process.transaction.bpmn",
+          "bytes": 2608
+        },
+        {
+          "path": "test/snapshots/task.default-flow.bpmn",
+          "bytes": 4906
+        },
+        {
+          "path": "test/snapshots/text-annotation.basic.bpmn",
+          "bytes": 2857
+        },
+        {
+          "path": "test/snapshots/text-annotation.expanded-subprocess.bpmn",
+          "bytes": 4559
+        },
+        {
+          "path": "test/snapshots/text-annotation.positioning.bpmn",
+          "bytes": 2864
+        }
+      ]
+    },
+    "bpmn-in-color-moddle": {
+      "count": 3,
+      "totalBytes": 14356,
+      "files": [
+        {
+          "path": "test/fixtures/bpmn/bpmn-in-color-sample.bpmn",
+          "bytes": 8963
+        },
+        {
+          "path": "test/fixtures/bpmn/bpmn-io.bpmn",
+          "bytes": 2834
+        },
+        {
+          "path": "test/fixtures/bpmn/simple.bpmn",
+          "bytes": 2559
+        }
+      ]
+    },
+    "bpmn-js": {
+      "count": 378,
+      "totalBytes": 1951562,
+      "files": [
+        {
+          "path": "test/fixtures/bpmn/align-elements.bpmn",
+          "bytes": 7135
+        },
+        {
+          "path": "test/fixtures/bpmn/basic.bpmn",
+          "bytes": 968
+        },
+        {
+          "path": "test/fixtures/bpmn/boundary-events.bpmn",
+          "bytes": 4093
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration-data-items.bpmn",
+          "bytes": 4713
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration-message-flows.bpmn",
+          "bytes": 5097
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration-sequence-flows.bpmn",
+          "bytes": 4836
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration-vertical.bpmn",
+          "bytes": 2813
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration.bpmn",
+          "bytes": 2884
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/collaboration-data-store.bpmn",
+          "bytes": 1552
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/collaboration-empty-participant.bpmn",
+          "bytes": 1118
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/collaboration-message-flows.bpmn",
+          "bytes": 5649
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/collaboration-participant.bpmn",
+          "bytes": 3627
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/process-empty.bpmn",
+          "bytes": 632
+        },
+        {
+          "path": "test/fixtures/bpmn/collaboration/process.bpmn",
+          "bytes": 3198
+        },
+        {
+          "path": "test/fixtures/bpmn/collapsed-sub-process-legacy.bpmn",
+          "bytes": 2895
+        },
+        {
+          "path": "test/fixtures/bpmn/collapsed-sub-process.bpmn",
+          "bytes": 28287
+        },
+        {
+          "path": "test/fixtures/bpmn/complex.bpmn",
+          "bytes": 169013
+        },
+        {
+          "path": "test/fixtures/bpmn/conditions.bpmn",
+          "bytes": 5002
+        },
+        {
+          "path": "test/fixtures/bpmn/containers.bpmn",
+          "bytes": 7587
+        },
+        {
+          "path": "test/fixtures/bpmn/distribute-elements-filtering.bpmn",
+          "bytes": 3458
+        },
+        {
+          "path": "test/fixtures/bpmn/distribute-elements-filtering.collaboration.bpmn",
+          "bytes": 2894
+        },
+        {
+          "path": "test/fixtures/bpmn/distribute-elements.bpmn",
+          "bytes": 12733
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/activity-markers-combination.bpmn",
+          "bytes": 13109
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/activity-markers-simple.bpmn",
+          "bytes": 4711
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/activity-markers.bpmn",
+          "bytes": 19202
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/associations.bpmn",
+          "bytes": 3113
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/boundary-event-with-refnode.bpmn",
+          "bytes": 5468
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/boundary-event-without-refnode.bpmn",
+          "bytes": 5511
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/boundary-event-z-index.bpmn",
+          "bytes": 3611
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/call-activity.bpmn",
+          "bytes": 793
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/conditional-flow-default.bpmn",
+          "bytes": 8345
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/conditional-flow-gateways.bpmn",
+          "bytes": 4642
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/conditional-flow-typed-task.bpmn",
+          "bytes": 2083
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/conditional-flow.bpmn",
+          "bytes": 20009
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/data-objects.bpmn",
+          "bytes": 16034
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/event-subprocess-icons.bpmn",
+          "bytes": 51230
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/event-subprocesses-collapsed.bpmn",
+          "bytes": 14380
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/event-subprocesses-expanded.bpmn",
+          "bytes": 21683
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/events-interrupting.bpmn",
+          "bytes": 29228
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/events.bpmn",
+          "bytes": 24143
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/gateway-type-default.bpmn",
+          "bytes": 2991
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/gateways.bpmn",
+          "bytes": 3308
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/group-name.bpmn",
+          "bytes": 1569
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/group.bpmn",
+          "bytes": 2204
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/message-label.bpmn",
+          "bytes": 1642
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/message-marker.bpmn",
+          "bytes": 9192
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/pools-with-collection-marker.bpmn",
+          "bytes": 8008
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/pools.bpmn",
+          "bytes": 6078
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/task-types.bpmn",
+          "bytes": 6516
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/text-annotation.bpmn",
+          "bytes": 5032
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/vertical-pools.bpmn",
+          "bytes": 2956
+        },
+        {
+          "path": "test/fixtures/bpmn/draw/xor.bpmn",
+          "bytes": 3186
+        },
+        {
+          "path": "test/fixtures/bpmn/empty-definitions.bpmn",
+          "bytes": 496
+        },
+        {
+          "path": "test/fixtures/bpmn/error/categoryValue.bpmn",
+          "bytes": 2259
+        },
+        {
+          "path": "test/fixtures/bpmn/error/di-plane-no-bpmn-element.bpmn",
+          "bytes": 763
+        },
+        {
+          "path": "test/fixtures/bpmn/error/duplicate-ids.bpmn",
+          "bytes": 474
+        },
+        {
+          "path": "test/fixtures/bpmn/error/invalid-child.bpmn",
+          "bytes": 429
+        },
+        {
+          "path": "test/fixtures/bpmn/error/missing-namespace.bpmn",
+          "bytes": 871
+        },
+        {
+          "path": "test/fixtures/bpmn/error/no-process-collaboration.bpmn",
+          "bytes": 394
+        },
+        {
+          "path": "test/fixtures/bpmn/event-sub-processes.bpmn",
+          "bytes": 2443
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda.bpmn",
+          "bytes": 3180
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/custom-override.bpmn",
+          "bytes": 3288
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/custom.bpmn",
+          "bytes": 3280
+        },
+        {
+          "path": "test/fixtures/bpmn/features/drop/drop.bpmn",
+          "bytes": 2341
+        },
+        {
+          "path": "test/fixtures/bpmn/features/drop/recursive-task.bpmn",
+          "bytes": 2171
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/01_replace.bpmn",
+          "bytes": 13221
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/association-gateways.bpmn",
+          "bytes": 9799
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/cancel-events.bpmn",
+          "bytes": 3464
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/connection.bpmn",
+          "bytes": 2238
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/copy-properties.bpmn",
+          "bytes": 8255
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/data-elements.bpmn",
+          "bytes": 2038
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/data-stores-positioned-against-participant.bpmn",
+          "bytes": 1772
+        },
+        {
+          "path": "test/fixtures/bpmn/features/replace/participants.bpmn",
+          "bytes": 942
+        },
+        {
+          "path": "test/fixtures/bpmn/features/rules/event-based-gateway-outgoing-edge.bpmn",
+          "bytes": 3492
+        },
+        {
+          "path": "test/fixtures/bpmn/features/rules/link-event.bpmn",
+          "bytes": 1856
+        },
+        {
+          "path": "test/fixtures/bpmn/features/rules/text-annotation-association.bpmn",
+          "bytes": 1452
+        },
+        {
+          "path": "test/fixtures/bpmn/flow-markers.bpmn",
+          "bytes": 16266
+        },
+        {
+          "path": "test/fixtures/bpmn/import/boundaryEvent.bpmn",
+          "bytes": 2169
+        },
+        {
+          "path": "test/fixtures/bpmn/import/collaboration.bpmn",
+          "bytes": 2884
+        },
+        {
+          "path": "test/fixtures/bpmn/import/collapsed-subprocess.bpmn",
+          "bytes": 1558
+        },
+        {
+          "path": "test/fixtures/bpmn/import/collapsed/collaboration.bpmn",
+          "bytes": 4229
+        },
+        {
+          "path": "test/fixtures/bpmn/import/collapsed/process.bpmn",
+          "bytes": 4622
+        },
+        {
+          "path": "test/fixtures/bpmn/import/collapsed/processWithChildren.bpmn",
+          "bytes": 14845
+        },
+        {
+          "path": "test/fixtures/bpmn/import/data-store.inside-participant.bpmn",
+          "bytes": 1379
+        },
+        {
+          "path": "test/fixtures/bpmn/import/data-store.outside-participant.dangling.bpmn",
+          "bytes": 1356
+        },
+        {
+          "path": "test/fixtures/bpmn/import/data-store.outside-participant.participant.bpmn",
+          "bytes": 1377
+        },
+        {
+          "path": "test/fixtures/bpmn/import/data-store.outside-participant.subprocess.bpmn",
+          "bytes": 1624
+        },
+        {
+          "path": "test/fixtures/bpmn/import/default-attrs.bpmn",
+          "bytes": 1488
+        },
+        {
+          "path": "test/fixtures/bpmn/import/error/boundaryEvent-invalidAttachToRef.bpmn",
+          "bytes": 1987
+        },
+        {
+          "path": "test/fixtures/bpmn/import/error/boundaryEvent-missingAttachToRef.bpmn",
+          "bytes": 2146
+        },
+        {
+          "path": "test/fixtures/bpmn/import/error/dangling-process-message-flow.bpmn",
+          "bytes": 6629
+        },
+        {
+          "path": "test/fixtures/bpmn/import/error/invalid-flow-element.bpmn",
+          "bytes": 1984
+        },
+        {
+          "path": "test/fixtures/bpmn/import/error/multiple-dis.bpmn",
+          "bytes": 1187
+        },
+        {
+          "path": "test/fixtures/bpmn/import/groups.bpmn",
+          "bytes": 1050
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/collaboration-message-flows.bpmn",
+          "bytes": 2872
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/collaboration.bpmn",
+          "bytes": 4340
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/embedded.bpmn",
+          "bytes": 2450
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/external-no-di.bpmn",
+          "bytes": 3054
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/external-resized.bpmn",
+          "bytes": 1576
+        },
+        {
+          "path": "test/fixtures/bpmn/import/labels/external.bpmn",
+          "bytes": 4248
+        },
+        {
+          "path": "test/fixtures/bpmn/import/multiple-diagrams.bpmn",
+          "bytes": 4116
+        },
+        {
+          "path": "test/fixtures/bpmn/import/position/position-testcase.bpmn",
+          "bytes": 3066
+        },
+        {
+          "path": "test/fixtures/bpmn/import/process.bpmn",
+          "bytes": 3849
+        },
+        {
+          "path": "test/fixtures/bpmn/import/text-annotation-message-flow.bpmn",
+          "bytes": 3787
+        },
+        {
+          "path": "test/fixtures/bpmn/kitchen-sink.bpmn",
+          "bytes": 38293
+        },
+        {
+          "path": "test/fixtures/bpmn/multiple-diagrams-lanesets.bpmn",
+          "bytes": 2428
+        },
+        {
+          "path": "test/fixtures/bpmn/multiple-diagrams-overlapping-di.bpmn",
+          "bytes": 2426
+        },
+        {
+          "path": "test/fixtures/bpmn/multiple-diagrams.bpmn",
+          "bytes": 1314
+        },
+        {
+          "path": "test/fixtures/bpmn/multiple-nested-processes.bpmn",
+          "bytes": 2636
+        },
+        {
+          "path": "test/fixtures/bpmn/nested-subprocesses.bpmn",
+          "bytes": 7077
+        },
+        {
+          "path": "test/fixtures/bpmn/sequence-flows.bpmn",
+          "bytes": 3657
+        },
+        {
+          "path": "test/fixtures/bpmn/simple-resizable.bpmn",
+          "bytes": 2818
+        },
+        {
+          "path": "test/fixtures/bpmn/simple.bpmn",
+          "bytes": 4085
+        },
+        {
+          "path": "test/spec/Modeler.copy-paste.a.bpmn",
+          "bytes": 1035
+        },
+        {
+          "path": "test/spec/Modeler.copy-paste.b.bpmn",
+          "bytes": 1035
+        },
+        {
+          "path": "test/spec/Modeler.copy-paste.complex.bpmn",
+          "bytes": 15166
+        },
+        {
+          "path": "test/spec/Modeler.copy-paste.empty.bpmn",
+          "bytes": 637
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.colors.bpmn",
+          "bytes": 9184
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.connection-colors.bpmn",
+          "bytes": 4636
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.group-colors.bpmn",
+          "bytes": 1197
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.labels.bpmn",
+          "bytes": 1608
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.no-event-icons.bpmn",
+          "bytes": 3632
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.sequenceFlow-no-source.bpmn",
+          "bytes": 498
+        },
+        {
+          "path": "test/spec/draw/BpmnRenderer.simple-cropping.bpmn",
+          "bytes": 4276
+        },
+        {
+          "path": "test/spec/draw/TextRenderer.bpmn",
+          "bytes": 1179
+        },
+        {
+          "path": "test/spec/features/append-preview/AppendPreview.bpmn",
+          "bytes": 933
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.boundary-events.bpmn",
+          "bytes": 4027
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.bpmn",
+          "bytes": 11593
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.multi-connection.bpmn",
+          "bytes": 4033
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.subprocess.bpmn",
+          "bytes": 2590
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.subprocess.horizontal.bpmn",
+          "bytes": 3003
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.subprocess.vertical.bpmn",
+          "bytes": 2973
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.vertical.boundary-events.bpmn",
+          "bytes": 4420
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.vertical.bpmn",
+          "bytes": 9374
+        },
+        {
+          "path": "test/spec/features/auto-place/BpmnAutoPlace.vertical.multi-connection.bpmn",
+          "bytes": 4190
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.lanes.bpmn",
+          "bytes": 2700
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.multi-selection.bpmn",
+          "bytes": 1181
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.nested-sub-processes.bpmn",
+          "bytes": 2483
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.participant.bpmn",
+          "bytes": 2007
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.space-tool.bpmn",
+          "bytes": 2082
+        },
+        {
+          "path": "test/spec/features/auto-resize/AutoResize.sub-processes.bpmn",
+          "bytes": 1958
+        },
+        {
+          "path": "test/spec/features/context-pad/ContextPad.activation.bpmn",
+          "bytes": 5209
+        },
+        {
+          "path": "test/spec/features/copy-paste/basic.bpmn",
+          "bytes": 5860
+        },
+        {
+          "path": "test/spec/features/copy-paste/collaboration-message-flow.bpmn",
+          "bytes": 1803
+        },
+        {
+          "path": "test/spec/features/copy-paste/collaboration-multiple.bpmn",
+          "bytes": 5191
+        },
+        {
+          "path": "test/spec/features/copy-paste/collaboration.bpmn",
+          "bytes": 3782
+        },
+        {
+          "path": "test/spec/features/copy-paste/collapsed-subprocess.bpmn",
+          "bytes": 1973
+        },
+        {
+          "path": "test/spec/features/copy-paste/complex.bpmn",
+          "bytes": 158670
+        },
+        {
+          "path": "test/spec/features/copy-paste/copy-properties.bpmn",
+          "bytes": 7702
+        },
+        {
+          "path": "test/spec/features/copy-paste/data-associations.bpmn",
+          "bytes": 3651
+        },
+        {
+          "path": "test/spec/features/copy-paste/event-based-gateway.bpmn",
+          "bytes": 1682
+        },
+        {
+          "path": "test/spec/features/copy-paste/nested-subprocess-annotations.bpmn",
+          "bytes": 1965
+        },
+        {
+          "path": "test/spec/features/copy-paste/properties.bpmn",
+          "bytes": 2821
+        },
+        {
+          "path": "test/spec/features/drilldown/DrilldownOverlayBehaviorSpec.bpmn",
+          "bytes": 2091
+        },
+        {
+          "path": "test/spec/features/drilldown/collaboration-subprocesses.bpmn",
+          "bytes": 28349
+        },
+        {
+          "path": "test/spec/features/drilldown/diagram-missing-plane.bpmn",
+          "bytes": 776
+        },
+        {
+          "path": "test/spec/features/drilldown/legacy-subprocesses.bpmn",
+          "bytes": 4474
+        },
+        {
+          "path": "test/spec/features/drilldown/nested-subprocesses.bpmn",
+          "bytes": 28309
+        },
+        {
+          "path": "test/spec/features/drilldown/plane-missing-bpmnelement.bpmn",
+          "bytes": 835
+        },
+        {
+          "path": "test/spec/features/drilldown/process-missing-bpmndiagram.bpmn",
+          "bytes": 1055
+        },
+        {
+          "path": "test/spec/features/drilldown/subprocess-missing-bpmndiagram.bpmn",
+          "bytes": 949
+        },
+        {
+          "path": "test/spec/features/drilldown/subprocess-missing-di.bpmn",
+          "bytes": 945
+        },
+        {
+          "path": "test/spec/features/grid-snapping/BpmnGridSnapping.bpmn",
+          "bytes": 3597
+        },
+        {
+          "path": "test/spec/features/grid-snapping/basic.bpmn",
+          "bytes": 968
+        },
+        {
+          "path": "test/spec/features/grid-snapping/behavior/AutoPlaceBehavior.bpmn",
+          "bytes": 965
+        },
+        {
+          "path": "test/spec/features/grid-snapping/behavior/AutoResizeBehavior.bpmn",
+          "bytes": 1004
+        },
+        {
+          "path": "test/spec/features/grid-snapping/behavior/CreateParticipantBehavior.bpmn",
+          "bytes": 3024
+        },
+        {
+          "path": "test/spec/features/grid-snapping/behavior/LayoutConnectionBehavior.bpmn",
+          "bytes": 2263
+        },
+        {
+          "path": "test/spec/features/keep-selection-visible/keep-selection-visible.bpmn",
+          "bytes": 1151
+        },
+        {
+          "path": "test/spec/features/keyboard-move-selection/keyboard-move-selection.bpmn",
+          "bytes": 1893
+        },
+        {
+          "path": "test/spec/features/label-editing/LabelEditing.bpmn",
+          "bytes": 12839
+        },
+        {
+          "path": "test/spec/features/label-link/LabelLink.bpmn",
+          "bytes": 5450
+        },
+        {
+          "path": "test/spec/features/modeling-feedback/ModelingFeedback.bpmn",
+          "bytes": 926
+        },
+        {
+          "path": "test/spec/features/modeling/BpmnUpdater.bpmn",
+          "bytes": 5943
+        },
+        {
+          "path": "test/spec/features/modeling/BpmnUpdater.incompleteDi.bpmn",
+          "bytes": 1023
+        },
+        {
+          "path": "test/spec/features/modeling/DeleteShape.cropping.bpmn",
+          "bytes": 2125
+        },
+        {
+          "path": "test/spec/features/modeling/ElementFactory.bpmn",
+          "bytes": 547
+        },
+        {
+          "path": "test/spec/features/modeling/IdClaim.bpmn",
+          "bytes": 790
+        },
+        {
+          "path": "test/spec/features/modeling/LabelBoundsSpec.simple.bpmn",
+          "bytes": 1532
+        },
+        {
+          "path": "test/spec/features/modeling/LabelLayouting.initial.bpmn",
+          "bytes": 2027
+        },
+        {
+          "path": "test/spec/features/modeling/LabelLayouting.integration.bpmn",
+          "bytes": 1878
+        },
+        {
+          "path": "test/spec/features/modeling/LabelLayouting.move.bpmn",
+          "bytes": 5134
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.boundary-connection.bpmn",
+          "bytes": 2545
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.centered-connection.bpmn",
+          "bytes": 1389
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.collaboration-association.bpmn",
+          "bytes": 3697
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.data-input-output.bpmn",
+          "bytes": 5610
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.eventBasedTargets.bpmn",
+          "bytes": 8801
+        },
+        {
+          "path": "test/spec/features/modeling/MoveElements.flow-collaboration.bpmn",
+          "bytes": 2327
+        },
+        {
+          "path": "test/spec/features/modeling/MoveStress.bpmn",
+          "bytes": 14831
+        },
+        {
+          "path": "test/spec/features/modeling/SetColor.bpmn",
+          "bytes": 4570
+        },
+        {
+          "path": "test/spec/features/modeling/SetColor.missingLabelDi.bpmn",
+          "bytes": 924
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateCategoryValueRefs.bpmn",
+          "bytes": 7771
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateCategoryValueRefs.collaboration.bpmn",
+          "bytes": 1819
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateLabel.bpmn",
+          "bytes": 2751
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateModdleProperties.dataObject.bpmn",
+          "bytes": 1436
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateModdleProperties.error.bpmn",
+          "bytes": 1035
+        },
+        {
+          "path": "test/spec/features/modeling/UpdateSemanticParent.bpmn",
+          "bytes": 1549
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/AdaptiveLabelPositioningBehavior.basics.bpmn",
+          "bytes": 11023
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/AdaptiveLabelPositioningBehavior.boundary-events.bpmn",
+          "bytes": 4941
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ArtifactBehavior.participant.bpmn",
+          "bytes": 3641
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ArtifactBehavior.sub-process-basic.bpmn",
+          "bytes": 2804
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ArtifactBehavior.sub-process-group.bpmn",
+          "bytes": 2007
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/AssociationBehavior.bpmn",
+          "bytes": 1602
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/AttachEventBehavior.bpmn",
+          "bytes": 3729
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/BoundaryEvent.bpmn",
+          "bytes": 3710
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/CompensateBoundaryEventBehavior.bpmn",
+          "bytes": 10974
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/CompensationAssociationBehavior.bpmn",
+          "bytes": 1514
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/CreateBehavior.bpmn",
+          "bytes": 1393
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataInputAssociationBehavior.bpmn",
+          "bytes": 1862
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataObjectBehavior.create-data-association.bpmn",
+          "bytes": 1185
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataObjectBehavior.data-object-reference.bpmn",
+          "bytes": 801
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataObjectBehavior.remove-data-association.bpmn",
+          "bytes": 2245
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.bpmn",
+          "bytes": 2659
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.collaboration.bpmn",
+          "bytes": 1377
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.connect.bpmn",
+          "bytes": 3458
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.empty-pool.bpmn",
+          "bytes": 1227
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.process.bpmn",
+          "bytes": 1156
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DataStoreBehavior.remove-participant.bpmn",
+          "bytes": 1895
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DetachEventBehavior.bpmn",
+          "bytes": 3428
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/DropOnFlowBehavior.bpmn",
+          "bytes": 6695
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/EventBasedGatewayBehavior.bpmn",
+          "bytes": 5184
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.annotation.bpmn",
+          "bytes": 1023
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.group.bpmn",
+          "bytes": 1115
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.label.bpmn",
+          "bytes": 1123
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.lane-connect.bpmn",
+          "bytes": 2534
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.participant-label.bpmn",
+          "bytes": 1431
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/FixHoverBehavior.participant.bpmn",
+          "bytes": 1659
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/GroupBehaviorSpec.bpmn",
+          "bytes": 2721
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ImportDockingFix.bpmn",
+          "bytes": 3221
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/IsHorizontalFix.bpmn",
+          "bytes": 4369
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/LabelBehavior.bpmn",
+          "bytes": 5692
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/LabelBehavior.copyPaste.bpmn",
+          "bytes": 1629
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/LabelBehavior.move-connection-label.bpmn",
+          "bytes": 3010
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/LayoutConnectionBehavior.bpmn",
+          "bytes": 4618
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/MessageFlowBehavior.bpmn",
+          "bytes": 4902
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/NonInterruptingBehavior.bpmn",
+          "bytes": 2623
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ReconnectConnection.data-association.bpmn",
+          "bytes": 2274
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RemoveElementBehavior.bpmn",
+          "bytes": 9014
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RemoveElementBehavior.diagonal.bpmn",
+          "bytes": 2666
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RemoveElementBehavior.perpendicular.bpmn",
+          "bytes": 8033
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RemoveElementBehavior.vertical.diagonal.bpmn",
+          "bytes": 3081
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RemoveEmbeddedLabelBoundsBehavior.bpmn",
+          "bytes": 1150
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ReplaceConnectionBehavior.association.bpmn",
+          "bytes": 2752
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ReplaceConnectionBehavior.boundary-events.bpmn",
+          "bytes": 2142
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ReplaceConnectionBehavior.message-sequence-flow.bpmn",
+          "bytes": 8039
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.lanes.bpmn",
+          "bytes": 2204
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.lanes.vertical.bpmn",
+          "bytes": 2396
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.participant.bpmn",
+          "bytes": 2738
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.participant.vertical.bpmn",
+          "bytes": 2944
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.subProcess.bpmn",
+          "bytes": 1137
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.textAnnotation.bpmn",
+          "bytes": 1297
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.utility.lanes-flowNodes.bpmn",
+          "bytes": 4958
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.utility.lanes.bpmn",
+          "bytes": 2314
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.utility.lanes.vertical-flowNodes.bpmn",
+          "bytes": 4974
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ResizeBehavior.utility.lanes.vertical.bpmn",
+          "bytes": 2455
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/RootElementReferenceBehavior.bpmn",
+          "bytes": 3902
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SetCompensationActivityAfterPasteBehaviorSpec.bpmn",
+          "bytes": 2565
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SpaceToolBehaviorSpec.group.bpmn",
+          "bytes": 1213
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SpaceToolBehaviorSpec.participant.bpmn",
+          "bytes": 3174
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SpaceToolBehaviorSpec.participant.vertical.bpmn",
+          "bytes": 3411
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SpaceToolBehaviorSpec.subprocess.bpmn",
+          "bytes": 822
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SubProcessBehavior.copy-paste.bpmn",
+          "bytes": 11982
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SubProcessBehavior.multiple-planes.bpmn",
+          "bytes": 2044
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SubProcessBehavior.nested-subprocess-annotations.bpmn",
+          "bytes": 2931
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SubProcessBehavior.planes.bpmn",
+          "bytes": 2260
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/SubProcessBehavior.start-event.bpmn",
+          "bytes": 1243
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/TextAnnotationBehaviorSpec.bpmn",
+          "bytes": 1399
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ToggleCollapseConnectionBehaviourSpec.bpmn",
+          "bytes": 5735
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/ToggleElementCollapseBehaviour.bpmn",
+          "bytes": 14687
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/UnclaimIdBehaviorSpec.bpmn",
+          "bytes": 1797
+        },
+        {
+          "path": "test/spec/features/modeling/behavior/UnsetDefaultFlowBehaviorSpec.bpmn",
+          "bytes": 2619
+        },
+        {
+          "path": "test/spec/features/modeling/input-output/DataInputOutput.bpmn",
+          "bytes": 5709
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/SplitLane.nested.bpmn",
+          "bytes": 2334
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/SplitLane.nested.vertical.bpmn",
+          "bytes": 2454
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/UpdateFlowNodeRefs.basic.bpmn",
+          "bytes": 6768
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes-flow-nodes-vertical.bpmn",
+          "bytes": 6503
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes-flow-nodes.bpmn",
+          "bytes": 6407
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes.bpmn",
+          "bytes": 5089
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes.only.bpmn",
+          "bytes": 1286
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes.only.vertical.bpmn",
+          "bytes": 1360
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/lanes.vertical.bpmn",
+          "bytes": 5208
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/participant-lane-vertical.bpmn",
+          "bytes": 1790
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/participant-lane.bpmn",
+          "bytes": 1704
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/participant-no-lane-vertical.bpmn",
+          "bytes": 1533
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/participant-no-lane.bpmn",
+          "bytes": 1495
+        },
+        {
+          "path": "test/spec/features/modeling/lanes/participant-single-lane.bpmn",
+          "bytes": 1323
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutMessageFlowSpec.bpmn",
+          "bytes": 6923
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutMessageFlowSpec.vertical.bpmn",
+          "bytes": 6923
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.boundaryEvents.bpmn",
+          "bytes": 4885
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.boundaryEventsLoops.bpmn",
+          "bytes": 3165
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.flowElements.bpmn",
+          "bytes": 5531
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.subProcess.bpmn",
+          "bytes": 1460
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.vertical.boundaryEvents.bpmn",
+          "bytes": 4019
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.vertical.boundaryEventsLoops.bpmn",
+          "bytes": 3672
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.vertical.flowElements.bpmn",
+          "bytes": 6003
+        },
+        {
+          "path": "test/spec/features/modeling/layout/LayoutSequenceFlowSpec.vertical.subProcess.bpmn",
+          "bytes": 2064
+        },
+        {
+          "path": "test/spec/features/ordering/collapsed-subprocess.bpmn",
+          "bytes": 2584
+        },
+        {
+          "path": "test/spec/features/ordering/data-association.bpmn",
+          "bytes": 3188
+        },
+        {
+          "path": "test/spec/features/ordering/groups.bpmn",
+          "bytes": 2246
+        },
+        {
+          "path": "test/spec/features/ordering/ordering-start-event.bpmn",
+          "bytes": 962
+        },
+        {
+          "path": "test/spec/features/ordering/ordering-subprocesses.bpmn",
+          "bytes": 2189
+        },
+        {
+          "path": "test/spec/features/ordering/ordering.bpmn",
+          "bytes": 6030
+        },
+        {
+          "path": "test/spec/features/ordering/wrong-di-order.bpmn",
+          "bytes": 26893
+        },
+        {
+          "path": "test/spec/features/outline/OutlineProvider.bpmn",
+          "bytes": 3174
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.collapsedSubProcess.bpmn",
+          "bytes": 4902
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.compensation-activity.bpmn",
+          "bytes": 942
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.conditionalFlows.bpmn",
+          "bytes": 3497
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.defaultFlows.bpmn",
+          "bytes": 6569
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.defaultFlowsFromComplexGateways.bpmn",
+          "bytes": 2533
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.defaultFlowsFromInclusiveGateways.bpmn",
+          "bytes": 2547
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.events.bpmn",
+          "bytes": 1694
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.pools.bpmn",
+          "bytes": 2583
+        },
+        {
+          "path": "test/spec/features/popup-menu/ReplaceMenuProvider.subProcesses.bpmn",
+          "bytes": 1523
+        },
+        {
+          "path": "test/spec/features/replace-preview/BpmnReplacePreview.bpmn",
+          "bytes": 2443
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.collaboration.bpmn",
+          "bytes": 3666
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.collaboration.vertical.bpmn",
+          "bytes": 3746
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.collapsedSubProcess.bpmn",
+          "bytes": 25132
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.compensation.bpmn",
+          "bytes": 942
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.dataObjects.bpmn",
+          "bytes": 2661
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.eventSubProcesses.bpmn",
+          "bytes": 6828
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.poolMessageFlows.bpmn",
+          "bytes": 2507
+        },
+        {
+          "path": "test/spec/features/replace/BpmnReplace.poolMessageFlows.vertical.bpmn",
+          "bytes": 2571
+        },
+        {
+          "path": "test/spec/features/replace/SubProcess-collapsed.bpmn",
+          "bytes": 2221
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.attaching.bpmn",
+          "bytes": 7653
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.boundaryEvent.bpmn",
+          "bytes": 5249
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.collaboration-dataAssociation.bpmn",
+          "bytes": 2031
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.collaboration-empty.bpmn",
+          "bytes": 1026
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.collaboration-lanes.bpmn",
+          "bytes": 4807
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.collaboration.bpmn",
+          "bytes": 9633
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.collapsedPools.bpmn",
+          "bytes": 1321
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.compensation-collaboration.bpmn",
+          "bytes": 2624
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.compensation.bpmn",
+          "bytes": 5174
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.connectOnCreate.bpmn",
+          "bytes": 833
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.dataAssociation.bpmn",
+          "bytes": 1607
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.dataInputOutput.collaboration.bpmn",
+          "bytes": 5719
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.dataInputOutput.process.bpmn",
+          "bytes": 4700
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.detaching.bpmn",
+          "bytes": 7191
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.eventBasedGatewayBasic.bpmn",
+          "bytes": 4756
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.groups.bpmn",
+          "bytes": 2087
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.insert.bpmn",
+          "bytes": 2585
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.messageFlow.bpmn",
+          "bytes": 1622
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.moveLane.bpmn",
+          "bytes": 1356
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.multiSelectionPools.bpmn",
+          "bytes": 2095
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.process.bpmn",
+          "bytes": 6243
+        },
+        {
+          "path": "test/spec/features/rules/BpmnRules.subProcess-dataAssociation.bpmn",
+          "bytes": 2459
+        },
+        {
+          "path": "test/spec/features/search/bpmn-search-collaboration.bpmn",
+          "bytes": 5982
+        },
+        {
+          "path": "test/spec/features/search/bpmn-search-sorting.bpmn",
+          "bytes": 3203
+        },
+        {
+          "path": "test/spec/features/search/bpmn-search.bpmn",
+          "bytes": 5855
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnConnectSnapping.bpmn",
+          "bytes": 5102
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.boundary-events.bpmn",
+          "bytes": 1248
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.collaboration.bpmn",
+          "bytes": 1671
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.docking-create-mode.bpmn",
+          "bytes": 1330
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.docking-points.bpmn",
+          "bytes": 2996
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.labels-lane.bpmn",
+          "bytes": 1820
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.labels.bpmn",
+          "bytes": 1440
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.process.bpmn",
+          "bytes": 771
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.sequence-flows.bpmn",
+          "bytes": 1665
+        },
+        {
+          "path": "test/spec/features/snapping/BpmnCreateMoveSnapping.trbl-snapping.bpmn",
+          "bytes": 2420
+        },
+        {
+          "path": "test/spec/features/space-tool/BpmnSpaceTool.artifacts.bpmn",
+          "bytes": 6170
+        },
+        {
+          "path": "test/spec/features/space-tool/BpmnSpaceTool.basics.bpmn",
+          "bytes": 4678
+        },
+        {
+          "path": "test/spec/features/space-tool/BpmnSpaceTool.boundary-events.bpmn",
+          "bytes": 1958
+        },
+        {
+          "path": "test/spec/features/space-tool/BpmnSpaceTool.participants.bpmn",
+          "bytes": 1296
+        },
+        {
+          "path": "test/spec/features/space-tool/BpmnSpaceTool.text-annotations.bpmn",
+          "bytes": 1427
+        },
+        {
+          "path": "test/spec/import/data-association.bpmn",
+          "bytes": 2437
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.collaboration.bpmn",
+          "bytes": 3206
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.compensation.bpmn",
+          "bytes": 2034
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.data-association.bpmn",
+          "bytes": 3612
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.data-input-output.bpmn",
+          "bytes": 2576
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.events.bpmn",
+          "bytes": 2770
+        },
+        {
+          "path": "test/spec/import/elements/AssociationSpec.text-annotation.bpmn",
+          "bytes": 2683
+        },
+        {
+          "path": "test/spec/import/elements/DataInputOutput.bpmn",
+          "bytes": 4700
+        },
+        {
+          "path": "test/spec/import/elements/Groups.bpmn",
+          "bytes": 1588
+        },
+        {
+          "path": "test/spec/import/lane-flowNodes.bpmn",
+          "bytes": 2615
+        },
+        {
+          "path": "test/spec/import/lane-missing-flowNodeRef.bpmn",
+          "bytes": 1652
+        },
+        {
+          "path": "test/spec/import/missing-di-plane-root-element.bpmn",
+          "bytes": 942
+        },
+        {
+          "path": "test/spec/import/missing-di-plane.bpmn",
+          "bytes": 1117
+        },
+        {
+          "path": "test/spec/import/sequenceFlow-missingWaypoints.bpmn",
+          "bytes": 1328
+        },
+        {
+          "path": "test/spec/import/sequenceFlow-ordering.bpmn",
+          "bytes": 5779
+        }
+      ]
+    },
+    "bpmn-js-differ": {
+      "count": 42,
+      "totalBytes": 130850,
+      "files": [
+        {
+          "path": "test/fixtures/add/after.bpmn",
+          "bytes": 2422
+        },
+        {
+          "path": "test/fixtures/add/before.bpmn",
+          "bytes": 1684
+        },
+        {
+          "path": "test/fixtures/change/after.bpmn",
+          "bytes": 1770
+        },
+        {
+          "path": "test/fixtures/change/before.bpmn",
+          "bytes": 1684
+        },
+        {
+          "path": "test/fixtures/change/type-change.after.bpmn",
+          "bytes": 838
+        },
+        {
+          "path": "test/fixtures/change/type-change.before.bpmn",
+          "bytes": 831
+        },
+        {
+          "path": "test/fixtures/collaboration/after.bpmn",
+          "bytes": 1590
+        },
+        {
+          "path": "test/fixtures/collaboration/before.bpmn",
+          "bytes": 2088
+        },
+        {
+          "path": "test/fixtures/collaboration/message-flow-after.bpmn",
+          "bytes": 954
+        },
+        {
+          "path": "test/fixtures/collaboration/message-flow-before.bpmn",
+          "bytes": 1546
+        },
+        {
+          "path": "test/fixtures/custom/camunda/after.bpmn",
+          "bytes": 1240
+        },
+        {
+          "path": "test/fixtures/custom/camunda/before.bpmn",
+          "bytes": 1234
+        },
+        {
+          "path": "test/fixtures/custom/data-object/after.bpmn",
+          "bytes": 1593
+        },
+        {
+          "path": "test/fixtures/custom/data-object/before.bpmn",
+          "bytes": 1573
+        },
+        {
+          "path": "test/fixtures/data-objects/after.bpmn",
+          "bytes": 3756
+        },
+        {
+          "path": "test/fixtures/data-objects/before.bpmn",
+          "bytes": 3334
+        },
+        {
+          "path": "test/fixtures/different-collaboration/after.bpmn",
+          "bytes": 3290
+        },
+        {
+          "path": "test/fixtures/different-collaboration/before.bpmn",
+          "bytes": 3910
+        },
+        {
+          "path": "test/fixtures/event-definition/after.bpmn",
+          "bytes": 1040
+        },
+        {
+          "path": "test/fixtures/event-definition/before.bpmn",
+          "bytes": 951
+        },
+        {
+          "path": "test/fixtures/extension-elements/c7.after.bpmn",
+          "bytes": 2096
+        },
+        {
+          "path": "test/fixtures/extension-elements/c7.before.bpmn",
+          "bytes": 988
+        },
+        {
+          "path": "test/fixtures/extension-elements/signavio.after.bpmn",
+          "bytes": 2304
+        },
+        {
+          "path": "test/fixtures/extension-elements/signavio.before.bpmn",
+          "bytes": 2304
+        },
+        {
+          "path": "test/fixtures/incoming-outgoing/add-task.after.bpmn",
+          "bytes": 2096
+        },
+        {
+          "path": "test/fixtures/incoming-outgoing/add-task.before.bpmn",
+          "bytes": 1568
+        },
+        {
+          "path": "test/fixtures/incoming-outgoing/reconnect.after.bpmn",
+          "bytes": 2715
+        },
+        {
+          "path": "test/fixtures/incoming-outgoing/reconnect.before.bpmn",
+          "bytes": 2637
+        },
+        {
+          "path": "test/fixtures/lanes/create-laneset-after.bpmn",
+          "bytes": 1213
+        },
+        {
+          "path": "test/fixtures/lanes/create-laneset-before.bpmn",
+          "bytes": 954
+        },
+        {
+          "path": "test/fixtures/layout-change/after.bpmn",
+          "bytes": 1934
+        },
+        {
+          "path": "test/fixtures/layout-change/before.bpmn",
+          "bytes": 1684
+        },
+        {
+          "path": "test/fixtures/pizza-collaboration/new.bpmn",
+          "bytes": 17782
+        },
+        {
+          "path": "test/fixtures/pizza-collaboration/old.bpmn",
+          "bytes": 22418
+        },
+        {
+          "path": "test/fixtures/pizza-collaboration/start-event-new.bpmn",
+          "bytes": 1576
+        },
+        {
+          "path": "test/fixtures/pizza-collaboration/start-event-old.bpmn",
+          "bytes": 1479
+        },
+        {
+          "path": "test/fixtures/remove/after.bpmn",
+          "bytes": 938
+        },
+        {
+          "path": "test/fixtures/remove/before.bpmn",
+          "bytes": 1684
+        },
+        {
+          "path": "test/fixtures/signavio-collapsed/after.expanded.bpmn",
+          "bytes": 10225
+        },
+        {
+          "path": "test/fixtures/signavio-collapsed/before.collapsed.bpmn",
+          "bytes": 10251
+        },
+        {
+          "path": "test/fixtures/sub-processes/after.bpmn",
+          "bytes": 2138
+        },
+        {
+          "path": "test/fixtures/sub-processes/before.bpmn",
+          "bytes": 2538
+        }
+      ]
+    },
+    "bpmn-js-headless": {
+      "count": 1,
+      "totalBytes": 979,
+      "files": [
+        {
+          "path": "test/diagram.bpmn",
+          "bytes": 979
+        }
+      ]
+    },
+    "bpmn-js-properties-panel": {
+      "count": 113,
+      "totalBytes": 426030,
+      "files": [
+        {
+          "path": "test/fixtures/a11y-c7.bpmn",
+          "bytes": 4240
+        },
+        {
+          "path": "test/fixtures/a11y-c8.bpmn",
+          "bytes": 4054
+        },
+        {
+          "path": "test/fixtures/integration.bpmn",
+          "bytes": 2590
+        },
+        {
+          "path": "test/fixtures/service-task.bpmn",
+          "bytes": 2809
+        },
+        {
+          "path": "test/fixtures/simple.bpmn",
+          "bytes": 2283
+        },
+        {
+          "path": "test/spec/provider/HOCs/withTooltipContainer.bpmn",
+          "bytes": 980
+        },
+        {
+          "path": "test/spec/provider/HOCs/withVariableContext.bpmn",
+          "bytes": 1438
+        },
+        {
+          "path": "test/spec/provider/bpmn/AdHocCompletionProps.bpmn",
+          "bytes": 2943
+        },
+        {
+          "path": "test/spec/provider/bpmn/BpmnPropertiesProvider.bpmn",
+          "bytes": 4594
+        },
+        {
+          "path": "test/spec/provider/bpmn/CompensationProps.bpmn",
+          "bytes": 7565
+        },
+        {
+          "path": "test/spec/provider/bpmn/DocumentationProps.bpmn",
+          "bytes": 2533
+        },
+        {
+          "path": "test/spec/provider/bpmn/ErrorProps.bpmn",
+          "bytes": 2199
+        },
+        {
+          "path": "test/spec/provider/bpmn/EscalationProps.bpmn",
+          "bytes": 3010
+        },
+        {
+          "path": "test/spec/provider/bpmn/ExecutableProps.bpmn",
+          "bytes": 744
+        },
+        {
+          "path": "test/spec/provider/bpmn/ExecutableProps.participants.bpmn",
+          "bytes": 1334
+        },
+        {
+          "path": "test/spec/provider/bpmn/IdProps.bpmn",
+          "bytes": 1118
+        },
+        {
+          "path": "test/spec/provider/bpmn/LinkProps.bpmn",
+          "bytes": 1070
+        },
+        {
+          "path": "test/spec/provider/bpmn/MessageProps.bpmn",
+          "bytes": 2312
+        },
+        {
+          "path": "test/spec/provider/bpmn/MultiInstanceProps.bpmn",
+          "bytes": 3624
+        },
+        {
+          "path": "test/spec/provider/bpmn/NameProps.bpmn",
+          "bytes": 3160
+        },
+        {
+          "path": "test/spec/provider/bpmn/ProcessProps.bpmn",
+          "bytes": 3702
+        },
+        {
+          "path": "test/spec/provider/bpmn/SignalProps.bpmn",
+          "bytes": 7627
+        },
+        {
+          "path": "test/spec/provider/bpmn/TimerProps.bpmn",
+          "bytes": 3625
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/AsynchronousContinuationsProps.bpmn",
+          "bytes": 2267
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/BusinessKeyProps.bpmn",
+          "bytes": 2809
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/CallActivityProps.bpmn",
+          "bytes": 4541
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/CamundaPlatformPropertiesProvider-Collaboration.bpmn",
+          "bytes": 3258
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/CamundaPlatformPropertiesProvider-Process.bpmn",
+          "bytes": 22359
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/CandidateStarterProps-Collaboration.bpmn",
+          "bytes": 2627
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/CandidateStarterProps-Process.bpmn",
+          "bytes": 2297
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ConditionProps.bpmn",
+          "bytes": 17024
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ConnectorInputProps.bpmn",
+          "bytes": 1896
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ConnectorOutputProps.bpmn",
+          "bytes": 1904
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/DmnImplementationProps.bpmn",
+          "bytes": 2927
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ErrorProps.bpmn",
+          "bytes": 2772
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ErrorsProps.bpmn",
+          "bytes": 3946
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/EscalationProps.bpmn",
+          "bytes": 3107
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ExternalTaskPriority-Collaboration.bpmn",
+          "bytes": 1604
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ExternalTaskPriority-Process.bpmn",
+          "bytes": 2387
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/FieldInjectonProps.bpmn",
+          "bytes": 7104
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/FormDataProps.bpmn",
+          "bytes": 3806
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/FormField.bpmn",
+          "bytes": 4732
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/FormProps.bpmn",
+          "bytes": 3314
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/HistoryCleanupProps-collaboration.bpmn",
+          "bytes": 1591
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/HistoryCleanupProps-process.bpmn",
+          "bytes": 1019
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ImplementationProps.bpmn",
+          "bytes": 7736
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InMappingPropagationProps.bpmn",
+          "bytes": 2395
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InMappingProps.bpmn",
+          "bytes": 2780
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InOutMapping.bpmn",
+          "bytes": 2322
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InitiatorProps.bpmn",
+          "bytes": 1481
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InputOutputParameter.bpmn",
+          "bytes": 2568
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/InputProps.bpmn",
+          "bytes": 3265
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/JobExecutionProps-Collaboration.bpmn",
+          "bytes": 1598
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/JobExecutionProps-Process.bpmn",
+          "bytes": 2442
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ListProps.bpmn",
+          "bytes": 1745
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ListenerProps.bpmn",
+          "bytes": 8508
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/MapProps.bpmn",
+          "bytes": 2002
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/MultiInstanceProps.bpmn",
+          "bytes": 5031
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/OutMappingPropagationProps.bpmn",
+          "bytes": 2399
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/OutMappingProps.bpmn",
+          "bytes": 2338
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/OutputProps.bpmn",
+          "bytes": 3282
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ProcessProps.bpmn",
+          "bytes": 3702
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ProcessVariablesProps-collaboration.bpmn",
+          "bytes": 9430
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ProcessVariablesProps-process.bpmn",
+          "bytes": 9635
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/ScriptProps.bpmn",
+          "bytes": 1980
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/TasklistProps-collaboration.bpmn",
+          "bytes": 1597
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/TasklistProps-process.bpmn",
+          "bytes": 1026
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/TimerProps.bpmn",
+          "bytes": 3625
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/UserAssignmentProps.bpmn",
+          "bytes": 1396
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/VersionTagProps-collaboration.bpmn",
+          "bytes": 1587
+        },
+        {
+          "path": "test/spec/provider/camunda-platform/VersionTagProps-process.bpmn",
+          "bytes": 1015
+        },
+        {
+          "path": "test/spec/provider/shared/ExtensionPropertiesProps.camunda.bpmn",
+          "bytes": 4614
+        },
+        {
+          "path": "test/spec/provider/shared/ExtensionPropertiesProps.zeebe.bpmn",
+          "bytes": 4738
+        },
+        {
+          "path": "test/spec/provider/shared/ExtensionProperty.bpmn",
+          "bytes": 1551
+        },
+        {
+          "path": "test/spec/provider/zeebe/ActiveElementsCollectionProps.bpmn",
+          "bytes": 2216
+        },
+        {
+          "path": "test/spec/provider/zeebe/AdHocCompletionProps.bpmn",
+          "bytes": 2944
+        },
+        {
+          "path": "test/spec/provider/zeebe/AdHocSubProcessImplementationProps.bpmn",
+          "bytes": 2255
+        },
+        {
+          "path": "test/spec/provider/zeebe/AssignmentDefinitionProps.bpmn",
+          "bytes": 3181
+        },
+        {
+          "path": "test/spec/provider/zeebe/BusinessIdProps.bpmn",
+          "bytes": 2927
+        },
+        {
+          "path": "test/spec/provider/zeebe/BusinessRuleImplementationProps.bpmn",
+          "bytes": 2133
+        },
+        {
+          "path": "test/spec/provider/zeebe/CalledDecisionProps.bpmn",
+          "bytes": 1900
+        },
+        {
+          "path": "test/spec/provider/zeebe/ConditionProps.bpmn",
+          "bytes": 7280
+        },
+        {
+          "path": "test/spec/provider/zeebe/ErrorProps.bpmn",
+          "bytes": 3219
+        },
+        {
+          "path": "test/spec/provider/zeebe/EscalationProps.bpmn",
+          "bytes": 3375
+        },
+        {
+          "path": "test/spec/provider/zeebe/EventConditionProps.bpmn",
+          "bytes": 3615
+        },
+        {
+          "path": "test/spec/provider/zeebe/ExecutionListenerProps.bpmn",
+          "bytes": 10376
+        },
+        {
+          "path": "test/spec/provider/zeebe/Forms.bpmn",
+          "bytes": 4188
+        },
+        {
+          "path": "test/spec/provider/zeebe/Header.bpmn",
+          "bytes": 1487
+        },
+        {
+          "path": "test/spec/provider/zeebe/HeaderProps.bpmn",
+          "bytes": 2946
+        },
+        {
+          "path": "test/spec/provider/zeebe/InputOutputParameter.bpmn",
+          "bytes": 1551
+        },
+        {
+          "path": "test/spec/provider/zeebe/InputPropagationProps.bpmn",
+          "bytes": 3920
+        },
+        {
+          "path": "test/spec/provider/zeebe/InputProps.bpmn",
+          "bytes": 5213
+        },
+        {
+          "path": "test/spec/provider/zeebe/JobPriorityDefinitionProps.bpmn",
+          "bytes": 2806
+        },
+        {
+          "path": "test/spec/provider/zeebe/MessageProps.bpmn",
+          "bytes": 4896
+        },
+        {
+          "path": "test/spec/provider/zeebe/MultiInstanceProps.bpmn",
+          "bytes": 3171
+        },
+        {
+          "path": "test/spec/provider/zeebe/OutputCollectionProps.bpmn",
+          "bytes": 3075
+        },
+        {
+          "path": "test/spec/provider/zeebe/OutputPropagationProps.bpmn",
+          "bytes": 3952
+        },
+        {
+          "path": "test/spec/provider/zeebe/OutputProps.bpmn",
+          "bytes": 4080
+        },
+        {
+          "path": "test/spec/provider/zeebe/PriorityDefinitionProps.bpmn",
+          "bytes": 3085
+        },
+        {
+          "path": "test/spec/provider/zeebe/ScriptImplementationProps.bpmn",
+          "bytes": 2041
+        },
+        {
+          "path": "test/spec/provider/zeebe/ScriptProps.bpmn",
+          "bytes": 1607
+        },
+        {
+          "path": "test/spec/provider/zeebe/SignalProps.bpmn",
+          "bytes": 2921
+        },
+        {
+          "path": "test/spec/provider/zeebe/StartEventForms.bpmn",
+          "bytes": 3069
+        },
+        {
+          "path": "test/spec/provider/zeebe/TargetProps.bpmn",
+          "bytes": 2646
+        },
+        {
+          "path": "test/spec/provider/zeebe/TaskDefinitionProps.bpmn",
+          "bytes": 4152
+        },
+        {
+          "path": "test/spec/provider/zeebe/TaskListenerProps.bpmn",
+          "bytes": 4148
+        },
+        {
+          "path": "test/spec/provider/zeebe/TaskScheduleProps.bpmn",
+          "bytes": 2807
+        },
+        {
+          "path": "test/spec/provider/zeebe/TimerProps.bpmn",
+          "bytes": 23540
+        },
+        {
+          "path": "test/spec/provider/zeebe/UserTaskImplementationProps.bpmn",
+          "bytes": 2079
+        },
+        {
+          "path": "test/spec/provider/zeebe/VersionTagProps-collaboration.bpmn",
+          "bytes": 1501
+        },
+        {
+          "path": "test/spec/provider/zeebe/VersionTagProps-process.bpmn",
+          "bytes": 1157
+        },
+        {
+          "path": "test/spec/provider/zeebe/ZeebePropertiesProvider.bpmn",
+          "bytes": 13836
+        },
+        {
+          "path": "test/spec/utils/TimerUtil.bpmn",
+          "bytes": 4102
+        }
+      ]
+    },
+    "bpmn-js-token-simulation": {
+      "count": 167,
+      "totalBytes": 955363,
+      "files": [
+        {
+          "path": "test/spec/all-elements.bpmn",
+          "bytes": 14108
+        },
+        {
+          "path": "test/spec/animation/Animation.bpmn",
+          "bytes": 2276
+        },
+        {
+          "path": "test/spec/booking.bpmn",
+          "bytes": 27412
+        },
+        {
+          "path": "test/spec/boundary-events.bpmn",
+          "bytes": 9158
+        },
+        {
+          "path": "test/spec/cancel-events.bpmn",
+          "bytes": 10287
+        },
+        {
+          "path": "test/spec/collapsed-sub-process.bpmn",
+          "bytes": 5774
+        },
+        {
+          "path": "test/spec/colors.bpmn",
+          "bytes": 6702
+        },
+        {
+          "path": "test/spec/compensation-keep-alive.bpmn",
+          "bytes": 8265
+        },
+        {
+          "path": "test/spec/compensation-manual.bpmn",
+          "bytes": 6831
+        },
+        {
+          "path": "test/spec/compensation.bpmn",
+          "bytes": 6400
+        },
+        {
+          "path": "test/spec/event-based-gateway.bpmn",
+          "bytes": 4576
+        },
+        {
+          "path": "test/spec/event-sub-process.bpmn",
+          "bytes": 5031
+        },
+        {
+          "path": "test/spec/features/context-pads/ContextPads.collapsed.subprocess.bpmn",
+          "bytes": 4075
+        },
+        {
+          "path": "test/spec/features/context-pads/ContextPads.scope-filter.bpmn",
+          "bytes": 1913
+        },
+        {
+          "path": "test/spec/features/gateway-settings/gateways.bpmn",
+          "bytes": 8015
+        },
+        {
+          "path": "test/spec/features/log/end-events.bpmn",
+          "bytes": 8993
+        },
+        {
+          "path": "test/spec/features/log/gateways.bpmn",
+          "bytes": 4392
+        },
+        {
+          "path": "test/spec/features/log/intermediate-events.bpmn",
+          "bytes": 8402
+        },
+        {
+          "path": "test/spec/features/log/start-events.bpmn",
+          "bytes": 3326
+        },
+        {
+          "path": "test/spec/features/log/sub-processes.bpmn",
+          "bytes": 3412
+        },
+        {
+          "path": "test/spec/features/log/tasks.bpmn",
+          "bytes": 7571
+        },
+        {
+          "path": "test/spec/features/log/termination.bpmn",
+          "bytes": 3397
+        },
+        {
+          "path": "test/spec/features/show-scopes/event-sub-processes.bpmn",
+          "bytes": 5471
+        },
+        {
+          "path": "test/spec/features/show-scopes/processes.bpmn",
+          "bytes": 4275
+        },
+        {
+          "path": "test/spec/features/show-scopes/scoper.bpmn",
+          "bytes": 4065
+        },
+        {
+          "path": "test/spec/features/show-scopes/sub-processes.bpmn",
+          "bytes": 4048
+        },
+        {
+          "path": "test/spec/i18n/escaped-names.bpmn",
+          "bytes": 3302
+        },
+        {
+          "path": "test/spec/implicit-start-no-event.bpmn",
+          "bytes": 1428
+        },
+        {
+          "path": "test/spec/implicit-start.bpmn",
+          "bytes": 5763
+        },
+        {
+          "path": "test/spec/links.bpmn",
+          "bytes": 7632
+        },
+        {
+          "path": "test/spec/message-flows.bpmn",
+          "bytes": 10502
+        },
+        {
+          "path": "test/spec/multiple-events-signaling.bpmn",
+          "bytes": 10447
+        },
+        {
+          "path": "test/spec/pause.bpmn",
+          "bytes": 2444
+        },
+        {
+          "path": "test/spec/simple.bpmn",
+          "bytes": 6287
+        },
+        {
+          "path": "test/spec/simulator/Simulator.boundary-interrupting-sub-process.bpmn",
+          "bytes": 5175
+        },
+        {
+          "path": "test/spec/simulator/Simulator.boundary-interrupting-task.bpmn",
+          "bytes": 3247
+        },
+        {
+          "path": "test/spec/simulator/Simulator.boundary-non-interrupting-sub-process.bpmn",
+          "bytes": 5188
+        },
+        {
+          "path": "test/spec/simulator/Simulator.boundary-non-interrupting-task.bpmn",
+          "bytes": 3434
+        },
+        {
+          "path": "test/spec/simulator/Simulator.catch-event.bpmn",
+          "bytes": 2473
+        },
+        {
+          "path": "test/spec/simulator/Simulator.collapsed-compensation-event-sub-process.bpmn",
+          "bytes": 8396
+        },
+        {
+          "path": "test/spec/simulator/Simulator.collapsed-event-sub-process.bpmn",
+          "bytes": 3674
+        },
+        {
+          "path": "test/spec/simulator/Simulator.collapsed-sub-process-compensation-event-sub-process.bpmn",
+          "bytes": 8388
+        },
+        {
+          "path": "test/spec/simulator/Simulator.collapsed-sub-process-event-sub-process.bpmn",
+          "bytes": 6374
+        },
+        {
+          "path": "test/spec/simulator/Simulator.collapsed-sub-process-link-events.bpmn",
+          "bytes": 4127
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-after-error-recovery.bpmn",
+          "bytes": 6561
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-after-escalation-recovery.bpmn",
+          "bytes": 6459
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-booking.bpmn",
+          "bytes": 11749
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-end.bpmn",
+          "bytes": 3589
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-error.bpmn",
+          "bytes": 12869
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-event-sub-process.bpmn",
+          "bytes": 5104
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-intermediate-throw.bpmn",
+          "bytes": 4288
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-nested-event-sub-process.bpmn",
+          "bytes": 5507
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-nested.bpmn",
+          "bytes": 15219
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-no-compensate-activity.bpmn",
+          "bytes": 3681
+        },
+        {
+          "path": "test/spec/simulator/Simulator.compensation-once.bpmn",
+          "bytes": 8868
+        },
+        {
+          "path": "test/spec/simulator/Simulator.data-objects.bpmn",
+          "bytes": 6656
+        },
+        {
+          "path": "test/spec/simulator/Simulator.end-event.bpmn",
+          "bytes": 2129
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-boundary-none.bpmn",
+          "bytes": 6995
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-boundary-ref.bpmn",
+          "bytes": 8096
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-inner-event-sub-none.bpmn",
+          "bytes": 9432
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-inner-event-sub-ref.bpmn",
+          "bytes": 10779
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-outer-event-sub-none.bpmn",
+          "bytes": 4567
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-catch-all-outer-event-sub-ref.bpmn",
+          "bytes": 5900
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-consume.bpmn",
+          "bytes": 5924
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-nested-trigger-boundary.bpmn",
+          "bytes": 6360
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-no-catch.bpmn",
+          "bytes": 3467
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-rethrow.bpmn",
+          "bytes": 6025
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-trigger-boundary.bpmn",
+          "bytes": 4635
+        },
+        {
+          "path": "test/spec/simulator/Simulator.error-trigger-event-sub-process.bpmn",
+          "bytes": 4849
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-boundary-none.bpmn",
+          "bytes": 7716
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-boundary-ref.bpmn",
+          "bytes": 8852
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-inner-event-sub-none.bpmn",
+          "bytes": 10213
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-inner-event-sub-ref.bpmn",
+          "bytes": 11596
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-outer-event-sub-none.bpmn",
+          "bytes": 5236
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-catch-all-outer-event-sub-ref.bpmn",
+          "bytes": 6605
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-consume.bpmn",
+          "bytes": 5918
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-no-catch.bpmn",
+          "bytes": 2578
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-rethrow.bpmn",
+          "bytes": 5905
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-trigger-boundary-event.bpmn",
+          "bytes": 6945
+        },
+        {
+          "path": "test/spec/simulator/Simulator.escalation-trigger-event-sub-process.bpmn",
+          "bytes": 5744
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-based-gateway-same-events.bpmn",
+          "bytes": 4589
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-based-gateway.bpmn",
+          "bytes": 4576
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-cancelation.bpmn",
+          "bytes": 6092
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-implicit-start.bpmn",
+          "bytes": 2658
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-interrupting.bpmn",
+          "bytes": 5031
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-multiple-starts.bpmn",
+          "bytes": 6102
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-nested-cancelation-absorb-event.bpmn",
+          "bytes": 7273
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-nested-cancelation-rethrow.bpmn",
+          "bytes": 6961
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-nested-cancelation-throws-error.bpmn",
+          "bytes": 6145
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-nested-cancelation-throws-escalation.bpmn",
+          "bytes": 6165
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-nested-interrupting-non-interrupting-boundary.bpmn",
+          "bytes": 7138
+        },
+        {
+          "path": "test/spec/simulator/Simulator.event-sub-process-non-interrupting.bpmn",
+          "bytes": 3562
+        },
+        {
+          "path": "test/spec/simulator/Simulator.exclusive-gateway-fork-join.bpmn",
+          "bytes": 3449
+        },
+        {
+          "path": "test/spec/simulator/Simulator.exclusive-gateway-join.bpmn",
+          "bytes": 3673
+        },
+        {
+          "path": "test/spec/simulator/Simulator.exclusive-gateway-no-outgoings.bpmn",
+          "bytes": 1757
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-boundary-event.bpmn",
+          "bytes": 6610
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-default-flow.bpmn",
+          "bytes": 5010
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-exclusive-gateway.bpmn",
+          "bytes": 5095
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-fork-join.bpmn",
+          "bytes": 4889
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-incoming-flow-taken.bpmn",
+          "bytes": 5901
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-link-collapsed-subprocess.bpmn",
+          "bytes": 6537
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-link-event.bpmn",
+          "bytes": 4834
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-link-missing.bpmn",
+          "bytes": 6107
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-multiple-activation.bpmn",
+          "bytes": 4165
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-multiple-elements.bpmn",
+          "bytes": 6970
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-multiple-link-events.bpmn",
+          "bytes": 6233
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-multiple-starts.bpmn",
+          "bytes": 5649
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-no-outgoings.bpmn",
+          "bytes": 1757
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-single-incoming.bpmn",
+          "bytes": 5215
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-single-token-pass-through.bpmn",
+          "bytes": 3078
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-sync.bpmn",
+          "bytes": 4993
+        },
+        {
+          "path": "test/spec/simulator/Simulator.inclusive-gateway-visiting-token.bpmn",
+          "bytes": 5159
+        },
+        {
+          "path": "test/spec/simulator/Simulator.link-event.bpmn",
+          "bytes": 4087
+        },
+        {
+          "path": "test/spec/simulator/Simulator.loop.bpmn",
+          "bytes": 4119
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-event.bpmn",
+          "bytes": 4232
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-end-event-trigger-flow.bpmn",
+          "bytes": 2530
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-pool-pool.bpmn",
+          "bytes": 1482
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-send-receive-tasks.bpmn",
+          "bytes": 4717
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-send-receive.bpmn",
+          "bytes": 6628
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-signal-active-participant.bpmn",
+          "bytes": 4270
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-task-trigger-flow.bpmn",
+          "bytes": 3038
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-throw-catch-events.bpmn",
+          "bytes": 5433
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-event-based-gateway-multiple-events.bpmn",
+          "bytes": 5590
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-event-based-gateway.bpmn",
+          "bytes": 5252
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-receive-task.bpmn",
+          "bytes": 3070
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-start-event.bpmn",
+          "bytes": 2540
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-start-multiple-events.bpmn",
+          "bytes": 3606
+        },
+        {
+          "path": "test/spec/simulator/Simulator.message-flow-trigger-start-multiple-message-events.bpmn",
+          "bytes": 3737
+        },
+        {
+          "path": "test/spec/simulator/Simulator.parallel-gateway-join.bpmn",
+          "bytes": 3471
+        },
+        {
+          "path": "test/spec/simulator/Simulator.parallel-gateway-stuck.bpmn",
+          "bytes": 3030
+        },
+        {
+          "path": "test/spec/simulator/Simulator.parallel-gateway.bpmn",
+          "bytes": 4963
+        },
+        {
+          "path": "test/spec/simulator/Simulator.process-implicit-start-collaboration.bpmn",
+          "bytes": 3080
+        },
+        {
+          "path": "test/spec/simulator/Simulator.process-implicit-start-no-start-events.bpmn",
+          "bytes": 845
+        },
+        {
+          "path": "test/spec/simulator/Simulator.process-implicit-start-none-event.bpmn",
+          "bytes": 2563
+        },
+        {
+          "path": "test/spec/simulator/Simulator.process-implicit-start-trigger.bpmn",
+          "bytes": 2672
+        },
+        {
+          "path": "test/spec/simulator/Simulator.process-multiple-starts.bpmn",
+          "bytes": 2615
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-consume.bpmn",
+          "bytes": 5922
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-end-event-trigger-event-sub-process-interrupting.bpmn",
+          "bytes": 3119
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-end-event-trigger-sub-process-non-interrupting.bpmn",
+          "bytes": 3154
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-events.bpmn",
+          "bytes": 8650
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-madness.bpmn",
+          "bytes": 12447
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-rethrow.bpmn",
+          "bytes": 5993
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-boundary-event.bpmn",
+          "bytes": 5290
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-event-based-gateway.bpmn",
+          "bytes": 5771
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-event-sub-process.bpmn",
+          "bytes": 3828
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-intermediate-catch-event.bpmn",
+          "bytes": 5228
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-multiple-start-events.bpmn",
+          "bytes": 4039
+        },
+        {
+          "path": "test/spec/simulator/Simulator.signal-trigger-start-event.bpmn",
+          "bytes": 7199
+        },
+        {
+          "path": "test/spec/simulator/Simulator.simple.bpmn",
+          "bytes": 2151
+        },
+        {
+          "path": "test/spec/simulator/Simulator.sub-process-empty-continuation.bpmn",
+          "bytes": 5670
+        },
+        {
+          "path": "test/spec/simulator/Simulator.sub-process-multiple-starts.bpmn",
+          "bytes": 8334
+        },
+        {
+          "path": "test/spec/simulator/Simulator.sub-process.bpmn",
+          "bytes": 3715
+        },
+        {
+          "path": "test/spec/simulator/Simulator.task-join.bpmn",
+          "bytes": 2624
+        },
+        {
+          "path": "test/spec/simulator/Simulator.terminate-nested-scopes.bpmn",
+          "bytes": 4847
+        },
+        {
+          "path": "test/spec/simulator/Simulator.terminate.bpmn",
+          "bytes": 3052
+        },
+        {
+          "path": "test/spec/simulator/Simulator.token-sink-all.bpmn",
+          "bytes": 7941
+        },
+        {
+          "path": "test/spec/simulator/Simulator.token-sink-task.bpmn",
+          "bytes": 1440
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-cancel-from-nested-scope.bpmn",
+          "bytes": 7660
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-cancel-trigger-cancel-boundary.bpmn",
+          "bytes": 5958
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-compensation-multiple.bpmn",
+          "bytes": 7756
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-compensation.bpmn",
+          "bytes": 6166
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-error.bpmn",
+          "bytes": 6084
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-no-compensate-activity.bpmn",
+          "bytes": 5617
+        },
+        {
+          "path": "test/spec/simulator/Simulator.transaction-terminate.bpmn",
+          "bytes": 6114
+        },
+        {
+          "path": "test/spec/sub-process.bpmn",
+          "bytes": 5649
+        },
+        {
+          "path": "test/spec/transaction-event-sub-process.bpmn",
+          "bytes": 11690
+        },
+        {
+          "path": "test/spec/transaction.bpmn",
+          "bytes": 7840
+        }
+      ]
+    },
+    "bpmn-moddle": {
+      "count": 90,
+      "totalBytes": 605651,
+      "files": [
+        {
+          "path": "test/fixtures/bpmn/activity-children.bpmn",
+          "bytes": 1096
+        },
+        {
+          "path": "test/fixtures/bpmn/ad-hoc.bpmn",
+          "bytes": 2083
+        },
+        {
+          "path": "test/fixtures/bpmn/association.part.bpmn",
+          "bytes": 138
+        },
+        {
+          "path": "test/fixtures/bpmn/attrs.bpmn",
+          "bytes": 202
+        },
+        {
+          "path": "test/fixtures/bpmn/bpmn-in-color.bpmn",
+          "bytes": 2186
+        },
+        {
+          "path": "test/fixtures/bpmn/callActivity-calledElement.part.bpmn",
+          "bytes": 249
+        },
+        {
+          "path": "test/fixtures/bpmn/catch-event-dataOutputAssociations.part.bpmn",
+          "bytes": 282
+        },
+        {
+          "path": "test/fixtures/bpmn/category.bpmn",
+          "bytes": 2397
+        },
+        {
+          "path": "test/fixtures/bpmn/choreography-task.bpmn",
+          "bytes": 1950
+        },
+        {
+          "path": "test/fixtures/bpmn/compensate-event-definition.part.bpmn",
+          "bytes": 91
+        },
+        {
+          "path": "test/fixtures/bpmn/complex.bpmn",
+          "bytes": 260898
+        },
+        {
+          "path": "test/fixtures/bpmn/conversation-children.bpmn",
+          "bytes": 1538
+        },
+        {
+          "path": "test/fixtures/bpmn/data-input-association.assignment.bpmn",
+          "bytes": 3770
+        },
+        {
+          "path": "test/fixtures/bpmn/data-object-reference.bpmn",
+          "bytes": 1007
+        },
+        {
+          "path": "test/fixtures/bpmn/definitions-children.bpmn",
+          "bytes": 1014
+        },
+        {
+          "path": "test/fixtures/bpmn/di-extension.bpmn",
+          "bytes": 1236
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnDiagram-extension.part.bpmn",
+          "bytes": 698
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnDiagram.part.bpmn",
+          "bytes": 838
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnEdge-waypoint.part.bpmn",
+          "bytes": 439
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnEdge.part.bpmn",
+          "bytes": 500
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnShape-isMarkerVisible.part.bpmn",
+          "bytes": 330
+        },
+        {
+          "path": "test/fixtures/bpmn/di/bpmnShape.part.bpmn",
+          "bytes": 414
+        },
+        {
+          "path": "test/fixtures/bpmn/documentation-extension-elements.bpmn",
+          "bytes": 757
+        },
+        {
+          "path": "test/fixtures/bpmn/documentation.bpmn",
+          "bytes": 799
+        },
+        {
+          "path": "test/fixtures/bpmn/empty-definitions-default-ns.bpmn",
+          "bytes": 476
+        },
+        {
+          "path": "test/fixtures/bpmn/empty-definitions.bpmn",
+          "bytes": 496
+        },
+        {
+          "path": "test/fixtures/bpmn/error/bad-encoding.bpmn",
+          "bytes": 219
+        },
+        {
+          "path": "test/fixtures/bpmn/error/categoryValue.bpmn",
+          "bytes": 2259
+        },
+        {
+          "path": "test/fixtures/bpmn/error/di-no-bpmn-element.bpmn",
+          "bytes": 895
+        },
+        {
+          "path": "test/fixtures/bpmn/error/duplicate-ids.bpmn",
+          "bytes": 229
+        },
+        {
+          "path": "test/fixtures/bpmn/error/extension-definition-missing.bpmn",
+          "bytes": 305
+        },
+        {
+          "path": "test/fixtures/bpmn/error/invalid-attributes.bpmn",
+          "bytes": 280
+        },
+        {
+          "path": "test/fixtures/bpmn/error/not-bpmn.bpmn",
+          "bytes": 192
+        },
+        {
+          "path": "test/fixtures/bpmn/error/undeclared-ns-child.bpmn",
+          "bytes": 429
+        },
+        {
+          "path": "test/fixtures/bpmn/error/unrecognized-child.bpmn",
+          "bytes": 436
+        },
+        {
+          "path": "test/fixtures/bpmn/error/xmlns-redeclaration.bpmn",
+          "bytes": 274
+        },
+        {
+          "path": "test/fixtures/bpmn/escalation-error.bpmn",
+          "bytes": 521
+        },
+        {
+          "path": "test/fixtures/bpmn/event-definition-ref.bpmn",
+          "bytes": 855
+        },
+        {
+          "path": "test/fixtures/bpmn/event-references.part.bpmn",
+          "bytes": 420
+        },
+        {
+          "path": "test/fixtures/bpmn/example-colors.bpmn",
+          "bytes": 2202
+        },
+        {
+          "path": "test/fixtures/bpmn/expression-extension.part.bpmn",
+          "bytes": 452
+        },
+        {
+          "path": "test/fixtures/bpmn/expression-plain.bpmn",
+          "bytes": 2333
+        },
+        {
+          "path": "test/fixtures/bpmn/extension-attributes.bpmn",
+          "bytes": 622
+        },
+        {
+          "path": "test/fixtures/bpmn/extension-elements.bpmn",
+          "bytes": 581
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput-list.part.bpmn",
+          "bytes": 325
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput-map.part.bpmn",
+          "bytes": 404
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput-mixed.part.bpmn",
+          "bytes": 439
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput-plain.part.bpmn",
+          "bytes": 168
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput-script.part.bpmn",
+          "bytes": 267
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/camunda/inputOutput.bpmn",
+          "bytes": 1348
+        },
+        {
+          "path": "test/fixtures/bpmn/extension/drools.part.bpmn",
+          "bytes": 363
+        },
+        {
+          "path": "test/fixtures/bpmn/i18n.bpmn",
+          "bytes": 2825
+        },
+        {
+          "path": "test/fixtures/bpmn/inputOutputSpecification-children.bpmn",
+          "bytes": 928
+        },
+        {
+          "path": "test/fixtures/bpmn/interface-implementationRef.part.bpmn",
+          "bytes": 188
+        },
+        {
+          "path": "test/fixtures/bpmn/itemDefinition-structureRef.part.bpmn",
+          "bytes": 191
+        },
+        {
+          "path": "test/fixtures/bpmn/lane-childLaneSets.part.bpmn",
+          "bytes": 340
+        },
+        {
+          "path": "test/fixtures/bpmn/lane-children.bpmn",
+          "bytes": 2320
+        },
+        {
+          "path": "test/fixtures/bpmn/link-event-definition-target.bpmn",
+          "bytes": 1648
+        },
+        {
+          "path": "test/fixtures/bpmn/local-ns-no-di.bpmn",
+          "bytes": 853
+        },
+        {
+          "path": "test/fixtures/bpmn/multiInstanceLoopCharacteristics-completionCondition.part.bpmn",
+          "bytes": 306
+        },
+        {
+          "path": "test/fixtures/bpmn/multiInstanceLoopCharacteristics.bpmn",
+          "bytes": 10818
+        },
+        {
+          "path": "test/fixtures/bpmn/namespace-prefix-collision.bpmn",
+          "bytes": 989
+        },
+        {
+          "path": "test/fixtures/bpmn/namespace-redefinition.bpmn",
+          "bytes": 614
+        },
+        {
+          "path": "test/fixtures/bpmn/nested-default-namespace-prefix.bpmn",
+          "bytes": 554
+        },
+        {
+          "path": "test/fixtures/bpmn/nested-no-namespace-prefix.bpmn",
+          "bytes": 531
+        },
+        {
+          "path": "test/fixtures/bpmn/operation-implementationRef.part.bpmn",
+          "bytes": 188
+        },
+        {
+          "path": "test/fixtures/bpmn/operation-messageRef.bpmn",
+          "bytes": 528
+        },
+        {
+          "path": "test/fixtures/bpmn/operation-ref-as-attribute.bpmn",
+          "bytes": 1463
+        },
+        {
+          "path": "test/fixtures/bpmn/operation-ref-message-event-definition.bpmn",
+          "bytes": 804
+        },
+        {
+          "path": "test/fixtures/bpmn/participant-interfaceRef.bpmn",
+          "bytes": 785
+        },
+        {
+          "path": "test/fixtures/bpmn/participantMultiplicity.part.bpmn",
+          "bytes": 180
+        },
+        {
+          "path": "test/fixtures/bpmn/potentialOwner.bpmn",
+          "bytes": 864
+        },
+        {
+          "path": "test/fixtures/bpmn/process-children.bpmn",
+          "bytes": 1095
+        },
+        {
+          "path": "test/fixtures/bpmn/redundant-ns-declaration.bpmn",
+          "bytes": 436
+        },
+        {
+          "path": "test/fixtures/bpmn/scriptTask-script.part.bpmn",
+          "bytes": 463
+        },
+        {
+          "path": "test/fixtures/bpmn/sequenceFlow-conditionExpression.part.bpmn",
+          "bytes": 322
+        },
+        {
+          "path": "test/fixtures/bpmn/simple-default-ns.bpmn",
+          "bytes": 1881
+        },
+        {
+          "path": "test/fixtures/bpmn/simple.bpmn",
+          "bytes": 1977
+        },
+        {
+          "path": "test/fixtures/bpmn/sub-process-flow-nodes.part.bpmn",
+          "bytes": 693
+        },
+        {
+          "path": "test/fixtures/bpmn/sub-process.part.bpmn",
+          "bytes": 797
+        },
+        {
+          "path": "test/fixtures/bpmn/subprocess-flow-nodes-outgoing.part.bpmn",
+          "bytes": 726
+        },
+        {
+          "path": "test/fixtures/bpmn/throw-event-dataInputAssociations.part.bpmn",
+          "bytes": 276
+        },
+        {
+          "path": "test/fixtures/bpmn/timerEventDefinition.part.bpmn",
+          "bytes": 300
+        },
+        {
+          "path": "test/fixtures/bpmn/vendor/bizagi-nested-ns-definition.bpmn",
+          "bytes": 9357
+        },
+        {
+          "path": "test/fixtures/bpmn/vendor/case-agile-local-ns-declaration.bpmn",
+          "bytes": 56775
+        },
+        {
+          "path": "test/fixtures/bpmn/vendor/signavio-complex-no-extensions.bpmn",
+          "bytes": 168993
+        },
+        {
+          "path": "test/fixtures/bpmn/vendor/yaoqiang-event-definitions.bpmn",
+          "bytes": 26177
+        },
+        {
+          "path": "test/fixtures/bpmn/xml-lang.bpmn",
+          "bytes": 761
+        },
+        {
+          "path": "test/fixtures/bpmn/xsi-type.bpmn",
+          "bytes": 3687
+        },
+        {
+          "path": "test/spec/extension/expr-Guard.part.bpmn",
+          "bytes": 316
+        }
+      ]
+    },
+    "bpmnlint": {
+      "count": 220,
+      "totalBytes": 924780,
+      "files": [
+        {
+          "path": "test/integration/cli/child/diagram.bpmn",
+          "bytes": 1832
+        },
+        {
+          "path": "test/integration/cli/complex.bpmn",
+          "bytes": 169011
+        },
+        {
+          "path": "test/integration/cli/diagram-broken.bpmn",
+          "bytes": 8
+        },
+        {
+          "path": "test/integration/cli/diagram-import-warnings.bpmn",
+          "bytes": 1492
+        },
+        {
+          "path": "test/integration/cli/diagram-invalid.bpmn",
+          "bytes": 560
+        },
+        {
+          "path": "test/integration/cli/diagram-warnings.bpmn",
+          "bytes": 1275
+        },
+        {
+          "path": "test/integration/cli/diagram.bpmn",
+          "bytes": 2659
+        },
+        {
+          "path": "test/integration/cli/glob/diagram-invalid.bpmn",
+          "bytes": 560
+        },
+        {
+          "path": "test/integration/cli/glob/subfolder/diagram-import-warnings.bpmn",
+          "bytes": 1492
+        },
+        {
+          "path": "test/integration/cli/local-rules/diagram.bpmn",
+          "bytes": 2400
+        },
+        {
+          "path": "test/integration/cli/moddle-extension/diagram.bpmn",
+          "bytes": 1605
+        },
+        {
+          "path": "test/integration/cli/ns/diagram-invalid.bpmn",
+          "bytes": 955
+        },
+        {
+          "path": "test/integration/cli/ns/diagram.bpmn",
+          "bytes": 956
+        },
+        {
+          "path": "test/rules/ad-hoc-sub-process/invalid-start-end.bpmn",
+          "bytes": 1253
+        },
+        {
+          "path": "test/rules/ad-hoc-sub-process/valid.bpmn",
+          "bytes": 2919
+        },
+        {
+          "path": "test/rules/conditional-event/missing-condition.bpmn",
+          "bytes": 1185
+        },
+        {
+          "path": "test/rules/conditional-event/not-executable.bpmn",
+          "bytes": 1125
+        },
+        {
+          "path": "test/rules/conditional-event/valid.bpmn",
+          "bytes": 1214
+        },
+        {
+          "path": "test/rules/conditional-flows/invalid-fork-after-exclusive-gateway-default.bpmn",
+          "bytes": 2054
+        },
+        {
+          "path": "test/rules/conditional-flows/invalid-fork-after-exclusive-gateway.bpmn",
+          "bytes": 2215
+        },
+        {
+          "path": "test/rules/conditional-flows/invalid-fork-after-task-default.bpmn",
+          "bytes": 2009
+        },
+        {
+          "path": "test/rules/conditional-flows/invalid-fork-after-task.bpmn",
+          "bytes": 2170
+        },
+        {
+          "path": "test/rules/conditional-flows/valid-conditional-fork.bpmn",
+          "bytes": 2232
+        },
+        {
+          "path": "test/rules/conditional-flows/valid-no-condition-after-merge.bpmn",
+          "bytes": 2716
+        },
+        {
+          "path": "test/rules/conditional-flows/valid-split-after-task.bpmn",
+          "bytes": 1992
+        },
+        {
+          "path": "test/rules/conditional-flows/valid-split.bpmn",
+          "bytes": 2083
+        },
+        {
+          "path": "test/rules/end-event-required/invalid-sub-process-sub-types.bpmn",
+          "bytes": 1254
+        },
+        {
+          "path": "test/rules/end-event-required/invalid-sub-process.bpmn",
+          "bytes": 986
+        },
+        {
+          "path": "test/rules/end-event-required/invalid.bpmn",
+          "bytes": 495
+        },
+        {
+          "path": "test/rules/end-event-required/valid-sub-process-sub-types.bpmn",
+          "bytes": 2080
+        },
+        {
+          "path": "test/rules/end-event-required/valid-sub-process.bpmn",
+          "bytes": 1230
+        },
+        {
+          "path": "test/rules/end-event-required/valid.bpmn",
+          "bytes": 771
+        },
+        {
+          "path": "test/rules/event-based-gateway/invalid-conditional-flow.bpmn",
+          "bytes": 3356
+        },
+        {
+          "path": "test/rules/event-based-gateway/invalid-no-outgoing.bpmn",
+          "bytes": 2307
+        },
+        {
+          "path": "test/rules/event-based-gateway/invalid-one-outgoing.bpmn",
+          "bytes": 2307
+        },
+        {
+          "path": "test/rules/event-based-gateway/valid.bpmn",
+          "bytes": 3147
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/invalid.bpmn",
+          "bytes": 1061
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/valid-empty-sub-process.bpmn",
+          "bytes": 891
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/valid-empty.bpmn",
+          "bytes": 539
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/valid-intermediate-event.bpmn",
+          "bytes": 1125
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/valid-sub-process.bpmn",
+          "bytes": 1017
+        },
+        {
+          "path": "test/rules/event-sub-process-typed-start-event/valid.bpmn",
+          "bytes": 1124
+        },
+        {
+          "path": "test/rules/fake-join/invalid-callActivity.bpmn",
+          "bytes": 2465
+        },
+        {
+          "path": "test/rules/fake-join/invalid-link-event-subprocess.bpmn",
+          "bytes": 807
+        },
+        {
+          "path": "test/rules/fake-join/invalid-link-event.bpmn",
+          "bytes": 1600
+        },
+        {
+          "path": "test/rules/fake-join/invalid-task.bpmn",
+          "bytes": 2441
+        },
+        {
+          "path": "test/rules/fake-join/valid-gateway.bpmn",
+          "bytes": 2381
+        },
+        {
+          "path": "test/rules/fake-join/valid-link-event.bpmn",
+          "bytes": 2616
+        },
+        {
+          "path": "test/rules/fake-join/valid.bpmn",
+          "bytes": 1560
+        },
+        {
+          "path": "test/rules/global/invalid-error-duplicate-name.bpmn",
+          "bytes": 3005
+        },
+        {
+          "path": "test/rules/global/invalid-error-missing-name.bpmn",
+          "bytes": 2598
+        },
+        {
+          "path": "test/rules/global/invalid-error-missing-reference.bpmn",
+          "bytes": 2251
+        },
+        {
+          "path": "test/rules/global/invalid-escalation-duplicate-name.bpmn",
+          "bytes": 3075
+        },
+        {
+          "path": "test/rules/global/invalid-escalation-missing-name.bpmn",
+          "bytes": 2629
+        },
+        {
+          "path": "test/rules/global/invalid-escalation-missing-reference.bpmn",
+          "bytes": 2267
+        },
+        {
+          "path": "test/rules/global/invalid-message-duplicate-name.bpmn",
+          "bytes": 3146
+        },
+        {
+          "path": "test/rules/global/invalid-message-missing-name.bpmn",
+          "bytes": 2366
+        },
+        {
+          "path": "test/rules/global/invalid-message-missing-reference.bpmn",
+          "bytes": 1656
+        },
+        {
+          "path": "test/rules/global/invalid-signal-duplicate-name.bpmn",
+          "bytes": 3019
+        },
+        {
+          "path": "test/rules/global/invalid-signal-missing-name.bpmn",
+          "bytes": 2605
+        },
+        {
+          "path": "test/rules/global/invalid-signal-missing-reference.bpmn",
+          "bytes": 2254
+        },
+        {
+          "path": "test/rules/global/valid-error.bpmn",
+          "bytes": 2603
+        },
+        {
+          "path": "test/rules/global/valid-escalation.bpmn",
+          "bytes": 2638
+        },
+        {
+          "path": "test/rules/global/valid-message.bpmn",
+          "bytes": 2656
+        },
+        {
+          "path": "test/rules/global/valid-no-ref.bpmn",
+          "bytes": 4774
+        },
+        {
+          "path": "test/rules/global/valid-signal.bpmn",
+          "bytes": 2729
+        },
+        {
+          "path": "test/rules/label-required/invalid-boundary-event.bpmn",
+          "bytes": 1168
+        },
+        {
+          "path": "test/rules/label-required/invalid-conditional-flow.bpmn",
+          "bytes": 1870
+        },
+        {
+          "path": "test/rules/label-required/invalid-event.bpmn",
+          "bytes": 809
+        },
+        {
+          "path": "test/rules/label-required/invalid-gateway-split.bpmn",
+          "bytes": 2678
+        },
+        {
+          "path": "test/rules/label-required/invalid-lane.bpmn",
+          "bytes": 1357
+        },
+        {
+          "path": "test/rules/label-required/invalid-participant.bpmn",
+          "bytes": 880
+        },
+        {
+          "path": "test/rules/label-required/invalid-task.bpmn",
+          "bytes": 772
+        },
+        {
+          "path": "test/rules/label-required/valid-boundary-event.bpmn",
+          "bytes": 1219
+        },
+        {
+          "path": "test/rules/label-required/valid-conditional-flow.bpmn",
+          "bytes": 1963
+        },
+        {
+          "path": "test/rules/label-required/valid-data-objects.bpmn",
+          "bytes": 1232
+        },
+        {
+          "path": "test/rules/label-required/valid-gateways.bpmn",
+          "bytes": 5452
+        },
+        {
+          "path": "test/rules/label-required/valid-participant-lanes.bpmn",
+          "bytes": 1366
+        },
+        {
+          "path": "test/rules/label-required/valid-start-event.bpmn",
+          "bytes": 922
+        },
+        {
+          "path": "test/rules/link-event/invalid.bpmn",
+          "bytes": 4837
+        },
+        {
+          "path": "test/rules/link-event/valid-collaboration.bpmn",
+          "bytes": 3244
+        },
+        {
+          "path": "test/rules/link-event/valid.bpmn",
+          "bytes": 6266
+        },
+        {
+          "path": "test/rules/no-bpmndi/ignore-edge-without-bpmn-element.bpmn",
+          "bytes": 657
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-catch-event.bpmn",
+          "bytes": 2230
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-collapsed-pool.bpmn",
+          "bytes": 559
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-group.bpmn",
+          "bytes": 2275
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-lane.bpmn",
+          "bytes": 5738
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-message-flow.bpmn",
+          "bytes": 4393
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-missing-nested-lane-deep.bpmn",
+          "bytes": 3611
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-missing-nested-lane.bpmn",
+          "bytes": 2355
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-multiple-nested-levels.bpmn",
+          "bytes": 2488
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-multiple-sub-processes.bpmn",
+          "bytes": 5950
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-nested-boundary.bpmn",
+          "bytes": 4319
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-nested-lanes.bpmn",
+          "bytes": 4910
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-no-bpmn-diagram.bpmn",
+          "bytes": 546
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-participant.bpmn",
+          "bytes": 3963
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-sequence-flow.bpmn",
+          "bytes": 1880
+        },
+        {
+          "path": "test/rules/no-bpmndi/invalid-sub-processes.bpmn",
+          "bytes": 4696
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-complex.bpmn",
+          "bytes": 278364
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-data-object.bpmn",
+          "bytes": 2412
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-empty.bpmn",
+          "bytes": 510
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-error.bpmn",
+          "bytes": 2862
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-extension-elements.bpmn",
+          "bytes": 3881
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-group.bpmn",
+          "bytes": 2419
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-lanes.bpmn",
+          "bytes": 3491
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-message-flow.bpmn",
+          "bytes": 4621
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-multiple-nested-levels.bpmn",
+          "bytes": 2348
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-nested-boundary.bpmn",
+          "bytes": 4367
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-no-lanes.bpmn",
+          "bytes": 1051
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-signavio.bpmn",
+          "bytes": 5671
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid-sub-processes.bpmn",
+          "bytes": 4860
+        },
+        {
+          "path": "test/rules/no-bpmndi/valid.bpmn",
+          "bytes": 2408
+        },
+        {
+          "path": "test/rules/no-complex-gateway/invalid.bpmn",
+          "bytes": 791
+        },
+        {
+          "path": "test/rules/no-complex-gateway/valid.bpmn",
+          "bytes": 818
+        },
+        {
+          "path": "test/rules/no-disconnected/invalid.bpmn",
+          "bytes": 763
+        },
+        {
+          "path": "test/rules/no-disconnected/valid-adhoc-subprocess.bpmn",
+          "bytes": 10953
+        },
+        {
+          "path": "test/rules/no-disconnected/valid-compensation.bpmn",
+          "bytes": 3097
+        },
+        {
+          "path": "test/rules/no-disconnected/valid-event-subprocess.bpmn",
+          "bytes": 3406
+        },
+        {
+          "path": "test/rules/no-disconnected/valid-text-annotation.bpmn",
+          "bytes": 798
+        },
+        {
+          "path": "test/rules/no-disconnected/valid.bpmn",
+          "bytes": 3577
+        },
+        {
+          "path": "test/rules/no-duplicate-sequence-flows/invalid-condition.bpmn",
+          "bytes": 2224
+        },
+        {
+          "path": "test/rules/no-duplicate-sequence-flows/invalid-multiple.bpmn",
+          "bytes": 2325
+        },
+        {
+          "path": "test/rules/no-duplicate-sequence-flows/invalid-no-condition.bpmn",
+          "bytes": 1967
+        },
+        {
+          "path": "test/rules/no-duplicate-sequence-flows/valid.bpmn",
+          "bytes": 2106
+        },
+        {
+          "path": "test/rules/no-gateway-join-fork/invalid.bpmn",
+          "bytes": 3618
+        },
+        {
+          "path": "test/rules/no-gateway-join-fork/valid-fork-join-task.bpmn",
+          "bytes": 4035
+        },
+        {
+          "path": "test/rules/no-gateway-join-fork/valid-fork.bpmn",
+          "bytes": 2893
+        },
+        {
+          "path": "test/rules/no-gateway-join-fork/valid-join.bpmn",
+          "bytes": 2893
+        },
+        {
+          "path": "test/rules/no-implicit-end/invalid.bpmn",
+          "bytes": 3747
+        },
+        {
+          "path": "test/rules/no-implicit-end/valid-collaboration.bpmn",
+          "bytes": 2723
+        },
+        {
+          "path": "test/rules/no-implicit-end/valid-compensation.bpmn",
+          "bytes": 3554
+        },
+        {
+          "path": "test/rules/no-implicit-end/valid.bpmn",
+          "bytes": 11655
+        },
+        {
+          "path": "test/rules/no-implicit-split/invalid-call-activity.bpmn",
+          "bytes": 2078
+        },
+        {
+          "path": "test/rules/no-implicit-split/invalid-event.bpmn",
+          "bytes": 2066
+        },
+        {
+          "path": "test/rules/no-implicit-split/invalid-task.bpmn",
+          "bytes": 2053
+        },
+        {
+          "path": "test/rules/no-implicit-split/valid-default-conditional-flow.bpmn",
+          "bytes": 3159
+        },
+        {
+          "path": "test/rules/no-implicit-split/valid.bpmn",
+          "bytes": 2255
+        },
+        {
+          "path": "test/rules/no-implicit-start/invalid.bpmn",
+          "bytes": 3089
+        },
+        {
+          "path": "test/rules/no-implicit-start/valid-collaboration.bpmn",
+          "bytes": 2732
+        },
+        {
+          "path": "test/rules/no-implicit-start/valid.bpmn",
+          "bytes": 8402
+        },
+        {
+          "path": "test/rules/no-inclusive-gateway/invalid.bpmn",
+          "bytes": 795
+        },
+        {
+          "path": "test/rules/no-inclusive-gateway/valid.bpmn",
+          "bytes": 818
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/nested-multi-instance.bpmn",
+          "bytes": 1319
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/parallel.bpmn",
+          "bytes": 795
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/referenced-termination.bpmn",
+          "bytes": 816
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/sequential.bpmn",
+          "bytes": 1205
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/transaction.bpmn",
+          "bytes": 519
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/valid-nested.bpmn",
+          "bytes": 2882
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/valid-non-multi-instance.bpmn",
+          "bytes": 853
+        },
+        {
+          "path": "test/rules/no-multi-instance-termination/valid-other-end-events.bpmn",
+          "bytes": 820
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/ignore-missing-bounds.bpmn",
+          "bytes": 508
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/ignore-missing-di.bpmn",
+          "bytes": 1976
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-boundary-event.bpmn",
+          "bytes": 1253
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-collaboration.bpmn",
+          "bytes": 2215
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-nan-bounds.bpmn",
+          "bytes": 1144
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-process.bpmn",
+          "bytes": 1549
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-report-order.bpmn",
+          "bytes": 1301
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-subprocess-collapsed.bpmn",
+          "bytes": 2440
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-subprocess.bpmn",
+          "bytes": 1596
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-touching-elements.bpmn",
+          "bytes": 1355
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/invalid-wide-element.bpmn",
+          "bytes": 1514
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-boundary-event.bpmn",
+          "bytes": 1097
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-collaboration-subprocess.bpmn",
+          "bytes": 6859
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-collaboration.bpmn",
+          "bytes": 4934
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-data-objects.bpmn",
+          "bytes": 1327
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-process.bpmn",
+          "bytes": 2731
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-subprocess-collapsed.bpmn",
+          "bytes": 3329
+        },
+        {
+          "path": "test/rules/no-overlapping-elements/valid-subprocess.bpmn",
+          "bytes": 4265
+        },
+        {
+          "path": "test/rules/single-blank-start-event/invalid-sub-process.bpmn",
+          "bytes": 1228
+        },
+        {
+          "path": "test/rules/single-blank-start-event/invalid.bpmn",
+          "bytes": 984
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-empty.bpmn",
+          "bytes": 539
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-end-event.bpmn",
+          "bytes": 1009
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-scopes.bpmn",
+          "bytes": 2186
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-sub-process.bpmn",
+          "bytes": 1050
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-typed-sub-process.bpmn",
+          "bytes": 1706
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid-typed.bpmn",
+          "bytes": 1343
+        },
+        {
+          "path": "test/rules/single-blank-start-event/valid.bpmn",
+          "bytes": 789
+        },
+        {
+          "path": "test/rules/single-event-definition/invalid.bpmn",
+          "bytes": 874
+        },
+        {
+          "path": "test/rules/single-event-definition/valid-blank.bpmn",
+          "bytes": 803
+        },
+        {
+          "path": "test/rules/single-event-definition/valid.bpmn",
+          "bytes": 996
+        },
+        {
+          "path": "test/rules/standard-size/invalid-collapsed-subprocess.bpmn",
+          "bytes": 752
+        },
+        {
+          "path": "test/rules/standard-size/invalid-elements.bpmn",
+          "bytes": 1109
+        },
+        {
+          "path": "test/rules/standard-size/invalid-empty-pool-horizontal.bpmn",
+          "bytes": 778
+        },
+        {
+          "path": "test/rules/standard-size/invalid-empty-pool-vertical.bpmn",
+          "bytes": 779
+        },
+        {
+          "path": "test/rules/standard-size/valid-collaboration.bpmn",
+          "bytes": 1357
+        },
+        {
+          "path": "test/rules/standard-size/valid-config.bpmn",
+          "bytes": 708
+        },
+        {
+          "path": "test/rules/standard-size/valid-elements.bpmn",
+          "bytes": 2205
+        },
+        {
+          "path": "test/rules/standard-size/valid-empty-pool-horizontal.bpmn",
+          "bytes": 777
+        },
+        {
+          "path": "test/rules/standard-size/valid-empty-pool-vertical.bpmn",
+          "bytes": 2956
+        },
+        {
+          "path": "test/rules/standard-size/valid-expanded-subprocess.bpmn",
+          "bytes": 953
+        },
+        {
+          "path": "test/rules/standard-size/valid-missing-di.bpmn",
+          "bytes": 738
+        },
+        {
+          "path": "test/rules/start-event-required/invalid-sub-process-sub-types.bpmn",
+          "bytes": 1262
+        },
+        {
+          "path": "test/rules/start-event-required/invalid-sub-process.bpmn",
+          "bytes": 994
+        },
+        {
+          "path": "test/rules/start-event-required/invalid.bpmn",
+          "bytes": 495
+        },
+        {
+          "path": "test/rules/start-event-required/valid-sub-process-sub-types.bpmn",
+          "bytes": 2094
+        },
+        {
+          "path": "test/rules/start-event-required/valid-sub-process.bpmn",
+          "bytes": 1246
+        },
+        {
+          "path": "test/rules/start-event-required/valid.bpmn",
+          "bytes": 779
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/invalid-ad-hoc.bpmn",
+          "bytes": 1126
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/invalid.bpmn",
+          "bytes": 1116
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/valid-empty.bpmn",
+          "bytes": 539
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/valid-event-sub-process.bpmn",
+          "bytes": 1140
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/valid-intermediate-event.bpmn",
+          "bytes": 1154
+        },
+        {
+          "path": "test/rules/sub-process-blank-start-event/valid.bpmn",
+          "bytes": 1059
+        },
+        {
+          "path": "test/rules/superfluous-gateway/invalid.bpmn",
+          "bytes": 2012
+        },
+        {
+          "path": "test/rules/superfluous-gateway/valid-none-gateway.bpmn",
+          "bytes": 2071
+        },
+        {
+          "path": "test/rules/superfluous-gateway/valid.bpmn",
+          "bytes": 2742
+        },
+        {
+          "path": "test/rules/superfluous-label/invalid.bpmn",
+          "bytes": 1856
+        },
+        {
+          "path": "test/rules/superfluous-label/valid.bpmn",
+          "bytes": 2461
+        },
+        {
+          "path": "test/rules/superfluous-termination/invalid-boundary-interrupting.bpmn",
+          "bytes": 3281
+        },
+        {
+          "path": "test/rules/superfluous-termination/invalid-event-sub-process-interrupting.bpmn",
+          "bytes": 3511
+        },
+        {
+          "path": "test/rules/superfluous-termination/invalid-exclusive-paths.bpmn",
+          "bytes": 2392
+        },
+        {
+          "path": "test/rules/superfluous-termination/invalid-sub-process.bpmn",
+          "bytes": 1982
+        },
+        {
+          "path": "test/rules/superfluous-termination/invalid.bpmn",
+          "bytes": 1708
+        },
+        {
+          "path": "test/rules/superfluous-termination/valid-boundary-non-interrupting.bpmn",
+          "bytes": 3298
+        },
+        {
+          "path": "test/rules/superfluous-termination/valid-event-sub-process-non-interrupting.bpmn",
+          "bytes": 3528
+        },
+        {
+          "path": "test/rules/superfluous-termination/valid-implicit-end.bpmn",
+          "bytes": 2361
+        },
+        {
+          "path": "test/rules/superfluous-termination/valid.bpmn",
+          "bytes": 2958
+        },
+        {
+          "path": "test/spec/diagram.bpmn",
+          "bytes": 1546
+        },
+        {
+          "path": "test/spec/process-diagram.bpmn",
+          "bytes": 1534
+        },
+        {
+          "path": "test/spec/testers/diagram.bpmn",
+          "bytes": 251
+        }
+      ]
+    },
+    "camunda-bpmn-moddle": {
+      "count": 67,
+      "totalBytes": 21403,
+      "files": [
+        {
+          "path": "test/fixtures/xml/businessRuleTask.part.bpmn",
+          "bytes": 319
+        },
+        {
+          "path": "test/fixtures/xml/callActivity.part.bpmn",
+          "bytes": 652
+        },
+        {
+          "path": "test/fixtures/xml/camunda-connector.part.bpmn",
+          "bytes": 277
+        },
+        {
+          "path": "test/fixtures/xml/camunda-errorMessage.part.bpmn",
+          "bytes": 167
+        },
+        {
+          "path": "test/fixtures/xml/camunda-executionListener-fields.part.bpmn",
+          "bytes": 278
+        },
+        {
+          "path": "test/fixtures/xml/camunda-executionListener-script.part.bpmn",
+          "bytes": 216
+        },
+        {
+          "path": "test/fixtures/xml/camunda-executionListener.part.bpmn",
+          "bytes": 127
+        },
+        {
+          "path": "test/fixtures/xml/camunda-field-attributes.part.bpmn",
+          "bytes": 190
+        },
+        {
+          "path": "test/fixtures/xml/camunda-field-children.part.bpmn",
+          "bytes": 233
+        },
+        {
+          "path": "test/fixtures/xml/camunda-formData.part.bpmn",
+          "bytes": 618
+        },
+        {
+          "path": "test/fixtures/xml/camunda-formField-ids.bpmn",
+          "bytes": 1657
+        },
+        {
+          "path": "test/fixtures/xml/camunda-formProperty-attributes.part.bpmn",
+          "bytes": 289
+        },
+        {
+          "path": "test/fixtures/xml/camunda-formProperty-children.part.bpmn",
+          "bytes": 179
+        },
+        {
+          "path": "test/fixtures/xml/camunda-formProperty.part.bpmn",
+          "bytes": 289
+        },
+        {
+          "path": "test/fixtures/xml/camunda-in.part.bpmn",
+          "bytes": 206
+        },
+        {
+          "path": "test/fixtures/xml/camunda-inputParameter-body.part.bpmn",
+          "bytes": 142
+        },
+        {
+          "path": "test/fixtures/xml/camunda-inputParameter-list.part.bpmn",
+          "bytes": 298
+        },
+        {
+          "path": "test/fixtures/xml/camunda-inputParameter-map.part.bpmn",
+          "bytes": 285
+        },
+        {
+          "path": "test/fixtures/xml/camunda-inputParameter-script.part.bpmn",
+          "bytes": 122
+        },
+        {
+          "path": "test/fixtures/xml/camunda-multiInstance.part.bpmn",
+          "bytes": 376
+        },
+        {
+          "path": "test/fixtures/xml/camunda-out.part.bpmn",
+          "bytes": 212
+        },
+        {
+          "path": "test/fixtures/xml/camunda-outputParameter-mixed.part.bpmn",
+          "bytes": 361
+        },
+        {
+          "path": "test/fixtures/xml/camunda-potentialStarter.part.bpmn",
+          "bytes": 326
+        },
+        {
+          "path": "test/fixtures/xml/camunda-properties.part.bpmn",
+          "bytes": 152
+        },
+        {
+          "path": "test/fixtures/xml/camunda-script.part.bpmn",
+          "bytes": 152
+        },
+        {
+          "path": "test/fixtures/xml/camunda-taskListener.part.bpmn",
+          "bytes": 278
+        },
+        {
+          "path": "test/fixtures/xml/camunda-timeout-taskListener.part.bpmn",
+          "bytes": 288
+        },
+        {
+          "path": "test/fixtures/xml/collaboration-camunda-modelerTemplate.part.bpmn",
+          "bytes": 171
+        },
+        {
+          "path": "test/fixtures/xml/collaboration-camunda-modelerTemplateVersion.part.bpmn",
+          "bytes": 216
+        },
+        {
+          "path": "test/fixtures/xml/conditionalEventDefinition-camunda-variableEvents.part.bpmn",
+          "bytes": 218
+        },
+        {
+          "path": "test/fixtures/xml/conditionalEventDefinition-camunda-variableName.part.bpmn",
+          "bytes": 216
+        },
+        {
+          "path": "test/fixtures/xml/definitions-diagramRelationId.part.bpmn",
+          "bytes": 163
+        },
+        {
+          "path": "test/fixtures/xml/errorEventDefinition-camunda-errorCodeVariable.part.bpmn",
+          "bytes": 209
+        },
+        {
+          "path": "test/fixtures/xml/errorEventDefinition-camunda-errorMessageVariable.part.bpmn",
+          "bytes": 216
+        },
+        {
+          "path": "test/fixtures/xml/escalationEventDefinition-camunda-escalationCodeVariable.part.bpmn",
+          "bytes": 234
+        },
+        {
+          "path": "test/fixtures/xml/event-camunda-jobPriority.part.bpmn",
+          "bytes": 203
+        },
+        {
+          "path": "test/fixtures/xml/formalExpression-resource.part.bpmn",
+          "bytes": 201
+        },
+        {
+          "path": "test/fixtures/xml/gateway-camunda-jobPriority.part.bpmn",
+          "bytes": 204
+        },
+        {
+          "path": "test/fixtures/xml/inputOutput-nestedList.bpmn",
+          "bytes": 3523
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-historyTimeToLive.part.bpmn",
+          "bytes": 168
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-isStartableInTasklist.part.bpmn",
+          "bytes": 171
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-jobPriority.part.bpmn",
+          "bytes": 158
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-modelerTemplate.part.bpmn",
+          "bytes": 164
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-modelerTemplateVersion.part.bpmn",
+          "bytes": 212
+        },
+        {
+          "path": "test/fixtures/xml/process-camunda-taskPriority.part.bpmn",
+          "bytes": 159
+        },
+        {
+          "path": "test/fixtures/xml/process.part.bpmn",
+          "bytes": 289
+        },
+        {
+          "path": "test/fixtures/xml/scriptTask.part.bpmn",
+          "bytes": 251
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-camunda-async.part.bpmn",
+          "bytes": 164
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-camunda-errorEventDefinition.part.bpmn",
+          "bytes": 295
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-camunda-jobPriority.part.bpmn",
+          "bytes": 169
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-camunda-taskPriority.part.bpmn",
+          "bytes": 170
+        },
+        {
+          "path": "test/fixtures/xml/signalEventDefinition-camunda-async.part.bpmn",
+          "bytes": 174
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-formHandlerClass.part.bpmn",
+          "bytes": 233
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-formKey.part.bpmn",
+          "bytes": 170
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-formRef-latest.part.bpmn",
+          "bytes": 97
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-formRef-version.part.bpmn",
+          "bytes": 127
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-initiator.part.bpmn",
+          "bytes": 169
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-modelerTemplate.part.bpmn",
+          "bytes": 171
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-camunda-modelerTemplateVersion.part.bpmn",
+          "bytes": 217
+        },
+        {
+          "path": "test/fixtures/xml/task-camunda-modelerTemplate.part.bpmn",
+          "bytes": 165
+        },
+        {
+          "path": "test/fixtures/xml/task-camunda-modelerTemplateVersion.part.bpmn",
+          "bytes": 211
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-formData.bpmn",
+          "bytes": 2077
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-formHandlerClass.part.bpmn",
+          "bytes": 225
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-formKey.part.bpmn",
+          "bytes": 164
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-formRef-latest.part.bpmn",
+          "bytes": 93
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-formRef-version.part.bpmn",
+          "bytes": 123
+        },
+        {
+          "path": "test/fixtures/xml/userTask-camunda-priority.part.bpmn",
+          "bytes": 154
+        }
+      ]
+    },
+    "extract-process-variables": {
+      "count": 39,
+      "totalBytes": 163083,
+      "files": [
+        {
+          "path": "test/camunda-platform/fixtures/call-activity-local.bpmn",
+          "bytes": 1146
+        },
+        {
+          "path": "test/camunda-platform/fixtures/call-activity.bpmn",
+          "bytes": 1073
+        },
+        {
+          "path": "test/camunda-platform/fixtures/complex.bpmn",
+          "bytes": 34205
+        },
+        {
+          "path": "test/camunda-platform/fixtures/error-code-variable.bpmn",
+          "bytes": 1664
+        },
+        {
+          "path": "test/camunda-platform/fixtures/error-message-variable.bpmn",
+          "bytes": 1670
+        },
+        {
+          "path": "test/camunda-platform/fixtures/escalation-code-variable.bpmn",
+          "bytes": 1764
+        },
+        {
+          "path": "test/camunda-platform/fixtures/form-fields.bpmn",
+          "bytes": 1520
+        },
+        {
+          "path": "test/camunda-platform/fixtures/nested-sub-process.bpmn",
+          "bytes": 8192
+        },
+        {
+          "path": "test/camunda-platform/fixtures/result-variable.bpmn",
+          "bytes": 1823
+        },
+        {
+          "path": "test/camunda-platform/fixtures/simple.bpmn",
+          "bytes": 3012
+        },
+        {
+          "path": "test/camunda-platform/fixtures/sub-process-duplicates.bpmn",
+          "bytes": 5966
+        },
+        {
+          "path": "test/camunda-platform/fixtures/sub-process-output-mapping.bpmn",
+          "bytes": 7395
+        },
+        {
+          "path": "test/camunda-platform/fixtures/sub-process-own-scope-duplicates.bpmn",
+          "bytes": 6828
+        },
+        {
+          "path": "test/camunda-platform/fixtures/sub-process-own-scope.bpmn",
+          "bytes": 6695
+        },
+        {
+          "path": "test/camunda-platform/fixtures/sub-process.bpmn",
+          "bytes": 5898
+        },
+        {
+          "path": "test/zeebe/fixtures/ad-hoc-sub-process.bpmn",
+          "bytes": 3115
+        },
+        {
+          "path": "test/zeebe/fixtures/ad-hoc-sub-process.nested-partial-writes.bpmn",
+          "bytes": 4561
+        },
+        {
+          "path": "test/zeebe/fixtures/ad-hoc-sub-process.no-output-collection.bpmn",
+          "bytes": 2374
+        },
+        {
+          "path": "test/zeebe/fixtures/ad-hoc-sub-process.own-scope.bpmn",
+          "bytes": 5306
+        },
+        {
+          "path": "test/zeebe/fixtures/business-rule-task-result-variable.bpmn",
+          "bytes": 1128
+        },
+        {
+          "path": "test/zeebe/fixtures/errors.bpmn",
+          "bytes": 1580
+        },
+        {
+          "path": "test/zeebe/fixtures/script-task-result-variable-local.bpmn",
+          "bytes": 1240
+        },
+        {
+          "path": "test/zeebe/fixtures/script-task-result-variable-output-same-name.bpmn",
+          "bytes": 1181
+        },
+        {
+          "path": "test/zeebe/fixtures/script-task-result-variable-output.bpmn",
+          "bytes": 1706
+        },
+        {
+          "path": "test/zeebe/fixtures/script-task-result-variable.bpmn",
+          "bytes": 1108
+        },
+        {
+          "path": "test/zeebe/fixtures/simple.bpmn",
+          "bytes": 1305
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.bpmn",
+          "bytes": 3653
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.duplicates.bpmn",
+          "bytes": 3711
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.input-mapping.bpmn",
+          "bytes": 2289
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.multi-instance-empty.bpmn",
+          "bytes": 2149
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.multi-instance-own-scope.bpmn",
+          "bytes": 2516
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.multi-instance.bpmn",
+          "bytes": 2381
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.nested-input-same-name.bpmn",
+          "bytes": 3065
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.nested.bpmn",
+          "bytes": 3909
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.output-mapping-partial-names.bpmn",
+          "bytes": 9098
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.output-mapping.bpmn",
+          "bytes": 5006
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.own-scope-duplicates.bpmn",
+          "bytes": 4611
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.own-scope.bpmn",
+          "bytes": 4467
+        },
+        {
+          "path": "test/zeebe/fixtures/sub-process.same-name-different-scope.bpmn",
+          "bytes": 2773
+        }
+      ]
+    },
+    "lint-core": {
+      "count": 2,
+      "totalBytes": 3080,
+      "files": [
+        {
+          "path": "test/spec/diagram.bpmn",
+          "bytes": 1546
+        },
+        {
+          "path": "test/spec/process-diagram.bpmn",
+          "bytes": 1534
+        }
+      ]
+    },
+    "zeebe-bpmn-moddle": {
+      "count": 78,
+      "totalBytes": 49202,
+      "files": [
+        {
+          "path": "test/fixtures/xml/adhoc-sub-process-zeebe-adHoc.bpmn",
+          "bytes": 354
+        },
+        {
+          "path": "test/fixtures/xml/adhoc-sub-process-zeebe-agentDefinition.part.bpmn",
+          "bytes": 298
+        },
+        {
+          "path": "test/fixtures/xml/adhoc-sub-process-zeebe-stage.part.bpmn",
+          "bytes": 331
+        },
+        {
+          "path": "test/fixtures/xml/businessRuleTask-zeebe-calledDecision.part.bpmn",
+          "bytes": 323
+        },
+        {
+          "path": "test/fixtures/xml/call-activity-zeebe-calledElement-propagateAllChildVariables.part.bpmn",
+          "bytes": 322
+        },
+        {
+          "path": "test/fixtures/xml/call-activity-zeebe-calledElement-propagateAllParentVariables.part.bpmn",
+          "bytes": 324
+        },
+        {
+          "path": "test/fixtures/xml/call-activity-zeebe-calledElement.part.bpmn",
+          "bytes": 287
+        },
+        {
+          "path": "test/fixtures/xml/calledDecision-bindingType.part.bpmn",
+          "bytes": 294
+        },
+        {
+          "path": "test/fixtures/xml/calledDecision-versionTag.part.bpmn",
+          "bytes": 314
+        },
+        {
+          "path": "test/fixtures/xml/calledElement-bindingType.part.bpmn",
+          "bytes": 281
+        },
+        {
+          "path": "test/fixtures/xml/calledElement-businessId.part.bpmn",
+          "bytes": 288
+        },
+        {
+          "path": "test/fixtures/xml/calledElement-versionTag.part.bpmn",
+          "bytes": 301
+        },
+        {
+          "path": "test/fixtures/xml/event-zeebe-executionListener.part.bpmn",
+          "bytes": 358
+        },
+        {
+          "path": "test/fixtures/xml/eventSubProcess-zeebe-stage.part.bpmn",
+          "bytes": 296
+        },
+        {
+          "path": "test/fixtures/xml/formDefinition-bindingType.part.bpmn",
+          "bytes": 270
+        },
+        {
+          "path": "test/fixtures/xml/formDefinition-versionTag.part.bpmn",
+          "bytes": 290
+        },
+        {
+          "path": "test/fixtures/xml/gateway-zeebe-executionListener.part.bpmn",
+          "bytes": 382
+        },
+        {
+          "path": "test/fixtures/xml/input-zeebe-modelerConfiguration.part.bpmn",
+          "bytes": 209
+        },
+        {
+          "path": "test/fixtures/xml/message-zeebe-subscription.part.bpmn",
+          "bytes": 290
+        },
+        {
+          "path": "test/fixtures/xml/process-zeebe-case.part.bpmn",
+          "bytes": 252
+        },
+        {
+          "path": "test/fixtures/xml/process-zeebe-jobPriority.part.bpmn",
+          "bytes": 265
+        },
+        {
+          "path": "test/fixtures/xml/process-zeebe-userTaskForm.part.bpmn",
+          "bytes": 459
+        },
+        {
+          "path": "test/fixtures/xml/property-zeebe-modelerConfiguration.part.bpmn",
+          "bytes": 218
+        },
+        {
+          "path": "test/fixtures/xml/rootElement.bpmn",
+          "bytes": 426
+        },
+        {
+          "path": "test/fixtures/xml/scriptTask-zeebe-script.part.bpmn",
+          "bytes": 292
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-zeebe-agentDefinition.part.bpmn",
+          "bytes": 282
+        },
+        {
+          "path": "test/fixtures/xml/serviceTask-zeebe-jobPriority.part.bpmn",
+          "bytes": 286
+        },
+        {
+          "path": "test/fixtures/xml/simple.bpmn",
+          "bytes": 2859
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-zeebe-conditionalFilter.part.bpmn",
+          "bytes": 387
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-zeebe-formDefinition-formId.part.bpmn",
+          "bytes": 271
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-zeebe-formDefinition-formKey.part.bpmn",
+          "bytes": 291
+        },
+        {
+          "path": "test/fixtures/xml/startEvent-zeebe-properties.part.bpmn",
+          "bytes": 356
+        },
+        {
+          "path": "test/fixtures/xml/subProcess-zeebe-stage.part.bpmn",
+          "bytes": 245
+        },
+        {
+          "path": "test/fixtures/xml/task-modelerTemplate.part.bpmn",
+          "bytes": 158
+        },
+        {
+          "path": "test/fixtures/xml/task-modelerTemplateIcon.part.bpmn",
+          "bytes": 366
+        },
+        {
+          "path": "test/fixtures/xml/task-modelerTemplateVersion.part.bpmn",
+          "bytes": 201
+        },
+        {
+          "path": "test/fixtures/xml/task-zeebe-executionListener.part.bpmn",
+          "bytes": 549
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-assignmentDefinition.part.bpmn",
+          "bytes": 377
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-formDefinition-externalReference.part.bpmn",
+          "bytes": 276
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-formDefinition-formId.part.bpmn",
+          "bytes": 265
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-formDefinition-formKey.part.bpmn",
+          "bytes": 266
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-formDefinition.bpmn",
+          "bytes": 1396
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-priority.part.bpmn",
+          "bytes": 275
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-taskListener.part.bpmn",
+          "bytes": 355
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-taskSchedule.part.bpmn",
+          "bytes": 318
+        },
+        {
+          "path": "test/fixtures/xml/userTask-zeebe-userTask.part.bpmn",
+          "bytes": 242
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-adHoc.bpmn",
+          "bytes": 1431
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-agentDefinition.bpmn",
+          "bytes": 992
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-bindingType.bpmn",
+          "bytes": 3163
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-businessId.bpmn",
+          "bytes": 1928
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-conditionalFilter.bpmn",
+          "bytes": 1216
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-execution-listeners.bpmn",
+          "bytes": 4263
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-linkedResources.bpmn",
+          "bytes": 1004
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-properties.bpmn",
+          "bytes": 6091
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/adhoc-sub-process-zeebe-extensions.part.bpmn",
+          "bytes": 401
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/adhoc-sub-process-zeebe-ioMapping.part.bpmn",
+          "bytes": 413
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/adhoc-sub-process-zeebe-loopCharacteristics.part.bpmn",
+          "bytes": 502
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/adhoc-sub-process-zeebe-retryCounter.part.bpmn",
+          "bytes": 190
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/businessRuleTask-zeebe-extensions.part.bpmn",
+          "bytes": 419
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/businessRuleTask-zeebe-ioMapping.part.bpmn",
+          "bytes": 431
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/businessRuleTask-zeebe-loopCharacteristics.part.bpmn",
+          "bytes": 501
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/businessRuleTask-zeebe-retryCounter.part.bpmn",
+          "bytes": 154
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/scriptTask-zeebe-extensions.part.bpmn",
+          "bytes": 407
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/scriptTask-zeebe-ioMapping.part.bpmn",
+          "bytes": 419
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/scriptTask-zeebe-loopCharacteristics.part.bpmn",
+          "bytes": 489
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/scriptTask-zeebe-retryCounter.part.bpmn",
+          "bytes": 148
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/sendTask-zeebe-extensions.part.bpmn",
+          "bytes": 403
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/sendTask-zeebe-ioMapping.part.bpmn",
+          "bytes": 415
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/sendTask-zeebe-loopCharacteristics.part.bpmn",
+          "bytes": 485
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/sendTask-zeebe-retryCounter.part.bpmn",
+          "bytes": 146
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/serviceTask-zeebe-extensions.part.bpmn",
+          "bytes": 409
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/serviceTask-zeebe-ioMapping.part.bpmn",
+          "bytes": 421
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/serviceTask-zeebe-linkedResource.part.bpmn",
+          "bytes": 805
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/serviceTask-zeebe-loopCharacteristics.part.bpmn",
+          "bytes": 491
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-service-task/serviceTask-zeebe-retryCounter.part.bpmn",
+          "bytes": 149
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-taskListeners.bpmn",
+          "bytes": 1993
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-versionTag.bpmn",
+          "bytes": 923
+        },
+        {
+          "path": "test/fixtures/xml/zeebe-versionTag.part.bpmn",
+          "bytes": 255
+        }
+      ]
+    }
+  }
+}

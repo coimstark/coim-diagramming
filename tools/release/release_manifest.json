@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "releaseVersion": "0.1.0",
+  "releaseDate": "2026-12-19",
+  "repository": "https://github.com/bpmn-dart/bpmn-dart",
+  "sdkConstraints": {
+    "dart": "^3.14.0",
+    "flutter": ">=3.38.0"
+  },
+  "requiredCommonFiles": [
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publicationTiers": [
+    {
+      "tier": 1,
+      "description": "Leaf pure-Dart packages (publish in parallel first)",
+      "packages": ["diagram_core", "bpmn_moddle"]
+    },
+    {
+      "tier": 2,
+      "description": "Pure-Dart modeling engine & generic Flutter engine (publish after Tier 1 is live)",
+      "packages": ["bpmn_modeler", "diagram_flutter"]
+    },
+    {
+      "tier": 3,
+      "description": "Public Flutter BPMN SDK (publish after Tier 2 is live)",
+      "packages": ["bpmn_flutter"]
+    }
+  ],
+  "packages": {
+    "diagram_core": {
+      "version": "0.1.0",
+      "path": "packages/diagram_core",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {}
+    },
+    "bpmn_moddle": {
+      "version": "0.1.0",
+      "path": "packages/bpmn_moddle",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {},
+      "requiredGeneratedFiles": [
+        "lib/src/generated/bioc_types.g.dart",
+        "lib/src/generated/bpmn_types.g.dart",
+        "lib/src/generated/bpmndi_types.g.dart",
+        "lib/src/generated/camunda_types.g.dart",
+        "lib/src/generated/color_types.g.dart",
+        "lib/src/generated/dc_types.g.dart",
+        "lib/src/generated/descriptors.g.dart",
+        "lib/src/generated/di_types.g.dart",
+        "lib/src/generated/factory_registry.g.dart",
+        "lib/src/generated/zeebe_types.g.dart"
+      ]
+    },
+    "bpmn_modeler": {
+      "version": "0.1.0",
+      "path": "packages/bpmn_modeler",
+      "kind": "dart",
+      "publishTool": "dart",
+      "internalDependencies": {
+        "bpmn_moddle": "^0.1.0",
+        "diagram_core": "^0.1.0"
+      }
+    },
+    "diagram_flutter": {
+      "version": "0.1.0",
+      "path": "packages/diagram_flutter",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "diagram_core": "^0.1.0"
+      }
+    },
+    "bpmn_flutter": {
+      "version": "0.1.0",
+      "path": "packages/bpmn_flutter",
+      "kind": "flutter",
+      "publishTool": "flutter",
+      "internalDependencies": {
+        "bpmn_moddle": "^0.1.0",
+        "bpmn_modeler": "^0.1.0",
+        "diagram_core": "^0.1.0",
+        "diagram_flutter": "^0.1.0"
+      }
+    }
+  },
+  "verificationScripts": {
+    "codegen": "dart run tools/codegen/bin/verify_codegen.dart",
+    "releaseConsumers": "python3 tools/release/verify_release_consumers.py",
+    "repoReproducibility": "python3 tools/release/verify_repo_reproducibility.py",
+    "upstreamSync": "node tools/upstream/sync.mjs --checkout",
+    "matrixRebuild": "node tools/upstream/rebuild_matrix.mjs"
+  },
+  "differentialOracles": [
+    "node tools/differential/compare_moddle.mjs --verify-oracle",
+    "node tools/differential/compare_modeler.mjs --verify-oracle",
+    "node tools/differential/compare_differ.mjs --verify-oracle",
+    "node tools/differential/compare_linter.mjs --verify-oracle",
+    "node tools/differential/compare_auto_layout.mjs --verify-oracle",
+    "node tools/differential/compare_rendering.mjs --verify-oracle",
+    "node tools/differential/compare_simulation.mjs --verify-oracle"
+  ],
+  "notes": [
+    "Do not publish packages externally without explicit owner authorization.",
+    "Local hosted-pub consumer verification in verify_release_consumers.py is distinct from live pub.dev resolution."
+  ]
+}

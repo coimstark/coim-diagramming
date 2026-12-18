@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  id="Defs_Activities" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Proc_Activities" isExecutable="true">
+    <bpmn:task id="T_Plain" name="Plain Task" />
+    <bpmn:userTask id="T_User" name="User Task" />
+    <bpmn:serviceTask id="T_Service" name="Service Task">
+      <bpmn:multiInstanceLoopCharacteristics />
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="T_Send" name="Send Task">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" />
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="T_Receive" name="Receive Task">
+      <bpmn:standardLoopCharacteristics />
+    </bpmn:receiveTask>
+    <bpmn:receiveTask id="T_Receive_Inst" name="Receive Inst" instantiate="true" />
+    <bpmn:manualTask id="T_Manual" name="Manual Task" isForCompensation="true" />
+    <bpmn:scriptTask id="T_Script" name="Script Task" />
+    <bpmn:businessRuleTask id="T_Rule" name="Rule Task" />
+    <bpmn:callActivity id="T_Call" name="Call Process">
+      <bpmn:multiInstanceLoopCharacteristics isSequential="true" />
+    </bpmn:callActivity>
+    <bpmn:subProcess id="Sub_Collapsed" name="Collapsed Sub" isForCompensation="true">
+      <bpmn:task id="Sub_Collapsed_Inner" name="Hidden" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Sub_Expanded" name="Expanded SubProcess">
+      <bpmn:startEvent id="Sub_Start" name="S" />
+    </bpmn:subProcess>
+    <bpmn:subProcess id="Sub_Event" name="Event SubProcess" triggeredByEvent="true">
+      <bpmn:startEvent id="ESub_Start" name="Err" isInterrupting="false">
+        <bpmn:errorEventDefinition id="ED_ES" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:adHocSubProcess id="Sub_AdHoc" name="AdHoc SubProcess">
+      <bpmn:task id="AdHoc_Task" name="AdHoc Work" />
+    </bpmn:adHocSubProcess>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="D_Act">
+    <bpmndi:BPMNPlane id="P_Act" bpmnElement="Proc_Activities">
+      <bpmndi:BPMNShape id="T_Plain_di" bpmnElement="T_Plain"><dc:Bounds x="30" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_User_di" bpmnElement="T_User"><dc:Bounds x="150" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Service_di" bpmnElement="T_Service"><dc:Bounds x="270" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Send_di" bpmnElement="T_Send"><dc:Bounds x="390" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Receive_di" bpmnElement="T_Receive"><dc:Bounds x="510" y="30" width="100" height="80" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="T_Receive_Inst_di" bpmnElement="T_Receive_Inst"><dc:Bounds x="30" y="130" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Manual_di" bpmnElement="T_Manual"><dc:Bounds x="150" y="130" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Script_di" bpmnElement="T_Script"><dc:Bounds x="270" y="130" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Rule_di" bpmnElement="T_Rule"><dc:Bounds x="390" y="130" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Call_di" bpmnElement="T_Call"><dc:Bounds x="510" y="130" width="100" height="80" /></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="Sub_Collapsed_di" bpmnElement="Sub_Collapsed" isExpanded="false"><dc:Bounds x="30" y="235" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_Expanded_di" bpmnElement="Sub_Expanded" isExpanded="true"><dc:Bounds x="150" y="235" width="150" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_Start_di" bpmnElement="Sub_Start"><dc:Bounds x="180" y="285" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_Event_di" bpmnElement="Sub_Event" isExpanded="true"><dc:Bounds x="320" y="235" width="150" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ESub_Start_di" bpmnElement="ESub_Start"><dc:Bounds x="350" y="285" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Sub_AdHoc_di" bpmnElement="Sub_AdHoc" isExpanded="true"><dc:Bounds x="490" y="235" width="160" height="120" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="AdHoc_Task_di" bpmnElement="AdHoc_Task"><dc:Bounds x="520" y="270" width="100" height="60" /></bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,24 @@
+name: bpmn_modeler
+description: Native Dart headless BPMN 2.0.2 modeling engine, rules, auto-layout, linter, differ, SVG export, and simulator.
+version: 0.1.0
+repository: https://github.com/bpmn-dart/bpmn-dart
+issue_tracker: https://github.com/bpmn-dart/bpmn-dart/issues
+topics:
+  - bpmn
+  - modeling
+  - auto-layout
+  - workflow
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  bpmn_moddle: ^0.1.0
+  collection: ^1.19.1
+  diagram_core: ^0.1.0
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0
+  xml: ^7.2.0

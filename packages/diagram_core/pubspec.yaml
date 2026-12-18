@@ -1,0 +1,21 @@
+name: diagram_core
+description: Pure Dart framework-independent diagram graph, command stack, rules, geometry, spatial index, and routing engine.
+version: 0.1.0
+repository: https://github.com/bpmn-dart/bpmn-dart
+issue_tracker: https://github.com/bpmn-dart/bpmn-dart/issues
+topics:
+  - diagram
+  - graph
+  - layout
+  - undo-redo
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  collection: ^1.19.1
+  meta: ^1.17.0
+
+dev_dependencies:
+  test: ^1.25.0

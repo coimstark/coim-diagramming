@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0"
+  xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0"
+  id="Defs_Data_Colors" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:category id="Cat_1">
+    <bpmn:categoryValue id="CatVal_1" value="Review Group" />
+  </bpmn:category>
+  <bpmn:process id="Proc_Data" isExecutable="true">
+    <bpmn:ioSpecification id="IOSpec_1">
+      <bpmn:dataInput id="Data_In" name="InputSpec" isCollection="true" />
+      <bpmn:dataOutput id="Data_Out" name="OutputSpec" />
+      <bpmn:inputSet id="ISet_1"><bpmn:dataInputRefs>Data_In</bpmn:dataInputRefs></bpmn:inputSet>
+      <bpmn:outputSet id="OSet_1"><bpmn:dataOutputRefs>Data_Out</bpmn:dataOutputRefs></bpmn:outputSet>
+    </bpmn:ioSpecification>
+    <bpmn:startEvent id="S_1" name="Start"><bpmn:outgoing>SF_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:task id="T_Color" name="Colored Task" default="SF_Default">
+      <bpmn:incoming>SF_1</bpmn:incoming>
+      <bpmn:outgoing>SF_Cond</bpmn:outgoing>
+      <bpmn:outgoing>SF_Default</bpmn:outgoing>
+      <bpmn:property id="Prop_1" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="DIA_1">
+        <bpmn:sourceRef>Data_Obj</bpmn:sourceRef>
+        <bpmn:targetRef>Prop_1</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="DOA_1">
+        <bpmn:targetRef>Data_Store</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="E_1" name="Branch A"><bpmn:incoming>SF_Cond</bpmn:incoming></bpmn:endEvent>
+    <bpmn:endEvent id="E_2" name="Default B"><bpmn:incoming>SF_Default</bpmn:incoming></bpmn:endEvent>
+
+    <bpmn:dataObject id="DO_Plain" />
+    <bpmn:dataObjectReference id="Data_Obj" name="Contract" dataObjectRef="DO_Plain" />
+    <bpmn:dataObject id="DO_Coll" isCollection="true" />
+    <bpmn:dataObjectReference id="Data_Coll" name="Items" dataObjectRef="DO_Coll" />
+    <bpmn:dataStoreReference id="Data_Store" name="Orders DB" />
+
+    <bpmn:group id="Group_1" categoryValueRef="CatVal_1" />
+    <bpmn:textAnnotation id="Ann_1"><bpmn:text>Bidirectional note</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_Both" associationDirection="Both" sourceRef="T_Color" targetRef="Ann_1" />
+
+    <bpmn:sequenceFlow id="SF_1" sourceRef="S_1" targetRef="T_Color" />
+    <bpmn:sequenceFlow id="SF_Cond" name="urgent" sourceRef="T_Color" targetRef="E_1">
+      <bpmn:conditionExpression>priority == 1</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SF_Default" name="normal" sourceRef="T_Color" targetRef="E_2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="D_Data">
+    <bpmndi:BPMNPlane id="P_Data" bpmnElement="Proc_Data">
+      <bpmndi:BPMNShape id="Group_1_di" bpmnElement="Group_1" bioc:stroke="#6b21a8" color:border-color="#6b21a8"><dc:Bounds x="130" y="20" width="230" height="220" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_1_di" bpmnElement="S_1"><dc:Bounds x="40" y="92" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="44" y="134" width="28" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Color_di" bpmnElement="T_Color" bioc:fill="#e0f2fe" bioc:stroke="#0369a1" color:background-color="#e0f2fe" color:border-color="#0369a1"><dc:Bounds x="160" y="70" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_1_di" bpmnElement="E_1"><dc:Bounds x="420" y="52" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="412" y="94" width="52" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_2_di" bpmnElement="E_2"><dc:Bounds x="420" y="142" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="412" y="184" width="52" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Ann_1_di" bpmnElement="Ann_1"><dc:Bounds x="275" y="260" width="110" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Obj_di" bpmnElement="Data_Obj"><dc:Bounds x="60" y="250" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="55" y="305" width="46" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Coll_di" bpmnElement="Data_Coll"><dc:Bounds x="120" y="250" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="120" y="305" width="36" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Store_di" bpmnElement="Data_Store"><dc:Bounds x="185" y="250" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="182" y="305" width="56" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_In_di" bpmnElement="Data_In"><dc:Bounds x="420" y="250" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="410" y="305" width="56" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Data_Out_di" bpmnElement="Data_Out"><dc:Bounds x="480" y="250" width="36" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="470" y="305" width="56" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="SF_1_di" bpmnElement="SF_1"><di:waypoint x="76" y="110" /><di:waypoint x="160" y="110" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_Cond_di" bpmnElement="SF_Cond" bioc:stroke="#0f766e" color:border-color="#0f766e">
+        <di:waypoint x="260" y="95" /><di:waypoint x="340" y="95" /><di:waypoint x="340" y="70" /><di:waypoint x="420" y="70" />
+        <bpmndi:BPMNLabel><dc:Bounds x="345" y="55" width="40" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_Default_di" bpmnElement="SF_Default">
+        <di:waypoint x="260" y="130" /><di:waypoint x="340" y="130" /><di:waypoint x="340" y="160" /><di:waypoint x="420" y="160" />
+        <bpmndi:BPMNLabel><dc:Bounds x="345" y="164" width="40" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DIA_1_di" bpmnElement="DIA_1"><di:waypoint x="96" y="250" /><di:waypoint x="180" y="150" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DOA_1_di" bpmnElement="DOA_1"><di:waypoint x="210" y="150" /><di:waypoint x="210" y="250" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_Both_di" bpmnElement="Assoc_Both"><di:waypoint x="245" y="150" /><di:waypoint x="295" y="260" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,1161 @@
+{
+  "bpmnJsHeadless": {
+    "files": [
+      "src/Modeler.js",
+      "src/overrides/bpmn-js/lib/draw/TextRenderer.js",
+      "src/overrides/bpmn-js/lib/draw/index.js",
+      "src/overrides/diagram-js/lib/core/Canvas.js",
+      "src/overrides/diagram-js/lib/core/ElementRegistry.js",
+      "src/overrides/diagram-js/lib/core/GraphicsFactory.js",
+      "src/overrides/diagram-js/lib/core/index.js"
+    ],
+    "entries": {
+      "src/Modeler.js": [
+        {
+          "property": "_interactionModules",
+          "items": []
+        },
+        {
+          "property": "_modelingModules",
+          "items": [
+            {
+              "symbol": "AutoPlaceModule",
+              "source": "bpmn-js/lib/features/auto-place/index.js"
+            },
+            {
+              "symbol": "AutoResizeModule",
+              "source": "bpmn-js/lib/features/auto-resize/index.js"
+            },
+            {
+              "symbol": "CopyPasteModule",
+              "source": "bpmn-js/lib/features/copy-paste/index.js"
+            },
+            {
+              "symbol": "ModelingModule",
+              "source": "bpmn-js/lib/features/modeling/index.js"
+            },
+            {
+              "symbol": "EditorActionsModule",
+              "source": "bpmn-js/lib/features/editor-actions/index.js"
+            }
+          ]
+        },
+        {
+          "property": "_baseModules",
+          "items": [
+            {
+              "symbol": "CoreModule",
+              "source": "bpmn-js/lib/core/index.js"
+            },
+            {
+              "symbol": "TranslateModule",
+              "source": "diagram-js/lib/i18n/translate/index.js"
+            },
+            {
+              "symbol": "SelectionModule",
+              "source": "diagram-js/lib/features/selection/index.js"
+            }
+          ]
+        },
+        {
+          "property": "_overrideModules",
+          "items": [
+            {
+              "symbol": "CoreOverrideModule",
+              "source": "./overrides/diagram-js/lib/core/index.js"
+            },
+            {
+              "symbol": "DrawOverrideModule",
+              "source": "./overrides/bpmn-js/lib/draw/index.js"
+            }
+          ]
+        },
+        {
+          "property": "_modules",
+          "items": []
+        }
+      ],
+      "src/overrides/bpmn-js/lib/draw/TextRenderer.js": [],
+      "src/overrides/bpmn-js/lib/draw/index.js": [],
+      "src/overrides/diagram-js/lib/core/Canvas.js": [],
+      "src/overrides/diagram-js/lib/core/ElementRegistry.js": [],
+      "src/overrides/diagram-js/lib/core/GraphicsFactory.js": [],
+      "src/overrides/diagram-js/lib/core/index.js": []
+    }
+  },
+  "bpmnAutoLayout": {
+    "libFiles": [
+      "lib/BpmnModdleTypes.d.ts",
+      "lib/LayoutError.ts",
+      "lib/LayoutWarning.ts",
+      "lib/ModdleTypes.d.ts",
+      "lib/di/DiUtil.ts",
+      "lib/index.ts",
+      "lib/layout/Constants.ts",
+      "lib/layout/DiagramGeneration.ts",
+      "lib/layout/Types.ts",
+      "lib/layout/artifacts/AssociationRouting.ts",
+      "lib/layout/artifacts/Context.ts",
+      "lib/layout/artifacts/ObstacleRoutes.ts",
+      "lib/layout/artifacts/Ownership.ts",
+      "lib/layout/artifacts/Placement.ts",
+      "lib/layout/artifacts/PlacementCandidates.ts",
+      "lib/layout/artifacts/index.ts",
+      "lib/layout/bpmn/ExpectedDiElements.ts",
+      "lib/layout/bpmn/Predicates.ts",
+      "lib/layout/bpmn/Types.ts",
+      "lib/layout/collaboration/EndpointResolution.ts",
+      "lib/layout/collaboration/Helpers.ts",
+      "lib/layout/collaboration/ParticipantGeometry.ts",
+      "lib/layout/collaboration/index.ts",
+      "lib/layout/collaboration/ordering/ParticipantOrdering.ts",
+      "lib/layout/collaboration/placement/ParticipantPlacement.ts",
+      "lib/layout/collaboration/routing/MessageFlowRouting.ts",
+      "lib/layout/collaboration/steps/layoutParticipants.ts",
+      "lib/layout/collaboration/steps/placeArtifacts.ts",
+      "lib/layout/collaboration/steps/validateCollaboration.ts",
+      "lib/layout/connections/FinalizeConnections.ts",
+      "lib/layout/geometry/Geometry.ts",
+      "lib/layout/geometry/LayoutState.ts",
+      "lib/layout/geometry/index.ts",
+      "lib/layout/groups/LayoutGroups.ts",
+      "lib/layout/index.ts",
+      "lib/layout/labels/LayoutLabels.ts",
+      "lib/layout/process/LayoutRecord.ts",
+      "lib/layout/process/index.ts",
+      "lib/layout/process/placement/ExpandedSubProcess.ts",
+      "lib/layout/process/placement/LanePlacement.ts",
+      "lib/layout/process/placement/ParticipantBounds.ts",
+      "lib/layout/process/placement/ShapePlacement.ts",
+      "lib/layout/process/routing/SequenceFlowRouting.ts",
+      "lib/layout/process/semantics/CompactBands.ts",
+      "lib/layout/process/semantics/SemanticPolicy.ts",
+      "lib/layout/process/steps/analyzeSemantics.ts",
+      "lib/layout/process/steps/extractElements.ts",
+      "lib/layout/process/steps/layoutChildScopes.ts",
+      "lib/layout/process/steps/placeArtifacts.ts",
+      "lib/layout/process/steps/placeEventSubProcesses.ts",
+      "lib/layout/process/steps/placeExpandedChildren.ts",
+      "lib/layout/process/steps/placeFlowNodes.ts",
+      "lib/layout/process/steps/placeGroups.ts",
+      "lib/layout/process/steps/routeSequenceFlows.ts",
+      "lib/layout/process/steps/validateScope.ts",
+      "lib/layout/routing/BpmnOrthogonalRouting.ts",
+      "lib/layout/routing/OrthogonalRouting.ts",
+      "lib/moddle-types/bpmn.d.ts",
+      "lib/moddle-types/bpmndi.d.ts",
+      "lib/moddle-types/dc.d.ts",
+      "lib/moddle-types/di.d.ts",
+      "lib/moddle-types/index.d.ts"
+    ],
+    "testFiles": [
+      "test/ApiSpec.ts",
+      "test/ArtifactPlacementSpec.ts",
+      "test/BenchmarkSpec.ts",
+      "test/BpmnTypeGuardsSpec.ts",
+      "test/CliSpec.ts",
+      "test/CollaborationPipelineSpec.ts",
+      "test/CompactBandsSpec.ts",
+      "test/DiagramGenerationSpec.ts",
+      "test/FinalizeConnectionsSpec.ts",
+      "test/InspectorTimingSpec.ts",
+      "test/LanePlacementSpec.ts",
+      "test/LayoutGroupsSpec.ts",
+      "test/LayoutLabelsSpec.ts",
+      "test/LayoutReviewSpec.ts",
+      "test/LayoutSpec.ts",
+      "test/LayoutStateSpec.ts",
+      "test/MessageFlowRoutingSpec.ts",
+      "test/ObstacleRoutesSpec.ts",
+      "test/OrthogonalRoutingSpec.ts",
+      "test/ProcessPipelineSpec.ts",
+      "test/SemanticPolicySpec.ts",
+      "test/SequenceFlowRoutingSpec.ts",
+      "test/TypeScriptInfrastructureSpec.ts",
+      "test/inspector/Report.ts",
+      "test/inspector/Timing.ts",
+      "test/metrics.test.ts",
+      "test/metrics.ts",
+      "test/metrics/Types.ts",
+      "test/metrics/computeMetrics.ts",
+      "test/metrics/evaluateMetrics.ts",
+      "test/mocha.d.ts",
+      "test/types/GeneratedModdleTypes.ts",
+      "test/types/PublicApi.ts"
+    ],
+    "limitationsAndTodos": [
+      {
+        "file": "test/LayoutSpec.ts",
+        "line": 3734,
+        "text": "return it.skip;"
+      },
+      {
+        "file": "test/README.md",
+        "line": 238,
+        "text": "| `SKIP` | skip this fixture | `it.skip` |"
+      }
+    ]
+  },
+  "bpmnJsPropertiesPanel": {
+    "srcSubdirs": [
+      "cmd",
+      "context",
+      "contextProvider",
+      "entries",
+      "hooks",
+      "icons",
+      "provider",
+      "render",
+      "utils"
+    ],
+    "providers": [
+      {
+        "name": "HOCs",
+        "fileCount": 4,
+        "files": [
+          "src/provider/HOCs/index.js",
+          "src/provider/HOCs/withProps.js",
+          "src/provider/HOCs/withTooltipContainer.js",
+          "src/provider/HOCs/withVariableContext.js"
+        ]
+      },
+      {
+        "name": "bpmn",
+        "fileCount": 19,
+        "files": [
+          "src/provider/bpmn/BpmnPropertiesProvider.js",
+          "src/provider/bpmn/index.js",
+          "src/provider/bpmn/properties/AdHocCompletionProps.js",
+          "src/provider/bpmn/properties/CompensationProps.js",
+          "src/provider/bpmn/properties/DocumentationProps.js",
+          "src/provider/bpmn/properties/ErrorProps.js",
+          "src/provider/bpmn/properties/EscalationProps.js",
+          "src/provider/bpmn/properties/ExecutableProps.js",
+          "src/provider/bpmn/properties/IdProps.js",
+          "src/provider/bpmn/properties/LinkProps.js",
+          "src/provider/bpmn/properties/MessageProps.js",
+          "src/provider/bpmn/properties/MultiInstanceProps.js",
+          "src/provider/bpmn/properties/NameProps.js",
+          "src/provider/bpmn/properties/ProcessProps.js",
+          "src/provider/bpmn/properties/SignalProps.js",
+          "src/provider/bpmn/properties/TimerProps.js",
+          "src/provider/bpmn/properties/index.js",
+          "src/provider/bpmn/utils/EntryIdUtil.js",
+          "src/provider/bpmn/utils/EventDefinitionUtil.js"
+        ]
+      },
+      {
+        "name": "camunda-platform",
+        "fileCount": 59,
+        "files": [
+          "src/provider/camunda-platform/CamundaPlatformPropertiesProvider.js",
+          "src/provider/camunda-platform/index.js",
+          "src/provider/camunda-platform/properties/AsynchronousContinuationsProps.js",
+          "src/provider/camunda-platform/properties/BusinessKeyProps.js",
+          "src/provider/camunda-platform/properties/CallActivityProps.js",
+          "src/provider/camunda-platform/properties/CalledBpmnProps.js",
+          "src/provider/camunda-platform/properties/CalledCmmnProps.js",
+          "src/provider/camunda-platform/properties/CandidateStarterProps.js",
+          "src/provider/camunda-platform/properties/ConditionProps.js",
+          "src/provider/camunda-platform/properties/ConnectorInputProps.js",
+          "src/provider/camunda-platform/properties/ConnectorOutputProps.js",
+          "src/provider/camunda-platform/properties/DelegateVariableMappingProps.js",
+          "src/provider/camunda-platform/properties/DmnImplementationProps.js",
+          "src/provider/camunda-platform/properties/Error.js",
+          "src/provider/camunda-platform/properties/ErrorProps.js",
+          "src/provider/camunda-platform/properties/ErrorsProps.js",
+          "src/provider/camunda-platform/properties/EscalationProps.js",
+          "src/provider/camunda-platform/properties/ExternalTaskPriorityProps.js",
+          "src/provider/camunda-platform/properties/FieldInjection.js",
+          "src/provider/camunda-platform/properties/FieldInjectionProps.js",
+          "src/provider/camunda-platform/properties/FormDataProps.js",
+          "src/provider/camunda-platform/properties/FormField.js",
+          "src/provider/camunda-platform/properties/FormFieldConstraint.js",
+          "src/provider/camunda-platform/properties/FormFieldProperty.js",
+          "src/provider/camunda-platform/properties/FormFieldValue.js",
+          "src/provider/camunda-platform/properties/FormProps.js",
+          "src/provider/camunda-platform/properties/FormTypeProps.js",
+          "src/provider/camunda-platform/properties/HistoryCleanupProps.js",
+          "src/provider/camunda-platform/properties/IdProps.js",
+          "src/provider/camunda-platform/properties/ImplementationProps.js",
+          "src/provider/camunda-platform/properties/ImplementationTypeProps.js",
+          "src/provider/camunda-platform/properties/InMappingPropagationProps.js",
+          "src/provider/camunda-platform/properties/InMappingProps.js",
+          "src/provider/camunda-platform/properties/InOutMapping.js",
+          "src/provider/camunda-platform/properties/InitiatorProps.js",
+          "src/provider/camunda-platform/properties/InputOutputParameter.js",
+          "src/provider/camunda-platform/properties/InputProps.js",
+          "src/provider/camunda-platform/properties/JobExecutionProps.js",
+          "src/provider/camunda-platform/properties/ListProps.js",
+          "src/provider/camunda-platform/properties/ListenerProps.js",
+          "src/provider/camunda-platform/properties/MapProps.js",
+          "src/provider/camunda-platform/properties/MultiInstanceProps.js",
+          "src/provider/camunda-platform/properties/OutMappingPropagationProps.js",
+          "src/provider/camunda-platform/properties/OutMappingProps.js",
+          "src/provider/camunda-platform/properties/OutputProps.js",
+          "src/provider/camunda-platform/properties/ProcessProps.js",
+          "src/provider/camunda-platform/properties/ProcessVariablesProps.js",
+          "src/provider/camunda-platform/properties/ScriptProps.js",
+          "src/provider/camunda-platform/properties/ScriptTaskProps.js",
+          "src/provider/camunda-platform/properties/TasklistProps.js",
+          "src/provider/camunda-platform/properties/TimerProps.js",
+          "src/provider/camunda-platform/properties/UserAssignmentProps.js",
+          "src/provider/camunda-platform/properties/VersionTagProps.js",
+          "src/provider/camunda-platform/properties/index.js",
+          "src/provider/camunda-platform/utils/ConnectorUtil.js",
+          "src/provider/camunda-platform/utils/EntryIdUtil.js",
+          "src/provider/camunda-platform/utils/FormTypeUtils.js",
+          "src/provider/camunda-platform/utils/ImplementationTypeUtils.js",
+          "src/provider/camunda-platform/utils/InputOutputUtil.js"
+        ]
+      },
+      {
+        "name": "shared",
+        "fileCount": 2,
+        "files": [
+          "src/provider/shared/ExtensionPropertiesProps.js",
+          "src/provider/shared/ExtensionProperty.js"
+        ]
+      },
+      {
+        "name": "zeebe",
+        "fileCount": 51,
+        "files": [
+          "src/provider/zeebe/ZeebePropertiesProvider.js",
+          "src/provider/zeebe/index.js",
+          "src/provider/zeebe/properties/ActiveElementsProps.js",
+          "src/provider/zeebe/properties/AdHocCompletionProps.js",
+          "src/provider/zeebe/properties/AdHocSubProcessImplementationProps.js",
+          "src/provider/zeebe/properties/AssignmentDefinitionProps.js",
+          "src/provider/zeebe/properties/BusinessIdProps.js",
+          "src/provider/zeebe/properties/BusinessRuleImplementationProps.js",
+          "src/provider/zeebe/properties/CalledDecisionProps.js",
+          "src/provider/zeebe/properties/ConditionProps.js",
+          "src/provider/zeebe/properties/ErrorProps.js",
+          "src/provider/zeebe/properties/EscalationProps.js",
+          "src/provider/zeebe/properties/EventConditionProps.js",
+          "src/provider/zeebe/properties/ExecutionListener.js",
+          "src/provider/zeebe/properties/ExecutionListenerHeaderProps.js",
+          "src/provider/zeebe/properties/ExecutionListenersProps.js",
+          "src/provider/zeebe/properties/FormProps.js",
+          "src/provider/zeebe/properties/Header.js",
+          "src/provider/zeebe/properties/HeaderProps.js",
+          "src/provider/zeebe/properties/InputOutputParameter.js",
+          "src/provider/zeebe/properties/InputPropagationProps.js",
+          "src/provider/zeebe/properties/InputProps.js",
+          "src/provider/zeebe/properties/JobPriorityDefinitionProps.js",
+          "src/provider/zeebe/properties/MessageProps.js",
+          "src/provider/zeebe/properties/MultiInstanceProps.js",
+          "src/provider/zeebe/properties/OutputCollectionProps.js",
+          "src/provider/zeebe/properties/OutputPropagationProps.js",
+          "src/provider/zeebe/properties/OutputProps.js",
+          "src/provider/zeebe/properties/PriorityDefinitionProps.js",
+          "src/provider/zeebe/properties/ScriptImplementationProps.js",
+          "src/provider/zeebe/properties/ScriptProps.js",
+          "src/provider/zeebe/properties/SignalProps.js",
+          "src/provider/zeebe/properties/TargetProps.js",
+          "src/provider/zeebe/properties/TaskDefinitionProps.js",
+          "src/provider/zeebe/properties/TaskListener.js",
+          "src/provider/zeebe/properties/TaskListenersProps.js",
+          "src/provider/zeebe/properties/TaskScheduleProps.js",
+          "src/provider/zeebe/properties/TimerProps.js",
+          "src/provider/zeebe/properties/UserTaskImplementationProps.js",
+          "src/provider/zeebe/properties/VersionTagProps.js",
+          "src/provider/zeebe/properties/index.js",
+          "src/provider/zeebe/properties/shared/Binding.js",
+          "src/provider/zeebe/properties/shared/Listener.js",
+          "src/provider/zeebe/properties/shared/VersionTag.js",
+          "src/provider/zeebe/utils/CalledElementUtil.js",
+          "src/provider/zeebe/utils/EntryIdUtil.js",
+          "src/provider/zeebe/utils/FormUtil.js",
+          "src/provider/zeebe/utils/HeadersUtil.js",
+          "src/provider/zeebe/utils/InputOutputUtil.js",
+          "src/provider/zeebe/utils/TimerUtil.js",
+          "src/provider/zeebe/utils/ZeebeServiceTaskUtil.js"
+        ]
+      }
+    ]
+  },
+  "bpmnlint": {
+    "rules": [
+      "ad-hoc-sub-process",
+      "conditional-event",
+      "conditional-flows",
+      "end-event-required",
+      "event-based-gateway",
+      "event-sub-process-typed-start-event",
+      "fake-join",
+      "global",
+      "helper",
+      "label-required",
+      "link-event",
+      "no-bpmndi",
+      "no-complex-gateway",
+      "no-disconnected",
+      "no-duplicate-sequence-flows",
+      "no-gateway-join-fork",
+      "no-implicit-end",
+      "no-implicit-split",
+      "no-implicit-start",
+      "no-inclusive-gateway",
+      "no-multi-instance-termination",
+      "no-overlapping-elements",
+      "single-blank-start-event",
+      "single-event-definition",
+      "standard-size",
+      "start-event-required",
+      "sub-process-blank-start-event",
+      "superfluous-gateway",
+      "superfluous-label",
+      "superfluous-termination"
+    ],
+    "configs": [
+      "all",
+      "correctness",
+      "recommended"
+    ],
+    "libFiles": [
+      "lib/index.js",
+      "lib/linter.js",
+      "lib/product.js",
+      "lib/resolver/helper.js",
+      "lib/resolver/node-resolver.js",
+      "lib/resolver/static-resolver.js",
+      "lib/support/compile-config.js",
+      "lib/test-rule.js",
+      "lib/testers/helper.js",
+      "lib/testers/rule-tester.js",
+      "lib/traverse.js"
+    ]
+  },
+  "bpmnJsTokenSimulation": {
+    "simulatorFiles": [
+      "simulator/Scope.js",
+      "simulator/ScopeStates.js",
+      "simulator/ScopeTraits.js",
+      "simulator/Simulator.js",
+      "simulator/behaviors/ActivityBehavior.js",
+      "simulator/behaviors/BoundaryEventBehavior.js",
+      "simulator/behaviors/EndEventBehavior.js",
+      "simulator/behaviors/EventBasedGatewayBehavior.js",
+      "simulator/behaviors/EventBehaviors.js",
+      "simulator/behaviors/ExclusiveGatewayBehavior.js",
+      "simulator/behaviors/InclusiveGatewayBehavior.js",
+      "simulator/behaviors/IntermediateCatchEventBehavior.js",
+      "simulator/behaviors/IntermediateThrowEventBehavior.js",
+      "simulator/behaviors/MessageFlowBehavior.js",
+      "simulator/behaviors/ParallelGatewayBehavior.js",
+      "simulator/behaviors/ProcessBehavior.js",
+      "simulator/behaviors/ScopeBehavior.js",
+      "simulator/behaviors/SequenceFlowBehavior.js",
+      "simulator/behaviors/StartEventBehavior.js",
+      "simulator/behaviors/SubProcessBehavior.js",
+      "simulator/behaviors/TransactionBehavior.js",
+      "simulator/behaviors/index.js",
+      "simulator/index.js",
+      "simulator/util/EventsUtil.js",
+      "simulator/util/ModelUtil.js",
+      "simulator/util/SetUtil.js"
+    ],
+    "featureFiles": [
+      "features/colored-scopes/ColoredScopes.js",
+      "features/colored-scopes/index.js",
+      "features/context-pads/ContextPads.js",
+      "features/context-pads/handler/ExclusiveGatewayHandler.js",
+      "features/context-pads/handler/InclusiveGatewayHandler.js",
+      "features/context-pads/handler/PauseHandler.js",
+      "features/context-pads/handler/TriggerHandler.js",
+      "features/context-pads/index.js",
+      "features/disable-modeling/DisableModeling.js",
+      "features/disable-modeling/index.js",
+      "features/editor-actions/EditorActions.js",
+      "features/editor-actions/index.js",
+      "features/element-colors/ElementColors.js",
+      "features/element-colors/index.js",
+      "features/element-notifications/ElementNotifications.js",
+      "features/element-notifications/index.js",
+      "features/element-support/ElementSupport.js",
+      "features/element-support/index.js",
+      "features/exclusive-gateway-settings/ExclusiveGatewaySettings.js",
+      "features/exclusive-gateway-settings/index.js",
+      "features/inclusive-gateway-settings/InclusiveGatewaySettings.js",
+      "features/inclusive-gateway-settings/index.js",
+      "features/keyboard-bindings/KeyboardBindings.js",
+      "features/keyboard-bindings/index.js",
+      "features/log/Log.js",
+      "features/log/index.js",
+      "features/neutral-element-colors/NeutralElementColors.js",
+      "features/neutral-element-colors/index.js",
+      "features/notifications/Notifications.js",
+      "features/notifications/index.js",
+      "features/palette/Palette.js",
+      "features/palette/index.js",
+      "features/pause-simulation/PauseSimulation.js",
+      "features/pause-simulation/index.js",
+      "features/reset-simulation/ResetSimulation.js",
+      "features/reset-simulation/index.js",
+      "features/scope-filter/ScopeFilter.js",
+      "features/scope-filter/index.js",
+      "features/set-animation-speed/SetAnimationSpeed.js",
+      "features/set-animation-speed/index.js",
+      "features/show-scopes/ShowScopes.js",
+      "features/show-scopes/index.js",
+      "features/simulation-state/SimulationState.js",
+      "features/simulation-state/index.js",
+      "features/simulation-styles/SimulationStyles.js",
+      "features/simulation-styles/index.js",
+      "features/toggle-mode/modeler/ToggleMode.js",
+      "features/toggle-mode/modeler/index.js",
+      "features/toggle-mode/viewer/ToggleMode.js",
+      "features/toggle-mode/viewer/index.js",
+      "features/token-count/TokenCount.js",
+      "features/token-count/index.js"
+    ],
+    "srcFiles": [
+      "src/icons/index.js"
+    ],
+    "events": [
+      "ANIMATION_CREATED_EVENT",
+      "ANIMATION_SPEED_CHANGED_EVENT",
+      "CANCEL_EVENT",
+      "ELEMENT_CHANGED_EVENT",
+      "ENTER_EVENT",
+      "EXIT_EVENT",
+      "PAUSE_SIMULATION_EVENT",
+      "PLAY_SIMULATION_EVENT",
+      "PRE_EXIT_EVENT",
+      "RESET_SIMULATION_EVENT",
+      "SCOPE_CHANGED_EVENT",
+      "SCOPE_CREATE_EVENT",
+      "SCOPE_DESTROYED_EVENT",
+      "SCOPE_FILTER_CHANGED_EVENT",
+      "TOGGLE_MODE_EVENT",
+      "TRACE_EVENT",
+      "tokenSimulation.animationCreated",
+      "tokenSimulation.animationSpeedChanged",
+      "tokenSimulation.pauseSimulation",
+      "tokenSimulation.playSimulation",
+      "tokenSimulation.resetSimulation",
+      "tokenSimulation.scopeFilterChanged",
+      "tokenSimulation.simulator.",
+      "tokenSimulation.simulator.createScope",
+      "tokenSimulation.simulator.destroyScope",
+      "tokenSimulation.simulator.elementChanged",
+      "tokenSimulation.simulator.scopeChanged",
+      "tokenSimulation.simulator.trace",
+      "tokenSimulation.toggleMode"
+    ]
+  },
+  "minimap": {
+    "aliasNote": "bpmn-js-minimap does not exist upstream; diagram-js-minimap provides minimap support for bpmn-js.",
+    "diagramJsMinimapFiles": [
+      "diagram-js-minimap/lib/Minimap.js",
+      "diagram-js-minimap/lib/index.js"
+    ]
+  },
+  "bpmnJsDiffer": {
+    "libFiles": [
+      "lib/change-handler.js",
+      "lib/diff.js",
+      "lib/differ.js",
+      "lib/filters.js",
+      "lib/index.js",
+      "lib/util.js"
+    ]
+  },
+  "bpmnFont": {
+    "svgBaseDir": "source/symbols",
+    "svgGlyphCount": 109,
+    "svgGlyphs": [
+      "activities/business-rule-task",
+      "activities/call-activity",
+      "activities/manual-task",
+      "activities/receive-task",
+      "activities/script-task",
+      "activities/send-task",
+      "activities/service-task",
+      "activities/task-none",
+      "activities/type/business-rule",
+      "activities/type/manual",
+      "activities/type/receive",
+      "activities/type/script",
+      "activities/type/send",
+      "activities/type/service",
+      "activities/type/user",
+      "activities/user-task",
+      "activity-marker/ad-hoc-marker",
+      "activity-marker/compensation-marker",
+      "activity-marker/loop-marker",
+      "activity-marker/parallel-mi-marker",
+      "activity-marker/sequential-mi-marker",
+      "activity-marker/sub-process-marker",
+      "ad-hoc-subprocess",
+      "bpmn-io",
+      "conditional-flow",
+      "connection-multi",
+      "connection",
+      "data/data-input",
+      "data/data-object",
+      "data/data-output",
+      "data/data-store",
+      "default-flow",
+      "event-subprocess-collapsed",
+      "event-subprocess-expanded",
+      "events/end-event-cancel",
+      "events/end-event-compensation",
+      "events/end-event-error",
+      "events/end-event-escalation",
+      "events/end-event-link",
+      "events/end-event-message",
+      "events/end-event-multiple",
+      "events/end-event-none",
+      "events/end-event-signal",
+      "events/end-event-terminate",
+      "events/intermediate-event-catch-cancel",
+      "events/intermediate-event-catch-compensation",
+      "events/intermediate-event-catch-condition",
+      "events/intermediate-event-catch-error",
+      "events/intermediate-event-catch-escalation",
+      "events/intermediate-event-catch-link",
+      "events/intermediate-event-catch-message",
+      "events/intermediate-event-catch-multiple",
+      "events/intermediate-event-catch-non-interrupting-condition",
+      "events/intermediate-event-catch-non-interrupting-escalation",
+      "events/intermediate-event-catch-non-interrupting-message",
+      "events/intermediate-event-catch-non-interrupting-multiple",
+      "events/intermediate-event-catch-non-interrupting-parallel-multiple",
+      "events/intermediate-event-catch-non-interrupting-signal",
+      "events/intermediate-event-catch-non-interrupting-timer",
+      "events/intermediate-event-catch-parallel-multiple",
+      "events/intermediate-event-catch-signal",
+      "events/intermediate-event-catch-timer",
+      "events/intermediate-event-none",
+      "events/intermediate-event-throw-compensation",
+      "events/intermediate-event-throw-escalation",
+      "events/intermediate-event-throw-link",
+      "events/intermediate-event-throw-message",
+      "events/intermediate-event-throw-multiple",
+      "events/intermediate-event-throw-signal",
+      "events/start-event-compensation",
+      "events/start-event-condition",
+      "events/start-event-error",
+      "events/start-event-escalation",
+      "events/start-event-message",
+      "events/start-event-multiple",
+      "events/start-event-non-interrupting-condition",
+      "events/start-event-non-interrupting-escalation",
+      "events/start-event-non-interrupting-message",
+      "events/start-event-non-interrupting-multiple",
+      "events/start-event-non-interrupting-parallel-multiple",
+      "events/start-event-non-interrupting-signal",
+      "events/start-event-non-interrupting-timer",
+      "events/start-event-none",
+      "events/start-event-parallel-multiple",
+      "events/start-event-signal",
+      "events/start-event-timer",
+      "gateways/gateway-complex",
+      "gateways/gateway-eventbased",
+      "gateways/gateway-none",
+      "gateways/gateway-or",
+      "gateways/gateway-parallel",
+      "gateways/gateway-xor",
+      "group",
+      "lane",
+      "participant",
+      "subprocess-collapsed",
+      "subprocess-expanded",
+      "task",
+      "text-annotation",
+      "tools/hand-tool",
+      "tools/lane-divide-three",
+      "tools/lane-divide-two",
+      "tools/lane-insert-above",
+      "tools/lane-insert-below",
+      "tools/lasso-tool",
+      "tools/screw-wrench",
+      "tools/space-tool",
+      "tools/trash",
+      "transaction"
+    ],
+    "cssGlyphCount": 109,
+    "cssGlyphs": [
+      {
+        "name": "bpmn-icon-trash",
+        "codepoint": "e801"
+      },
+      {
+        "name": "bpmn-icon-gateway-parallel",
+        "codepoint": "e804"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-cancel",
+        "codepoint": "e805"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-message",
+        "codepoint": "e806"
+      },
+      {
+        "name": "bpmn-icon-start-event-compensation",
+        "codepoint": "e807"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-parallel-multiple",
+        "codepoint": "e808"
+      },
+      {
+        "name": "bpmn-icon-loop-marker",
+        "codepoint": "e809"
+      },
+      {
+        "name": "bpmn-icon-parallel-mi-marker",
+        "codepoint": "e80a"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-signal",
+        "codepoint": "e80b"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-timer",
+        "codepoint": "e80c"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-parallel-multiple",
+        "codepoint": "e80d"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-compensation",
+        "codepoint": "e80e"
+      },
+      {
+        "name": "bpmn-icon-gateway-xor",
+        "codepoint": "e80f"
+      },
+      {
+        "name": "bpmn-icon-end-event-cancel",
+        "codepoint": "e811"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-condition",
+        "codepoint": "e812"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-parallel-multiple",
+        "codepoint": "e813"
+      },
+      {
+        "name": "bpmn-icon-start-event-condition",
+        "codepoint": "e814"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-timer",
+        "codepoint": "e815"
+      },
+      {
+        "name": "bpmn-icon-sequential-mi-marker",
+        "codepoint": "e816"
+      },
+      {
+        "name": "bpmn-icon-user-task",
+        "codepoint": "e817"
+      },
+      {
+        "name": "bpmn-icon-business-rule",
+        "codepoint": "e818"
+      },
+      {
+        "name": "bpmn-icon-sub-process-marker",
+        "codepoint": "e819"
+      },
+      {
+        "name": "bpmn-icon-start-event-parallel-multiple",
+        "codepoint": "e81a"
+      },
+      {
+        "name": "bpmn-icon-start-event-error",
+        "codepoint": "e81b"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-signal",
+        "codepoint": "e81c"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-error",
+        "codepoint": "e81d"
+      },
+      {
+        "name": "bpmn-icon-end-event-compensation",
+        "codepoint": "e81e"
+      },
+      {
+        "name": "bpmn-icon-subprocess-collapsed",
+        "codepoint": "e81f"
+      },
+      {
+        "name": "bpmn-icon-subprocess-expanded",
+        "codepoint": "e820"
+      },
+      {
+        "name": "bpmn-icon-task",
+        "codepoint": "e821"
+      },
+      {
+        "name": "bpmn-icon-end-event-error",
+        "codepoint": "e822"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-escalation",
+        "codepoint": "e823"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-timer",
+        "codepoint": "e824"
+      },
+      {
+        "name": "bpmn-icon-start-event-escalation",
+        "codepoint": "e825"
+      },
+      {
+        "name": "bpmn-icon-start-event-signal",
+        "codepoint": "e826"
+      },
+      {
+        "name": "bpmn-icon-business-rule-task",
+        "codepoint": "e827"
+      },
+      {
+        "name": "bpmn-icon-manual",
+        "codepoint": "e828"
+      },
+      {
+        "name": "bpmn-icon-receive",
+        "codepoint": "e829"
+      },
+      {
+        "name": "bpmn-icon-call-activity",
+        "codepoint": "e82a"
+      },
+      {
+        "name": "bpmn-icon-start-event-timer",
+        "codepoint": "e82b"
+      },
+      {
+        "name": "bpmn-icon-start-event-message",
+        "codepoint": "e82c"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-none",
+        "codepoint": "e82d"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-link",
+        "codepoint": "e82e"
+      },
+      {
+        "name": "bpmn-icon-end-event-escalation",
+        "codepoint": "e82f"
+      },
+      {
+        "name": "bpmn-icon-bpmn-io",
+        "codepoint": "e831"
+      },
+      {
+        "name": "bpmn-icon-gateway-complex",
+        "codepoint": "e832"
+      },
+      {
+        "name": "bpmn-icon-gateway-eventbased",
+        "codepoint": "e833"
+      },
+      {
+        "name": "bpmn-icon-gateway-none",
+        "codepoint": "e834"
+      },
+      {
+        "name": "bpmn-icon-gateway-or",
+        "codepoint": "e835"
+      },
+      {
+        "name": "bpmn-icon-end-event-terminate",
+        "codepoint": "e836"
+      },
+      {
+        "name": "bpmn-icon-end-event-signal",
+        "codepoint": "e837"
+      },
+      {
+        "name": "bpmn-icon-end-event-none",
+        "codepoint": "e838"
+      },
+      {
+        "name": "bpmn-icon-end-event-multiple",
+        "codepoint": "e839"
+      },
+      {
+        "name": "bpmn-icon-end-event-message",
+        "codepoint": "e83a"
+      },
+      {
+        "name": "bpmn-icon-end-event-link",
+        "codepoint": "e83b"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-message",
+        "codepoint": "e83c"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-compensation",
+        "codepoint": "e83d"
+      },
+      {
+        "name": "bpmn-icon-start-event-multiple",
+        "codepoint": "e83e"
+      },
+      {
+        "name": "bpmn-icon-script",
+        "codepoint": "e83f"
+      },
+      {
+        "name": "bpmn-icon-manual-task",
+        "codepoint": "e840"
+      },
+      {
+        "name": "bpmn-icon-send",
+        "codepoint": "e841"
+      },
+      {
+        "name": "bpmn-icon-service",
+        "codepoint": "e842"
+      },
+      {
+        "name": "bpmn-icon-receive-task",
+        "codepoint": "e843"
+      },
+      {
+        "name": "bpmn-icon-user",
+        "codepoint": "e844"
+      },
+      {
+        "name": "bpmn-icon-start-event-none",
+        "codepoint": "e845"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-escalation",
+        "codepoint": "e846"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-multiple",
+        "codepoint": "e847"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-escalation",
+        "codepoint": "e848"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-link",
+        "codepoint": "e849"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-condition",
+        "codepoint": "e84a"
+      },
+      {
+        "name": "bpmn-icon-data-object",
+        "codepoint": "e84b"
+      },
+      {
+        "name": "bpmn-icon-script-task",
+        "codepoint": "e84c"
+      },
+      {
+        "name": "bpmn-icon-send-task",
+        "codepoint": "e84d"
+      },
+      {
+        "name": "bpmn-icon-data-store",
+        "codepoint": "e84e"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-escalation",
+        "codepoint": "e84f"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-message",
+        "codepoint": "e850"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-multiple",
+        "codepoint": "e851"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-signal",
+        "codepoint": "e852"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-multiple",
+        "codepoint": "e853"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-message",
+        "codepoint": "e854"
+      },
+      {
+        "name": "bpmn-icon-ad-hoc-marker",
+        "codepoint": "e855"
+      },
+      {
+        "name": "bpmn-icon-service-task",
+        "codepoint": "e856"
+      },
+      {
+        "name": "bpmn-icon-task-none",
+        "codepoint": "e857"
+      },
+      {
+        "name": "bpmn-icon-compensation-marker",
+        "codepoint": "e858"
+      },
+      {
+        "name": "bpmn-icon-start-event-non-interrupting-multiple",
+        "codepoint": "e859"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-throw-signal",
+        "codepoint": "e85a"
+      },
+      {
+        "name": "bpmn-icon-intermediate-event-catch-non-interrupting-condition",
+        "codepoint": "e85b"
+      },
+      {
+        "name": "bpmn-icon-participant",
+        "codepoint": "e85c"
+      },
+      {
+        "name": "bpmn-icon-event-subprocess-expanded",
+        "codepoint": "e85d"
+      },
+      {
+        "name": "bpmn-icon-lane-insert-below",
+        "codepoint": "e85e"
+      },
+      {
+        "name": "bpmn-icon-space-tool",
+        "codepoint": "e85f"
+      },
+      {
+        "name": "bpmn-icon-connection-multi",
+        "codepoint": "e860"
+      },
+      {
+        "name": "bpmn-icon-lane",
+        "codepoint": "e861"
+      },
+      {
+        "name": "bpmn-icon-lasso-tool",
+        "codepoint": "e862"
+      },
+      {
+        "name": "bpmn-icon-lane-insert-above",
+        "codepoint": "e863"
+      },
+      {
+        "name": "bpmn-icon-lane-divide-three",
+        "codepoint": "e864"
+      },
+      {
+        "name": "bpmn-icon-lane-divide-two",
+        "codepoint": "e865"
+      },
+      {
+        "name": "bpmn-icon-data-input",
+        "codepoint": "e866"
+      },
+      {
+        "name": "bpmn-icon-data-output",
+        "codepoint": "e867"
+      },
+      {
+        "name": "bpmn-icon-hand-tool",
+        "codepoint": "e868"
+      },
+      {
+        "name": "bpmn-icon-group",
+        "codepoint": "e869"
+      },
+      {
+        "name": "bpmn-icon-text-annotation",
+        "codepoint": "e86b"
+      },
+      {
+        "name": "bpmn-icon-event-subprocess-collapsed",
+        "codepoint": "e8c3"
+      },
+      {
+        "name": "bpmn-icon-transaction",
+        "codepoint": "e8c4"
+      },
+      {
+        "name": "bpmn-icon-ad-hoc-subprocess",
+        "codepoint": "e8c5"
+      },
+      {
+        "name": "bpmn-icon-screw-wrench",
+        "codepoint": "e8db"
+      },
+      {
+        "name": "bpmn-icon-connection",
+        "codepoint": "e8dc"
+      },
+      {
+        "name": "bpmn-icon-conditional-flow",
+        "codepoint": "e8e0"
+      },
+      {
+        "name": "bpmn-icon-default-flow",
+        "codepoint": "e8e1"
+      }
+    ]
+  },
+  "diagramJsDirectEditing": {
+    "libFiles": [
+      "diagram-js-direct-editing/lib/DirectEditing.js",
+      "diagram-js-direct-editing/lib/TextBox.js",
+      "diagram-js-direct-editing/lib/index.js"
+    ]
+  },
+  "bpmnJsExamples": {
+    "count": 29,
+    "directories": [
+      "bpmn-properties",
+      "bundling",
+      "colors",
+      "commenting",
+      "custom-bower-bundle",
+      "custom-bundle",
+      "custom-elements",
+      "custom-meta-model",
+      "custom-modeling-rules",
+      "deep-linking",
+      "embedding",
+      "i18n",
+      "interaction",
+      "minimap",
+      "modeler",
+      "modeling-api",
+      "overlays",
+      "pre-packaged",
+      "properties-panel",
+      "properties-panel-async-extension",
+      "properties-panel-extension",
+      "properties-panel-list-extension",
+      "simple-bower",
+      "simple-commonjs",
+      "starter",
+      "theming",
+      "transaction-boundaries",
+      "types",
+      "url-viewer"
+    ]
+  }
+}

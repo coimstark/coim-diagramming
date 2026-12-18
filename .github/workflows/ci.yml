@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  pure-dart-and-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - name: Verify deterministic moddle codegen (SHA-256 + clean snapshot)
+        run: dart run tools/codegen/bin/verify_codegen.dart
+      - name: Analyze & test pure Dart packages
+        run: |
+          dart analyze packages/diagram_core packages/bpmn_moddle packages/bpmn_modeler tools/codegen benchmarks
+          dart test packages/bpmn_moddle packages/diagram_core packages/bpmn_modeler
+      - name: Run pure Dart standalone examples
+        run: |
+          dart run packages/diagram_core/example/main.dart
+          dart run packages/bpmn_moddle/example/main.dart
+          dart run packages/bpmn_modeler/example/main.dart
+      - name: Validate package runtime isolation boundaries
+        run: |
+          ! grep -rnE "package:flutter|dart:ui|dart:html|dart:js|dart:ffi|webview|WebView" packages/diagram_core/lib packages/bpmn_moddle/lib packages/bpmn_modeler/lib
+          ! grep -rnE "package:bpmn_" packages/diagram_flutter/lib
+          ! grep -rnE "webview|WebView|dart:html|dart:js" packages/diagram_flutter/lib packages/bpmn_flutter/lib example/lib
+      - name: Validate Tier-1 pub.dev distribution dry-runs
+        run: |
+          (cd packages/diagram_core && dart pub publish --dry-run)
+          (cd packages/bpmn_moddle && dart pub publish --dry-run)
+      - name: Validate release-form consumer archives and repo reproducibility
+        run: |
+          python3 tools/release/verify_release_consumers.py
+          python3 tools/release/verify_repo_reproducibility.py
+      - name: Run upstream differential oracles with negative controls
+        run: |
+          node tools/upstream/sync.mjs --checkout
+          (cd tools/differential && npm ci)
+          node tools/differential/compare_moddle.mjs --verify-oracle
+          node tools/differential/compare_modeler.mjs --verify-oracle
+          node tools/differential/compare_differ.mjs --verify-oracle
+          node tools/differential/compare_linter.mjs --verify-oracle
+          node tools/differential/compare_auto_layout.mjs --verify-oracle
+          node tools/differential/compare_rendering.mjs --verify-oracle
+          node tools/differential/compare_simulation.mjs --verify-oracle
+
+  flutter-tests-apple-builds:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - run: flutter analyze packages/diagram_flutter packages/bpmn_flutter example
+      - run: flutter test packages/diagram_flutter packages/bpmn_flutter example/test
+      - name: Build macOS debug and release
+        run: |
+          (cd example && flutter build macos --debug && flutter build macos --release)
+      - name: Build iOS simulator debug and unsigned release
+        run: |
+          (cd example && flutter build ios --simulator --debug && flutter build ios --release --no-codesign)
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - run: (cd example && flutter build apk --debug && flutter build apk --release)
+
+  linux-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+      - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev xvfb
+      - run: flutter pub get
+      - run: (cd example && flutter build linux --debug && xvfb-run -a flutter test integration_test/desktop_workflow_test.dart -d linux)
+
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+      - run: flutter pub get
+      - run: (cd example && flutter build windows --debug && flutter test integration_test/desktop_workflow_test.dart -d windows)

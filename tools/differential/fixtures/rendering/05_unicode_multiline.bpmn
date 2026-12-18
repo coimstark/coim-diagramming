@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  id="Defs_Unicode" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Proc_Unicode" isExecutable="false">
+    <bpmn:startEvent id="Start_U" name="Start: Déjà vu&#10;日本語">
+      <bpmn:outgoing>Flow_U1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Long" name="Review Detailed Compliance Documentation and Verify Signatures">
+      <bpmn:incoming>Flow_U1</bpmn:incoming>
+      <bpmn:outgoing>Flow_U2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_I18n" name="承認プロセス • معالجة">
+      <bpmn:incoming>Flow_U2</bpmn:incoming>
+      <bpmn:outgoing>Flow_U3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="End_U" name="Done ✓">
+      <bpmn:incoming>Flow_U3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_U1" name="Line 1&#10;Line 2" sourceRef="Start_U" targetRef="Task_Long" />
+    <bpmn:sequenceFlow id="Flow_U2" name="Approved?" sourceRef="Task_Long" targetRef="Task_I18n" />
+    <bpmn:sequenceFlow id="Flow_U3" sourceRef="Task_I18n" targetRef="End_U" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="D_Uni">
+    <bpmndi:BPMNPlane id="P_Uni" bpmnElement="Proc_Unicode">
+      <bpmndi:BPMNShape id="Start_U_di" bpmnElement="Start_U"><dc:Bounds x="60" y="92" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="38" y="135" width="80" height="30" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Long_di" bpmnElement="Task_Long"><dc:Bounds x="170" y="70" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_I18n_di" bpmnElement="Task_I18n"><dc:Bounds x="370" y="70" width="110" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_U_di" bpmnElement="End_U"><dc:Bounds x="550" y="92" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="543" y="135" width="50" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_U1_di" bpmnElement="Flow_U1"><di:waypoint x="96" y="110" /><di:waypoint x="170" y="110" /><bpmndi:BPMNLabel><dc:Bounds x="112" y="75" width="44" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U2_di" bpmnElement="Flow_U2"><di:waypoint x="290" y="110" /><di:waypoint x="370" y="110" /><bpmndi:BPMNLabel><dc:Bounds x="304" y="88" width="54" height="16" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_U3_di" bpmnElement="Flow_U3"><di:waypoint x="480" y="110" /><di:waypoint x="550" y="110" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

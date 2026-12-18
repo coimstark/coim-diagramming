@@ -1,0 +1,16 @@
+# Upstream local clones (reproducible via tools/upstream/sync.mjs)
+.upstream/
+
+# Node dependencies (dev/test tooling only)
+**/node_modules/
+
+# Dart & Flutter build/cache outputs
+.dart_tool/
+**/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+*.iml
+
+# OS / IDE
+.DS_Store
