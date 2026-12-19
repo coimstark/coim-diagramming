@@ -57,31 +57,74 @@ final class MindMapModeling {
       p.children.add(t.copy());
       added = true;
     }, elementId: t.id);
-    return added ? t : null;
+    if (!added) return null;
+    return getDoc()?.root.findById(t.id) ?? t;
   }
 
   MindMapTopic? addSiblingTopic(String topicId, {String? id, String title = 'New Topic'}) {
     final doc = getDoc();
-    if (doc == null || topicId == doc.root.id) return addChildTopic(doc?.root.id ?? 'root', id: id, title: title);
+    if (doc == null) return null;
+    if (topicId == doc.root.id) {
+      return addChildTopic(doc.root.id, id: id, title: title);
+    }
     final t = MindMapTopic(id: id ?? _nextId('topic'), title: title);
+    var added = false;
     mutate('addSiblingTopic', (d) {
       final p = d.root.findParentOf(topicId);
       if (p == null) return;
       final idx = p.children.indexWhere((c) => c.id == topicId);
       p.children.insert(idx + 1, t.copy());
+      added = true;
     }, elementId: t.id);
-    return t;
+    if (!added) return null;
+    return getDoc()?.root.findById(t.id) ?? t;
   }
 
-  void updateTopic(String id, {String? title, String? notes, int? priority, int? progress, String? colorHex}) {
+  void updateTopic(
+    String id, {
+    String? title,
+    String? notes,
+    int? priority,
+    bool clearPriority = false,
+    int? progress,
+    bool clearProgress = false,
+    String? colorHex,
+    bool clearColorHex = false,
+    List<String>? icons,
+    List<String>? tags,
+    bool? collapsed,
+  }) {
     mutate('updateTopic', (d) {
       final t = d.root.findById(id);
       if (t == null) return;
       if (title != null) t.title = title;
       if (notes != null) t.notes = notes;
-      if (priority != null) t.priority = priority;
-      if (progress != null) t.progress = progress;
-      if (colorHex != null) t.colorHex = colorHex;
+      if (clearPriority) {
+        t.priority = null;
+      } else if (priority != null) {
+        t.priority = priority;
+      }
+      if (clearProgress) {
+        t.progress = null;
+      } else if (progress != null) {
+        t.progress = progress;
+      }
+      if (clearColorHex) {
+        t.colorHex = null;
+      } else if (colorHex != null) {
+        t.colorHex = colorHex;
+      }
+      if (icons != null) {
+        t.icons
+          ..clear()
+          ..addAll(icons);
+      }
+      if (tags != null) {
+        t.tags
+          ..clear()
+          ..addAll(tags);
+      }
+      if (collapsed != null) t.collapsed = collapsed;
     }, elementId: id);
   }
 
@@ -106,6 +149,26 @@ final class MindMapModeling {
     return true;
   }
 
+  bool reorderTopic(String topicId, int delta) {
+    final doc = getDoc();
+    if (doc == null || topicId == doc.root.id || delta == 0) return false;
+    final parent = doc.root.findParentOf(topicId);
+    if (parent == null) return false;
+    final idx = parent.children.indexWhere((c) => c.id == topicId);
+    if (idx < 0) return false;
+    final nextIdx = (idx + delta).clamp(0, parent.children.length - 1);
+    if (nextIdx == idx) return false;
+    mutate('reorderTopic', (d) {
+      final p = d.root.findParentOf(topicId);
+      if (p == null) return;
+      final i = p.children.indexWhere((c) => c.id == topicId);
+      if (i < 0) return;
+      final node = p.children.removeAt(i);
+      p.children.insert((i + delta).clamp(0, p.children.length), node);
+    }, elementId: topicId);
+    return true;
+  }
+
   void deleteTopic(String id) {
     if (!rules.canDelete(id)) return;
     mutate('deleteTopic', (d) {
@@ -121,10 +184,39 @@ final class MindMapModeling {
     mutate('setLayoutMode', (d) => d.layoutMode = mode);
   }
 
-  MindMapRelationship addRelationship(String sourceId, String targetId, {String label = ''}) {
-    final rel = MindMapRelationship(id: _nextId('rel'), sourceId: sourceId, targetId: targetId, label: label);
+  MindMapRelationship addRelationship(
+    String sourceId,
+    String targetId, {
+    String? id,
+    String label = '',
+  }) {
+    final rel = MindMapRelationship(
+      id: id ?? _nextId('rel'),
+      sourceId: sourceId,
+      targetId: targetId,
+      label: label,
+    );
     mutate('addRelationship', (d) => d.relationships.add(rel.copy()), elementId: rel.id);
     return rel;
+  }
+
+  bool updateRelationship(String id, {String? label}) {
+    final doc = getDoc();
+    if (doc == null || !doc.relationships.any((r) => r.id == id)) return false;
+    mutate('updateRelationship', (d) {
+      final rel = d.relationships.where((r) => r.id == id).firstOrNull;
+      if (rel != null && label != null) rel.label = label;
+    }, elementId: id);
+    return true;
+  }
+
+  bool deleteRelationship(String id) {
+    final doc = getDoc();
+    if (doc == null || !doc.relationships.any((r) => r.id == id)) return false;
+    mutate('deleteRelationship', (d) {
+      d.relationships.removeWhere((r) => r.id == id);
+    }, elementId: id);
+    return true;
   }
 }
 

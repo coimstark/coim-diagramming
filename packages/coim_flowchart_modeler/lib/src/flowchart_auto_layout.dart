@@ -43,5 +43,26 @@ final class FlowchartAutoLayout {
           ..y = lr ? (64.0 + i * 116.0) : (64.0 + l * 124.0);
       }
     }
+    const pad = 28.0;
+    const header = 32.0;
+    for (final g in doc.groups) {
+      final members = doc.nodes.where((n) => n.groupId == g.id).toList();
+      if (members.isEmpty) continue;
+      var minX = members.first.x;
+      var minY = members.first.y;
+      var maxX = members.first.x + members.first.width;
+      var maxY = members.first.y + members.first.height;
+      for (final n in members.skip(1)) {
+        minX = math.min(minX, n.x);
+        minY = math.min(minY, n.y);
+        maxX = math.max(maxX, n.x + n.width);
+        maxY = math.max(maxY, n.y + n.height);
+      }
+      g
+        ..x = minX - pad
+        ..y = minY - header
+        ..width = (maxX - minX) + pad * 2
+        ..height = (maxY - minY) + header + pad;
+    }
   }
 }

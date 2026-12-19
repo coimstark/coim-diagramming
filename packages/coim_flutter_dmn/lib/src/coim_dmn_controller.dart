@@ -51,8 +51,11 @@ class CoimDmnController extends ChangeNotifier {
       scene: scene,
       viewport: viewport,
       readOnly: readOnly,
+      enableClipboardShortcuts: false,
       canResizePredicate: modeler.dmnRules.canResize,
       canMovePredicate: modeler.dmnRules.canMove,
+      canConnectPredicate: (src, tgt) =>
+          modeler.dmnRules.allowedRequirementKind(src.id, tgt.id) != null,
     );
 
     _subs.add(
@@ -65,7 +68,7 @@ class CoimDmnController extends ChangeNotifier {
             isRedo: trigger == 'redo',
           ),
         );
-        notifyListeners();
+        _notify();
         return null;
       }),
     );
@@ -73,7 +76,7 @@ class CoimDmnController extends ChangeNotifier {
       modeler.eventBus.onMany(
         const <String>['selection.changed', 'import.done'],
         (_) {
-          if (!_disposed) notifyListeners();
+          _notify();
           return null;
         },
       ),
@@ -84,7 +87,7 @@ class CoimDmnController extends ChangeNotifier {
   bool _readOnly;
   bool _disposed = false;
   DmnActiveView _activeView = DmnActiveView.drd;
-  String? _activeDecisionId;
+  String? _activeLogicOwnerId;
   DmnEvaluationResult? _lastEvaluation;
   final Set<String> _badgeIds = <String>{};
   final List<void Function()> _subs = <void Function()>[];
@@ -112,56 +115,71 @@ class CoimDmnController extends ChangeNotifier {
   DiagramElement? get primarySelection =>
       selectedElements.isEmpty ? null : selectedElements.first;
   DmnActiveView get activeView => _activeView;
-  String? get activeDecisionId => _activeDecisionId;
-  DmnDecision? get activeDecision => _activeDecisionId == null
+  String? get activeLogicOwnerId => _activeLogicOwnerId;
+  String? get activeDecisionId => activeDecision?.id;
+  DmnDecision? get activeDecision => _activeLogicOwnerId == null
       ? null
-      : modeler.definitions?.decisionById(_activeDecisionId!);
+      : modeler.definitions?.decisionById(_activeLogicOwnerId!);
+  DmnBusinessKnowledgeModel? get activeBkm => _activeLogicOwnerId == null
+      ? null
+      : modeler.definitions?.bkmById(_activeLogicOwnerId!);
+  bool get hasActiveLogic => activeDecision != null || activeBkm != null;
   DmnEvaluationResult? get lastEvaluation => _lastEvaluation;
 
   bool get readOnly => _readOnly;
-  set readOnly(bool value) {
+  set readOnly(bool value) => setReadOnly(value);
+
+  void setReadOnly(bool value, {bool notify = true}) {
     if (_readOnly == value) return;
     _readOnly = value;
     interaction.readOnly = value;
-    notifyListeners();
+    if (notify) _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
   }
 
   void createBlankDiagram({String name = 'Decision Model'}) {
     clearEvaluationHighlights();
-    _activeDecisionId = null;
+    clearAllBadges();
+    _activeLogicOwnerId = null;
     _activeView = DmnActiveView.drd;
     modeler.createBlankDiagram(name: name);
     viewport.zoomToFit();
-    notifyListeners();
+    _notify();
   }
 
   DmnDefinitions importXml(String xml) {
     clearEvaluationHighlights();
-    _activeDecisionId = null;
+    clearAllBadges();
+    _activeLogicOwnerId = null;
     _activeView = DmnActiveView.drd;
     final defs = modeler.importXml(xml);
     viewport.zoomToFit();
-    notifyListeners();
+    _notify();
     return defs;
   }
 
   DmnDefinitions importJson(String json) {
     clearEvaluationHighlights();
-    _activeDecisionId = null;
+    clearAllBadges();
+    _activeLogicOwnerId = null;
     _activeView = DmnActiveView.drd;
     final defs = modeler.importJson(json);
     viewport.zoomToFit();
-    notifyListeners();
+    _notify();
     return defs;
   }
 
   DmnDefinitions importBytes(Uint8List bytes) {
     clearEvaluationHighlights();
-    _activeDecisionId = null;
+    clearAllBadges();
+    _activeLogicOwnerId = null;
     _activeView = DmnActiveView.drd;
     final defs = modeler.importBytes(bytes);
     viewport.zoomToFit();
-    notifyListeners();
+    _notify();
     return defs;
   }
 
@@ -172,23 +190,33 @@ class CoimDmnController extends ChangeNotifier {
 
   void importDefinitions(DmnDefinitions defs) {
     clearEvaluationHighlights();
-    _activeDecisionId = null;
+    clearAllBadges();
+    _activeLogicOwnerId = null;
     _activeView = DmnActiveView.drd;
     modeler.importDefinitions(defs);
     viewport.zoomToFit();
-    notifyListeners();
+    _notify();
   }
 
   void openDecision(String decisionId) {
     if (modeler.definitions?.decisionById(decisionId) == null) return;
-    _activeDecisionId = decisionId;
+    openLogic(decisionId);
+  }
+
+  /// Opens either a [DmnDecision] or a [DmnBusinessKnowledgeModel] inside the
+  /// logic editor.
+  void openLogic(String id) {
+    final defs = modeler.definitions;
+    if (defs == null) return;
+    if (defs.decisionById(id) == null && defs.bkmById(id) == null) return;
+    _activeLogicOwnerId = id;
     _activeView = DmnActiveView.decisionLogic;
-    notifyListeners();
+    _notify();
   }
 
   void showDrd() {
     _activeView = DmnActiveView.drd;
-    notifyListeners();
+    _notify();
   }
 
   DmnEvaluationResult evaluate(Map<String, Object?> inputs) {
@@ -212,7 +240,7 @@ class CoimDmnController extends ChangeNotifier {
             : const Color(0xFF16A34A),
       );
     }
-    notifyListeners();
+    _notify();
     return res;
   }
 
@@ -225,10 +253,7 @@ class CoimDmnController extends ChangeNotifier {
         modeler.canvas.removeMarker(d.id, 'error');
       }
     }
-    for (final id in List<String>.of(_badgeIds)) {
-      overlays.remove(id);
-    }
-    _badgeIds.clear();
+    clearAllBadges();
   }
 
   void setBadge(String elementId, String label, {Color? backgroundColor}) {
@@ -257,6 +282,21 @@ class CoimDmnController extends ChangeNotifier {
     );
   }
 
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) {
+      overlays.remove(id);
+    }
+  }
+
+  void clearAllBadges() {
+    if (_badgeIds.isEmpty) return;
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
+  }
+
   void selectElement(String id) {
     final el = modeler.elementRegistry.get(id);
     if (el != null) modeler.selection.select(el);
@@ -272,6 +312,10 @@ class CoimDmnController extends ChangeNotifier {
     viewport.scrollToElement(el);
   }
 
+  void zoomIn() => viewport.zoomByFactor(1.2);
+  void zoomOut() => viewport.zoomByFactor(1 / 1.2);
+  void zoomToFit({double padding = 40}) => viewport.zoomToFit(padding: padding);
+
   void runAutoLayout() {
     modeler.dmnModeling.runAutoLayout();
     viewport.zoomToFit();
@@ -283,6 +327,7 @@ class CoimDmnController extends ChangeNotifier {
   void redo() => modeler.redo();
 
   void updateTheme(DmnThemeData next, {bool notify = true}) {
+    if (theme == next) return;
     theme = next;
     final idx = rendererRegistry.renderers.indexWhere(
       (r) => identical(r, _defaultRenderer),
@@ -293,7 +338,7 @@ class CoimDmnController extends ChangeNotifier {
     }
     scene.renderCache.clear();
     scene.sceneRevision.value++;
-    if (notify) notifyListeners();
+    if (notify) _notify();
   }
 
   String exportXml({bool pretty = true}) => modeler.exportXml(pretty: pretty);

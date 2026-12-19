@@ -22,14 +22,20 @@ class DiagramCanvasWidget extends StatefulWidget {
     this.theme,
     this.readOnly = false,
     this.enableSemantics = true,
+    this.enableClipboardShortcuts = true,
     this.focusNode,
     this.labelResolver,
     this.directEditInitialText,
     this.onCommitDirectEdit,
     this.onElementTap,
+    this.onElementTapWithPosition,
     this.onElementDoubleTap,
     this.onElementContextMenu,
     this.onRequestSearch,
+    this.onDeleteElements,
+    this.onConnectElements,
+    this.canConnectPredicate,
+    this.onCustomKeyEvent,
     this.canResizePredicate,
     this.canMovePredicate,
     this.foregroundPainter,
@@ -45,16 +51,25 @@ class DiagramCanvasWidget extends StatefulWidget {
   final DiagramThemeData? theme;
   final bool readOnly;
   final bool enableSemantics;
+  final bool enableClipboardShortcuts;
   final FocusNode? focusNode;
   final DiagramSemanticsLabelResolver? labelResolver;
   final String Function(DiagramElement element)? directEditInitialText;
   final void Function(DiagramElement element, String nextValue)?
   onCommitDirectEdit;
   final void Function(DiagramElement element)? onElementTap;
+  final void Function(DiagramElement element, Offset diagramPosition)?
+  onElementTapWithPosition;
   final void Function(DiagramElement element)? onElementDoubleTap;
   final void Function(DiagramElement element, Offset screenPosition)?
   onElementContextMenu;
   final VoidCallback? onRequestSearch;
+  final void Function(List<DiagramElement> elements)? onDeleteElements;
+  final void Function(DiagramElement source, DiagramElement target)?
+  onConnectElements;
+  final bool Function(DiagramElement source, DiagramElement target)?
+  canConnectPredicate;
+  final KeyEventResult Function(KeyEvent event)? onCustomKeyEvent;
   final bool Function(DiagramShape shape)? canResizePredicate;
   final bool Function(DiagramElement element)? canMovePredicate;
   final CustomPainter? foregroundPainter;
@@ -123,12 +138,22 @@ class _DiagramCanvasWidgetState extends State<DiagramCanvasWidget> {
 
   void _bindCallbacks() {
     _interaction.readOnly = widget.readOnly;
+    _interaction.enableClipboardShortcuts = widget.enableClipboardShortcuts;
     _interaction.onElementTap = widget.onElementTap;
+    _interaction.onElementTapWithPosition = widget.onElementTapWithPosition;
     _interaction.onElementDoubleTap = widget.onElementDoubleTap;
     _interaction.onElementContextMenu = widget.onElementContextMenu;
     _interaction.onRequestSearch = widget.onRequestSearch;
-    _interaction.canResizePredicate = widget.canResizePredicate;
-    _interaction.canMovePredicate = widget.canMovePredicate;
+    _interaction.onDeleteElements = widget.onDeleteElements;
+    _interaction.onConnectElements = widget.onConnectElements;
+    _interaction.canConnectPredicate = widget.canConnectPredicate;
+    _interaction.onCustomKeyEvent = widget.onCustomKeyEvent;
+    if (_ownsInteraction || widget.canResizePredicate != null) {
+      _interaction.canResizePredicate = widget.canResizePredicate;
+    }
+    if (_ownsInteraction || widget.canMovePredicate != null) {
+      _interaction.canMovePredicate = widget.canMovePredicate;
+    }
     _interaction.onRequestDirectEdit = (el) {
       if (widget.readOnly || widget.onCommitDirectEdit == null) return;
       setState(() => _directEditingTarget = el);
@@ -231,7 +256,9 @@ class _DiagramCanvasWidgetState extends State<DiagramCanvasWidget> {
                             viewport: _viewport,
                             theme: theme,
                             readOnly: widget.readOnly,
-                            canResizePredicate: widget.canResizePredicate,
+                            canResizePredicate:
+                                widget.canResizePredicate ??
+                                _interaction.canResizePredicate,
                           ),
                         ),
                         if (widget.foregroundPainter != null)

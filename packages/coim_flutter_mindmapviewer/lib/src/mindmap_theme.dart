@@ -1,7 +1,9 @@
 import 'package:coim_diagram_flutter_viewer/coim_diagram_flutter_viewer.dart';
+import 'package:flutter/foundation.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+@immutable
 final class MindMapThemeData {
   const MindMapThemeData({
     required this.diagramTheme,
@@ -20,6 +22,44 @@ final class MindMapThemeData {
   final List<Color> palette;
 
   Color branchColor(int index) => palette[index.abs() % palette.length];
+
+  MindMapThemeData copyWith({
+    DiagramThemeData? diagramTheme,
+    Color? rootFill,
+    Color? rootTextColor,
+    Color? topicFill,
+    Color? textColor,
+    List<Color>? palette,
+  }) => MindMapThemeData(
+    diagramTheme: diagramTheme ?? this.diagramTheme,
+    rootFill: rootFill ?? this.rootFill,
+    rootTextColor: rootTextColor ?? this.rootTextColor,
+    topicFill: topicFill ?? this.topicFill,
+    textColor: textColor ?? this.textColor,
+    palette: palette ?? this.palette,
+  );
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is MindMapThemeData &&
+        other.diagramTheme == diagramTheme &&
+        other.rootFill == rootFill &&
+        other.rootTextColor == rootTextColor &&
+        other.topicFill == topicFill &&
+        other.textColor == textColor &&
+        listEquals(other.palette, palette);
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    diagramTheme,
+    rootFill,
+    rootTextColor,
+    topicFill,
+    textColor,
+    Object.hashAll(palette),
+  );
 
   factory MindMapThemeData.light() => MindMapThemeData(
     diagramTheme: DiagramThemeData.light(),

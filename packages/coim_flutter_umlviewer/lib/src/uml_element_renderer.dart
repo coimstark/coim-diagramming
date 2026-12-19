@@ -214,17 +214,22 @@ final class UmlElementRenderer extends DiagramElementRenderer {
         canvas.drawRect(r, stroke);
         _text(canvas, el.name, Rect.fromLTWH(r.left + 8, r.top + 6, 110, r.height - 12), bold: true, fontSize: 11);
         final chart = Rect.fromLTWH(r.left + 124, r.top + 18, r.width - 140, r.height - 42);
-        // Time ruler ticks.
+        // Time ruler ticks scaled to actual interval range.
+        final intervals = el.timingIntervals;
+        final maxT = intervals.isNotEmpty
+            ? intervals.map((i) => i.endTick).reduce(math.max).clamp(1.0, 1e6)
+            : 5.0;
+        final tickCount = 5;
         canvas.drawLine(chart.bottomLeft, chart.bottomRight, stroke);
-        for (var i = 0; i <= 5; i++) {
-          final x = chart.left + chart.width * (i / 5);
+        for (var i = 0; i <= tickCount; i++) {
+          final x = chart.left + chart.width * (i / tickCount);
+          final val = maxT * (i / tickCount);
+          final lbl = val == val.roundToDouble() ? '${val.round()}t' : '${val.toStringAsFixed(1)}t';
           canvas.drawLine(Offset(x, chart.bottom), Offset(x, chart.bottom + 5), stroke);
-          _text(canvas, '${i}t', Rect.fromLTWH(x - 14, chart.bottom + 6, 28, 14), fontSize: 9);
+          _text(canvas, lbl, Rect.fromLTWH(x - 16, chart.bottom + 6, 32, 14), fontSize: 9);
         }
         // Stepped state waveform.
-        final intervals = el.timingIntervals;
         if (intervals.isNotEmpty) {
-          final maxT = intervals.map((i) => i.endTick).reduce(math.max).clamp(1.0, 1e6);
           final states = intervals.map((i) => i.stateName).toSet().toList();
           final wave = Path();
           for (var i = 0; i < intervals.length; i++) {
@@ -268,6 +273,7 @@ final class UmlElementRenderer extends DiagramElementRenderer {
       UmlRelationshipKind.realization,
       UmlRelationshipKind.include,
       UmlRelationshipKind.extend,
+      UmlRelationshipKind.asyncMessage,
       UmlRelationshipKind.replyMessage,
       UmlRelationshipKind.packageImport,
       UmlRelationshipKind.packageMerge,
@@ -279,9 +285,9 @@ final class UmlElementRenderer extends DiagramElementRenderer {
       path.lineTo(p.x, p.y);
     }
     final paint = Paint()
-      ..color = umlTheme.strokeColor
+      ..color = context.isSelected ? umlTheme.accentColor : umlTheme.strokeColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
+      ..strokeWidth = context.isSelected ? 2.0 : 1.4;
     if (dashed) {
       for (final m in path.computeMetrics()) {
         var d = 0.0;
@@ -292,6 +298,26 @@ final class UmlElementRenderer extends DiagramElementRenderer {
       }
     } else {
       canvas.drawPath(path, paint);
+    }
+
+    // Source end diamond for aggregation (hollow) and composition (filled).
+    final p0 = Offset(wps.first.x, wps.first.y);
+    final p1 = Offset(wps[1].x, wps[1].y);
+    final srcAngle = math.atan2(p1.dy - p0.dy, p1.dx - p0.dx);
+    if (kind == UmlRelationshipKind.aggregation || kind == UmlRelationshipKind.composition) {
+      const len = 9.0;
+      const spread = 0.45;
+      final diamond = Path()
+        ..moveTo(p0.dx, p0.dy)
+        ..lineTo(p0.dx + len * math.cos(srcAngle - spread), p0.dy + len * math.sin(srcAngle - spread))
+        ..lineTo(p0.dx + (len * 1.8) * math.cos(srcAngle), p0.dy + (len * 1.8) * math.sin(srcAngle))
+        ..lineTo(p0.dx + len * math.cos(srcAngle + spread), p0.dy + len * math.sin(srcAngle + spread))
+        ..close();
+      canvas.drawPath(
+        diamond,
+        Paint()..color = kind == UmlRelationshipKind.composition ? paint.color : umlTheme.classifierFill,
+      );
+      canvas.drawPath(diamond, paint);
     }
 
     final a = Offset(wps[wps.length - 2].x, wps[wps.length - 2].y);
@@ -305,7 +331,22 @@ final class UmlElementRenderer extends DiagramElementRenderer {
         ..close();
       canvas.drawPath(tri, Paint()..color = umlTheme.classifierFill);
       canvas.drawPath(tri, paint);
-    } else if (kind != UmlRelationshipKind.association && kind != UmlRelationshipKind.link) {
+    } else if (kind == UmlRelationshipKind.syncMessage) {
+      final tri = Path()
+        ..moveTo(b.dx, b.dy)
+        ..lineTo(b.dx - 10 * math.cos(angle - 0.42), b.dy - 10 * math.sin(angle - 0.42))
+        ..lineTo(b.dx - 10 * math.cos(angle + 0.42), b.dy - 10 * math.sin(angle + 0.42))
+        ..close();
+      canvas.drawPath(tri, Paint()..color = paint.color);
+    } else if (kind == UmlRelationshipKind.destroyMessage) {
+      canvas.drawLine(b + const Offset(-7, -7), b + const Offset(7, 7), paint);
+      canvas.drawLine(b + const Offset(-7, 7), b + const Offset(7, -7), paint);
+    } else if (kind != UmlRelationshipKind.association &&
+        kind != UmlRelationshipKind.link &&
+        kind != UmlRelationshipKind.aggregation &&
+        kind != UmlRelationshipKind.composition &&
+        kind != UmlRelationshipKind.communicationPath &&
+        kind != UmlRelationshipKind.noteLink) {
       final head = Path()
         ..moveTo(b.dx - 9 * math.cos(angle - 0.45), b.dy - 9 * math.sin(angle - 0.45))
         ..lineTo(b.dx, b.dy)
@@ -313,10 +354,55 @@ final class UmlElementRenderer extends DiagramElementRenderer {
       canvas.drawPath(head, paint);
     }
 
-    final label = (connection.metadata['name'] as String?) ?? '';
+    final label = (connection.metadata['name'] as String?) ??
+        (rel is UmlRelationship ? rel.displayLabel() : '');
     if (label.isNotEmpty) {
-      final mid = Offset((wps.first.x + wps.last.x) / 2, (wps.first.y + wps.last.y) / 2 - 12);
-      _text(canvas, label, Rect.fromCenter(center: mid, width: 120, height: 18), fontSize: 10);
+      final midIdx = wps.length ~/ 2;
+      final mid = Offset(
+        (wps[midIdx - 1].x + wps[midIdx].x) / 2,
+        (wps[midIdx - 1].y + wps[midIdx].y) / 2 - 12,
+      );
+      _text(canvas, label, Rect.fromCenter(center: mid, width: 140, height: 18), fontSize: 10);
+    }
+
+    if (rel is UmlRelationship) {
+      final snx = -math.sin(srcAngle);
+      final sny = math.cos(srcAngle);
+      final sMult = rel.sourceMultiplicity;
+      if (sMult != null && sMult.isNotEmpty) {
+        final pos = Offset(
+          p0.dx + 20 * math.cos(srcAngle) + snx * 13,
+          p0.dy + 20 * math.sin(srcAngle) + sny * 13,
+        );
+        _text(canvas, sMult, Rect.fromCenter(center: pos, width: 56, height: 16), fontSize: 9.5);
+      }
+      final sRole = rel.sourceRole;
+      if (sRole != null && sRole.isNotEmpty) {
+        final pos = Offset(
+          p0.dx + 28 * math.cos(srcAngle) - snx * 13,
+          p0.dy + 28 * math.sin(srcAngle) - sny * 13,
+        );
+        _text(canvas, sRole, Rect.fromCenter(center: pos, width: 90, height: 16), fontSize: 9.5);
+      }
+
+      final tnx = -math.sin(angle);
+      final tny = math.cos(angle);
+      final tMult = rel.targetMultiplicity;
+      if (tMult != null && tMult.isNotEmpty) {
+        final pos = Offset(
+          b.dx - 20 * math.cos(angle) + tnx * 13,
+          b.dy - 20 * math.sin(angle) + tny * 13,
+        );
+        _text(canvas, tMult, Rect.fromCenter(center: pos, width: 56, height: 16), fontSize: 9.5);
+      }
+      final tRole = rel.targetRole;
+      if (tRole != null && tRole.isNotEmpty) {
+        final pos = Offset(
+          b.dx - 28 * math.cos(angle) - tnx * 13,
+          b.dy - 28 * math.sin(angle) - tny * 13,
+        );
+        _text(canvas, tRole, Rect.fromCenter(center: pos, width: 90, height: 16), fontSize: 9.5);
+      }
     }
   }
 

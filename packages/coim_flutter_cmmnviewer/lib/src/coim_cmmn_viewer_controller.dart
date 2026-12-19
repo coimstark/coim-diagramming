@@ -66,23 +66,26 @@ class CoimCmmnViewerController extends ChangeNotifier {
       Map<String, CmmnLifecycleState>.unmodifiable(_lifecycleStates);
 
   CmmnDefinitions importXml(String xml) {
+    clearLifecycleStates();
     final defs = viewer.importXml(xml);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return defs;
   }
 
   CmmnDefinitions importJson(String json) {
+    clearLifecycleStates();
     final defs = viewer.importJson(json);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return defs;
   }
 
   CmmnDefinitions importBytes(Uint8List bytes) {
+    clearLifecycleStates();
     final defs = viewer.importBytes(bytes);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return defs;
   }
 
@@ -90,20 +93,24 @@ class CoimCmmnViewerController extends ChangeNotifier {
       importBytes(await file.readAsBytes());
 
   void importDefinitions(CmmnDefinitions definitions) {
+    clearLifecycleStates();
     viewer.importDefinitions(definitions);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
+  }
+
+  void clearLifecycleStates() {
+    for (final prev in _lifecycleStates.entries) {
+      viewer.canvas.removeMarker(prev.key, prev.value.name);
+    }
+    _lifecycleStates.clear();
+    clearAllBadges();
   }
 
   /// Applies external application-driven lifecycle states to plan items.
   void applyCaseLifecycleState(Map<String, CmmnLifecycleState> states) {
-    for (final prev in _lifecycleStates.entries) {
-      viewer.canvas.removeMarker(prev.key, prev.value.name);
-      removeBadge(prev.key);
-    }
-    _lifecycleStates
-      ..clear()
-      ..addAll(states);
+    clearLifecycleStates();
+    _lifecycleStates.addAll(states);
     for (final e in states.entries) {
       viewer.canvas.addMarker(e.key, e.value.name);
       final color = switch (e.value) {
@@ -117,7 +124,7 @@ class CoimCmmnViewerController extends ChangeNotifier {
       };
       setBadge(e.key, e.value.name, backgroundColor: color);
     }
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   void setBadge(String elementId, String label, {Color? backgroundColor}) {
@@ -185,6 +192,24 @@ class CoimCmmnViewerController extends ChangeNotifier {
   Future<Uint8List> exportPng({double pixelRatio = 2.0}) =>
       const CmmnPngExporter().exportScene(viewer.diagramScene, theme: theme, pixelRatio: pixelRatio);
 
+  void replaceCustomRenderers(
+    List<DiagramElementRenderer> previous,
+    List<DiagramElementRenderer> next,
+  ) {
+    for (final r in previous) {
+      if (!identical(r, _defaultRenderer)) {
+        rendererRegistry.unregister(r);
+      }
+    }
+    for (final r in next) {
+      if (!identical(r, _defaultRenderer)) {
+        rendererRegistry.register(r);
+      }
+    }
+    scene.renderCache.clear();
+    scene.sceneRevision.value++;
+  }
+
   void updateTheme(CmmnThemeData next) {
     theme = next;
     final idx = rendererRegistry.renderers.indexWhere((r) => identical(r, _defaultRenderer));
@@ -192,7 +217,7 @@ class CoimCmmnViewerController extends ChangeNotifier {
     if (idx >= 0) rendererRegistry.replace(_defaultRenderer, atIndex: idx);
     scene.renderCache.clear();
     scene.sceneRevision.value++;
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   @override

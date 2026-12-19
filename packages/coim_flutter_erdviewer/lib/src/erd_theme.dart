@@ -86,4 +86,92 @@ class ErdThemeData {
   final Color noteFill;
   final Color noteBorder;
   final Color noteTextColor;
+
+  ErdThemeData copyWith({
+    DiagramThemeData? diagramTheme,
+    Color? cardFill,
+    Color? cardBorder,
+    Color? headerFill,
+    Color? headerTextColor,
+    Color? rowDividerColor,
+    Color? columnTextColor,
+    Color? typeTextColor,
+    Color? pkBadgeColor,
+    Color? fkBadgeColor,
+    Color? ukBadgeColor,
+    Color? relationshipColor,
+    Color? selectedColumnFill,
+    Color? groupFill,
+    Color? groupBorder,
+    Color? noteFill,
+    Color? noteBorder,
+    Color? noteTextColor,
+  }) {
+    return ErdThemeData(
+      diagramTheme: diagramTheme ?? this.diagramTheme,
+      cardFill: cardFill ?? this.cardFill,
+      cardBorder: cardBorder ?? this.cardBorder,
+      headerFill: headerFill ?? this.headerFill,
+      headerTextColor: headerTextColor ?? this.headerTextColor,
+      rowDividerColor: rowDividerColor ?? this.rowDividerColor,
+      columnTextColor: columnTextColor ?? this.columnTextColor,
+      typeTextColor: typeTextColor ?? this.typeTextColor,
+      pkBadgeColor: pkBadgeColor ?? this.pkBadgeColor,
+      fkBadgeColor: fkBadgeColor ?? this.fkBadgeColor,
+      ukBadgeColor: ukBadgeColor ?? this.ukBadgeColor,
+      relationshipColor: relationshipColor ?? this.relationshipColor,
+      selectedColumnFill: selectedColumnFill ?? this.selectedColumnFill,
+      groupFill: groupFill ?? this.groupFill,
+      groupBorder: groupBorder ?? this.groupBorder,
+      noteFill: noteFill ?? this.noteFill,
+      noteBorder: noteBorder ?? this.noteBorder,
+      noteTextColor: noteTextColor ?? this.noteTextColor,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ErdThemeData &&
+        diagramTheme == other.diagramTheme &&
+        cardFill == other.cardFill &&
+        cardBorder == other.cardBorder &&
+        headerFill == other.headerFill &&
+        headerTextColor == other.headerTextColor &&
+        rowDividerColor == other.rowDividerColor &&
+        columnTextColor == other.columnTextColor &&
+        typeTextColor == other.typeTextColor &&
+        pkBadgeColor == other.pkBadgeColor &&
+        fkBadgeColor == other.fkBadgeColor &&
+        ukBadgeColor == other.ukBadgeColor &&
+        relationshipColor == other.relationshipColor &&
+        selectedColumnFill == other.selectedColumnFill &&
+        groupFill == other.groupFill &&
+        groupBorder == other.groupBorder &&
+        noteFill == other.noteFill &&
+        noteBorder == other.noteBorder &&
+        noteTextColor == other.noteTextColor;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    diagramTheme,
+    cardFill,
+    cardBorder,
+    headerFill,
+    headerTextColor,
+    rowDividerColor,
+    columnTextColor,
+    typeTextColor,
+    pkBadgeColor,
+    fkBadgeColor,
+    ukBadgeColor,
+    relationshipColor,
+    selectedColumnFill,
+    groupFill,
+    groupBorder,
+    noteFill,
+    noteBorder,
+    noteTextColor,
+  );
 }

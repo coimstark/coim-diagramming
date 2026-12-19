@@ -1,8 +1,37 @@
 # Release, Upstream Maintenance & Contribution Guide
 
-## Versioned Release Manifest & Publication Topological Order (`pub.dev`)
+## Resumable 49-Package Publication Plan (`pub.dev`)
 
-The authoritative release manifest lives at [`tools/release/release_manifest.json`](../tools/release/release_manifest.json) (brand: **Coim**, version: **`0.1.0`**, Dart **`^3.14.0`**, Flutter **`>=3.38.0`**, **19** packages across **4** acyclic tiers). Do **not** publish externally without explicit owner authorization.
+Two authoritative manifests govern publication without losing historical `0.1.0` provenance:
+
+- [`tools/release/release_manifest.json`](../tools/release/release_manifest.json): immutable initial **19-package `0.1.0`** wave (12 live pending transfer to `coim.uk`, 7 queued for snapshot commit **`22d1d50`**).
+- [`tools/release/ecosystem_manifest.json`](../tools/release/ecosystem_manifest.json): full **49-package** 8-domain catalog (`44 @ 0.1.0`, `5 @ 0.1.1`) organized into 4 dependency-ordered `publicationWaves` honoring `pub.dev`'s 12 new-packages/day rate limit.
+
+[`tools/release/publication_ledger.json`](../tools/release/publication_ledger.json) records immutable archive SHA-256 hashes and preserves earlier version entries when `0.1.1` versions are published. Do **not** publish externally without explicit owner authorization.
+
+### Resumable Commands
+
+```bash
+# Wave 1: Finish the remaining 7 queued 0.1.0 packages from exact snapshot 22d1d50
+python3 tools/release/publish_all.py --snapshot-ref 22d1d50 --dry-run-plan
+# python3 tools/release/publish_all.py --snapshot-ref 22d1d50 --execute
+# Then transfer all 19 live packages to verified publisher `coim.uk` via pub.dev admin UI.
+
+# Wave 2: 5 existing 0.1.1 bumps (incl. coim_feel 0.1.1 BEFORE DMN modeler/SDK) + 12 new pkgs
+python3 tools/release/publish_all.py --manifest tools/release/ecosystem_manifest.json --wave 2 --dry-run-plan
+
+# Wave 3: Next 12 new domain packages
+python3 tools/release/publish_all.py --manifest tools/release/ecosystem_manifest.json --wave 3 --dry-run-plan
+
+# Wave 4: Final 6 new domain packages
+python3 tools/release/publish_all.py --manifest tools/release/ecosystem_manifest.json --wave 4 --dry-run-plan
+```
+
+## Change-Aware CI (`tools/ci/select_affected_packages.py`)
+
+`.github/workflows/ci.yml` computes the reverse-dependency closure of changed files via `tools/ci/select_affected_packages.py`: isolated single-domain edits only analyze and test that domain's 5 packages, while foundation changes safely fan out to their dependents. Full 49-package checks, native build matrices, differential oracles, and release checks remain manually dispatchable via `workflow_dispatch`.
+
+## Original 19-Package Topological Tiers (`release_manifest.json`)
 
 Publish packages strictly in topological tier order:
 

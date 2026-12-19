@@ -46,7 +46,8 @@ class HeadlessWorkflowViewer {
       _document == null ? const [] : const WorkflowValidator().validate(_document!, catalog);
   String exportJson({bool pretty = true}) =>
       _document == null ? '' : const WorkflowJsonCodec().encode(_document!, pretty: pretty);
-  String exportSvg({bool dark = false}) =>
-      _document == null ? '' : const WorkflowSvgExporter().export(_document!, dark: dark);
+  String exportSvg({bool dark = false}) => _document == null
+      ? ''
+      : const WorkflowSvgExporter().export(_document!, catalog: catalog, dark: dark);
   void dispose() => diagramScene.dispose();
 }

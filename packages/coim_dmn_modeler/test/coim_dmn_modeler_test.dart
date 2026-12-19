@@ -1,3 +1,4 @@
+import 'package:coim_diagram_core/coim_diagram_core.dart';
 import 'package:coim_dmn_modeler/coim_dmn_modeler.dart';
 import 'package:test/test.dart';
 
@@ -102,6 +103,73 @@ void main() {
     final res = m.evaluate({'amount': 4}, targetDecisionId: ctxDec.id);
     expect(res.outputs['scoreCalc'], 45);
     expect(res.traces[ctxDec.id]!.explanation, isNotEmpty);
+    m.dispose();
+  });
+
+  test('DmnModeling supports removeContextEntry, updateNodeDetails, updateBkmLogic, and reroutes requirements on move/resize', () {
+    final m = HeadlessDmnModeler()..createBlankDiagram();
+    final inp = m.dmnModeling.createInputData(id: 'inp_1', name: 'Income', x: 100, y: 300);
+    final dec = m.dmnModeling.createDecision(id: 'dec_1', name: 'Loan', x: 100, y: 100);
+    final bkm = m.dmnModeling.createBkm(id: 'bkm_1', name: 'Rate', x: 340, y: 300);
+    final ks = m.dmnModeling.createKnowledgeSource(id: 'ks_1', name: 'Policy');
+    final ds = m.dmnModeling.createDecisionService(id: 'ds_1', name: 'Service');
+    final ann = m.dmnModeling.createAnnotation(id: 'ann_1', text: 'Note');
+    final req = m.dmnModeling.connect(inp.id, dec.id, id: 'req_1')!;
+
+    // updateNodeDetails across all 6 node types
+    m.dmnModeling.updateNodeDetails(dec.id, name: 'Loan Tier', variableName: 'loanTier', typeRef: 'string', description: 'Main');
+    m.dmnModeling.updateNodeDetails(inp.id, name: 'Annual Income', variableName: 'annualIncome', typeRef: 'number', description: 'Gross');
+    m.dmnModeling.updateNodeDetails(bkm.id, name: 'Tax Rate', variableName: 'taxRate', typeRef: 'number', description: 'Calc');
+    m.dmnModeling.updateNodeDetails(ks.id, name: 'Act', description: 'Law');
+    m.dmnModeling.updateNodeDetails(ds.id, name: 'Loan API', description: 'SVC');
+    m.dmnModeling.updateNodeDetails(ann.id, name: 'Updated Note');
+
+    expect(m.definitions!.decisionById(dec.id)!.variable.typeRef, 'string');
+    expect(m.definitions!.decisionById(dec.id)!.description, 'Main');
+    expect(m.definitions!.inputDataById(inp.id)!.variable.name, 'annualIncome');
+    expect(m.definitions!.bkmById(bkm.id)!.variable.typeRef, 'number');
+    expect(m.definitions!.knowledgeSourceById(ks.id)!.description, 'Law');
+    expect(m.definitions!.decisionServiceById(ds.id)!.description, 'SVC');
+    expect(m.definitions!.annotationById(ann.id)!.text, 'Updated Note');
+
+    // removeContextEntry
+    m.dmnModeling.setContextEntry(dec.id, index: 0, name: 'a', expression: '1');
+    m.dmnModeling.setContextEntry(dec.id, index: 1, name: 'b', expression: '2');
+    m.dmnModeling.removeContextEntry(dec.id, 0);
+    final ctx = m.definitions!.decisionById(dec.id)!.decisionLogic! as DmnContext;
+    expect(ctx.entries, hasLength(1));
+    expect(ctx.entries.single.variable!.name, 'b');
+
+    // updateBkmLogic
+    m.dmnModeling.updateBkmLogic(
+      bkm.id,
+      DmnLiteralExpression(id: 'le_bkm', text: 'base * 1.2'),
+      formalParameters: [DmnInformationItem(name: 'base', typeRef: 'number')],
+    );
+    expect(m.definitions!.bkmById(bkm.id)!.encapsulatedLogic!.formalParameters.single.name, 'base');
+    expect((m.definitions!.bkmById(bkm.id)!.encapsulatedLogic!.body! as DmnLiteralExpression).text, 'base * 1.2');
+
+    // Waypoint rerouting on move & resize & undo
+    final beforeWps = (m.elementRegistry.get(req.id)! as DiagramConnection).waypoints.map((p) => (p.x, p.y)).toList();
+    final decShape = m.elementRegistry.get(dec.id)! as DiagramShape;
+    m.commandStack.execute('elements.move', <String, Object?>{
+      'shapes': <DiagramElement>[decShape],
+      'delta': const DiagramPoint(120, 0),
+    });
+    final movedWps = (m.elementRegistry.get(req.id)! as DiagramConnection).waypoints.map((p) => (p.x, p.y)).toList();
+    expect(movedWps, isNot(equals(beforeWps)));
+    expect(m.definitions!.requirementById(req.id)!.waypoints, isNotEmpty);
+
+    m.commandStack.execute('shape.resize', <String, Object?>{
+      'shape': decShape,
+      'newBounds': const DiagramRect(220, 100, 260, 120),
+    });
+    final resizedWps = (m.elementRegistry.get(req.id)! as DiagramConnection).waypoints.map((p) => (p.x, p.y)).toList();
+    expect(resizedWps, isNot(equals(movedWps)));
+
+    m.undo();
+    final revertedResizeWps = (m.elementRegistry.get(req.id)! as DiagramConnection).waypoints.map((p) => (p.x, p.y)).toList();
+    expect(revertedResizeWps, equals(movedWps));
     m.dispose();
   });
 }

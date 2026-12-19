@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -126,11 +127,31 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
     notifyListeners();
   }
 
+  Future<void> importBytes(
+    Uint8List bytes, {
+    ErdDialect dialect = ErdDialect.postgresql,
+    String documentName = 'Imported Schema',
+    bool autoLayout = true,
+  }) async {
+    final text = utf8.decode(bytes);
+    if (text.trimLeft().startsWith('{')) {
+      importJson(text);
+    } else {
+      importSql(
+        text,
+        dialect: dialect,
+        documentName: documentName,
+        autoLayout: autoLayout,
+      );
+    }
+  }
+
   void createBlankSchema({
     String name = 'New Schema',
     ErdDialect dialect = ErdDialect.postgresql,
   }) {
     _selectedColumnKey = null;
+    clearAllBadges();
     modeler.createBlankSchema(name: name, dialect: dialect);
     _syncRenderer();
     viewport.zoomToFit();
@@ -144,6 +165,7 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
     bool autoLayout = true,
   }) {
     _selectedColumnKey = null;
+    clearAllBadges();
     final res = modeler.importSql(
       sql,
       dialect: dialect,
@@ -158,6 +180,7 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
 
   ErdSchemaDocument importJson(String jsonStr) {
     _selectedColumnKey = null;
+    clearAllBadges();
     final doc = modeler.importJson(jsonStr);
     _syncRenderer();
     viewport.zoomToFit();
@@ -167,6 +190,7 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
 
   void importSchema(ErdSchemaDocument doc) {
     _selectedColumnKey = null;
+    clearAllBadges();
     modeler.importSchema(doc);
     _syncRenderer();
     viewport.zoomToFit();
@@ -225,19 +249,63 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
   }
 
   void deleteSelected() {
-    final el = primarySelection;
-    if (el == null) return;
-    final bo = el.businessObject;
-    if (bo is ErdTable) {
-      modeling.deleteTable(bo.id);
-    } else if (bo is ErdRelationship) {
-      modeling.deleteRelationship(bo.id);
-    } else if (bo is ErdNote) {
-      modeling.deleteNote(bo.id);
-    } else if (bo is ErdGroup) {
-      modeling.deleteGroup(bo.id);
+    final selected = List<DiagramElement>.of(selectedElements);
+    if (selected.isEmpty) return;
+    for (final el in selected) {
+      final bo = el.businessObject;
+      if (bo is ErdTable) {
+        modeling.deleteTable(bo.id);
+      } else if (bo is ErdRelationship) {
+        modeling.deleteRelationship(bo.id);
+      } else if (bo is ErdNote) {
+        modeling.deleteNote(bo.id);
+      } else if (bo is ErdGroup) {
+        modeling.deleteGroup(bo.id);
+      }
     }
     _selectedColumnKey = null;
+  }
+
+  void selectTable(String tableId) {
+    final el = modeler.elementRegistry.get(tableId);
+    if (el != null) {
+      _selectedColumnKey = null;
+      modeler.selection.select(el);
+      _syncRenderer();
+      notifyListeners();
+    }
+  }
+
+  void clearSelection() {
+    _selectedColumnKey = null;
+    modeler.selection.clear();
+    _syncRenderer();
+    notifyListeners();
+  }
+
+  void highlightRelatedTables(String tableId) {
+    final doc = modeler.document;
+    if (doc == null) return;
+    for (final t in doc.tables) {
+      modeler.canvas.removeMarker(t.id, 'active');
+    }
+    modeler.canvas.addMarker(tableId, 'active');
+    for (final rel in doc.relationships) {
+      if (rel.sourceTableId == tableId) {
+        modeler.canvas.addMarker(rel.targetTableId, 'active');
+      } else if (rel.targetTableId == tableId) {
+        modeler.canvas.addMarker(rel.sourceTableId, 'active');
+      }
+    }
+    notifyListeners();
+  }
+
+  void zoomIn([double factor = 1.25]) => viewport.zoomByFactor(factor);
+  void zoomOut([double factor = 1.25]) => viewport.zoomByFactor(1 / factor);
+  void zoomToFit() => viewport.zoomToFit();
+  void centerOnTable(String tableId) {
+    final el = modeler.elementRegistry.get(tableId);
+    if (el != null) viewport.scrollToElement(el);
   }
 
   @override

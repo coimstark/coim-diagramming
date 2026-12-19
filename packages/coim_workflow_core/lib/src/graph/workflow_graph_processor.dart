@@ -54,9 +54,64 @@ final class WorkflowGraphProcessor {
   }
 
   bool hasDisallowedCycle(WorkflowDocument doc, WorkflowNodeCatalog catalog) {
-    final order = topologicalOrder(doc);
-    if (order.length == doc.nodes.length) return false;
-    final inCycle = doc.nodes.where((n) => !order.contains(n.id));
-    return !inCycle.any((n) => catalog.get(n.definitionId)?.allowLoopBack ?? false);
+    if (doc.allowLoops) return false;
+    final adj = <String, List<String>>{for (final n in doc.nodes) n.id: <String>[]};
+    for (final e in doc.edges) {
+      if (adj.containsKey(e.sourceNodeId) && adj.containsKey(e.targetNodeId)) {
+        adj[e.sourceNodeId]!.add(e.targetNodeId);
+      }
+    }
+    var index = 0;
+    final indices = <String, int>{};
+    final lowlink = <String, int>{};
+    final onStack = <String>{};
+    final stack = <String>[];
+    var foundDisallowed = false;
+
+    void strongConnect(String v) {
+      indices[v] = index;
+      lowlink[v] = index;
+      index++;
+      stack.add(v);
+      onStack.add(v);
+
+      for (final w in adj[v] ?? const <String>[]) {
+        if (!indices.containsKey(w)) {
+          strongConnect(w);
+          final lw = lowlink[w]!;
+          if (lw < lowlink[v]!) lowlink[v] = lw;
+        } else if (onStack.contains(w)) {
+          final iw = indices[w]!;
+          if (iw < lowlink[v]!) lowlink[v] = iw;
+        }
+        if (foundDisallowed) return;
+      }
+
+      if (lowlink[v] == indices[v]) {
+        final scc = <String>[];
+        while (true) {
+          final w = stack.removeLast();
+          onStack.remove(w);
+          scc.add(w);
+          if (w == v) break;
+        }
+        final isSelfLoop = scc.length == 1 && (adj[v]?.contains(v) ?? false);
+        if (scc.length > 1 || isSelfLoop) {
+          final hasLoopNode = scc.any((id) {
+            final node = doc.nodeById(id);
+            return node != null && (catalog.get(node.definitionId)?.allowLoopBack ?? false);
+          });
+          if (!hasLoopNode) foundDisallowed = true;
+        }
+      }
+    }
+
+    for (final n in doc.nodes) {
+      if (!indices.containsKey(n.id)) {
+        strongConnect(n.id);
+        if (foundDisallowed) return true;
+      }
+    }
+    return false;
   }
 }

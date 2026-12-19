@@ -53,7 +53,7 @@ class HeadlessFlowchartViewer {
 
   void importDocument(FlowchartDocument doc) {
     _document = doc;
-    const FlowchartSceneBuilder().build(doc, diagramScene);
+    const FlowchartSceneBuilder().build(doc, diagramScene, catalog: catalog);
     eventBus.fire('import.done', {'document': doc});
   }
 
@@ -65,8 +65,13 @@ class HeadlessFlowchartViewer {
 
   String exportMermaid() => _document == null ? '' : const FlowchartMermaidCodec().encode(_document!);
   String exportDot() => _document == null ? '' : const FlowchartDotExporter().export(_document!);
-  String exportSvg({bool dark = false}) =>
-      _document == null ? '' : const FlowchartSvgExporter().export(_document!, dark: dark);
+  String exportSvg({bool dark = false}) => _document == null
+      ? ''
+      : const FlowchartSvgExporter().export(
+          _document!,
+          dark: dark,
+          catalog: catalog,
+        );
 
   void dispose() => diagramScene.dispose();
 }

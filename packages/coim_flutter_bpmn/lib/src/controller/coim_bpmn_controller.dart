@@ -32,11 +32,16 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
     List<BpmnPaletteProvider>? paletteProviders,
     List<BpmnContextPadProvider>? contextPadProviders,
     List<BpmnPropertiesProvider>? propertiesProviders,
+    List<ModdlePackageDescriptor> additionalPackages =
+        const <ModdlePackageDescriptor>[],
     bool readOnly = false,
   }) : theme = theme ?? BpmnThemeData.light(),
        _customLintRules = List<BpmnLintRule>.of(customLintRules),
        _readOnly = readOnly {
-    modeler = HeadlessBpmnModeler(profile: profile);
+    modeler = HeadlessBpmnModeler(
+      profile: profile,
+      additionalPackages: additionalPackages,
+    );
 
     viewport = DiagramViewportController(
       canvas: modeler.canvas,
@@ -214,15 +219,61 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
   Future<BpmnImportResult> importXml(String xml, {String? diagramId}) async =>
       importXmlSync(xml, diagramId: diagramId);
 
+  Future<BpmnImportResult> importBytes(
+    Uint8List bytes, {
+    String? diagramId,
+  }) async => importXmlSync(utf8.decode(bytes), diagramId: diagramId);
+
   Future<BpmnImportResult> importFile(File file, {String? diagramId}) async {
     final bytes = await file.readAsBytes();
     return importXmlSync(utf8.decode(bytes), diagramId: diagramId);
+  }
+
+  BpmnImportResult importDefinitions(
+    BpmnDefinitions definitions, {
+    BpmndiBpmnDiagram? diagram,
+  }) {
+    resetSimulation();
+    clearDiff();
+    clearAllStatuses();
+    clearAllBadges();
+    final res = modeler.importDefinitions(definitions, diagram: diagram);
+    _breadcrumbs.clear();
+    if (modeler.canvas.rootElement != null) {
+      _breadcrumbs.add(modeler.canvas.rootElement!);
+    }
+    viewport.zoomToFit();
+    notifyListeners();
+    return res;
+  }
+
+  List<BpmndiBpmnDiagram> get diagrams =>
+      modeler.definitions?.diagrams ?? const <BpmndiBpmnDiagram>[];
+
+  void openDiagramById(String diagramId) {
+    final defs = modeler.definitions;
+    if (defs == null) return;
+    final target = defs.diagrams.cast<BpmndiBpmnDiagram?>().firstWhere(
+      (d) => d?.id == diagramId,
+      orElse: () => null,
+    );
+    if (target == null) return;
+    importDefinitions(defs, diagram: target);
+  }
+
+  void zoomIn([double factor = 1.25]) => viewport.zoomByFactor(factor);
+  void zoomOut([double factor = 1.25]) => viewport.zoomByFactor(1 / factor);
+  void zoomToFit() => viewport.zoomToFit();
+  void centerOnElement(String elementId) {
+    final el = modeler.elementRegistry.get(elementId);
+    if (el != null) viewport.scrollToElement(el);
   }
 
   BpmnImportResult importXmlSync(String xml, {String? diagramId}) {
     resetSimulation();
     clearDiff();
     clearAllStatuses();
+    clearAllBadges();
     final res = modeler.importXmlSync(xml, diagramId: diagramId);
     _breadcrumbs.clear();
     if (modeler.canvas.rootElement != null) {
@@ -237,6 +288,7 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
     resetSimulation();
     clearDiff();
     clearAllStatuses();
+    clearAllBadges();
     final res = modeler.createDiagram();
     _breadcrumbs.clear();
     if (modeler.canvas.rootElement != null) {
@@ -252,6 +304,7 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
     resetSimulation();
     clearDiff();
     clearAllStatuses();
+    clearAllBadges();
     final res = modeler.createChoreographyDiagram();
     _breadcrumbs.clear();
     if (modeler.canvas.rootElement != null) {
@@ -267,6 +320,7 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
     resetSimulation();
     clearDiff();
     clearAllStatuses();
+    clearAllBadges();
     final res = modeler.createConversationDiagram();
     _breadcrumbs.clear();
     if (modeler.canvas.rootElement != null) {
@@ -1016,11 +1070,19 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
 
   bool canDrillInto(DiagramElement element) {
     if (element is! DiagramShape) return false;
-    if (!isBpmn(element, 'bpmn:SubProcess') || isExpanded(element)) {
+    final drillable =
+        isBpmn(element, 'bpmn:SubProcess') ||
+        isBpmn(element, 'bpmn:SubChoreography');
+    if (!drillable || isExpanded(element)) {
       return false;
     }
     final targetId = getPlaneIdFromShape(element);
     return modeler.canvas.rootElements.any((r) => r.id == targetId);
+  }
+
+  void drillUp() {
+    if (_breadcrumbs.length <= 1) return;
+    drillToRoot(_breadcrumbs[_breadcrumbs.length - 2]);
   }
 
   void drillInto(DiagramShape subProcess) {
@@ -1099,9 +1161,11 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
   void updateTheme(BpmnThemeData nextTheme, {bool notify = true}) {
     if (theme == nextTheme) return;
     theme = nextTheme;
-    rendererRegistry.unregister(_defaultRenderer);
+    final idx = rendererRegistry.renderers.indexWhere(
+      (r) => identical(r, _defaultRenderer),
+    );
     _defaultRenderer = BpmnElementRenderer(bpmnTheme: nextTheme);
-    rendererRegistry.register(_defaultRenderer);
+    rendererRegistry.replace(_defaultRenderer, atIndex: idx);
     scene.renderCache.clear();
     scene.rebuildScene();
     if (notify) {

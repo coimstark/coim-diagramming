@@ -1,14 +1,26 @@
 export const DOC_GROUPS = [
   {
     title: 'Getting Started',
-    slugs: ['installation', 'selecting-packages'],
+    slugs: ['installation', 'selecting-packages', 'application-data-integration'],
   },
   {
-    title: 'Public Flutter SDKs',
-    slugs: ['bpmn-viewer', 'bpmn-sdk', 'erd-viewer', 'erd-sdk'],
+    title: 'Process & Decision',
+    slugs: ['bpmn-viewer', 'bpmn-sdk', 'dmn-sdk', 'cmmn-sdk'],
   },
   {
-    title: 'Headless & Architecture',
+    title: 'Data & Architecture',
+    slugs: ['erd-viewer', 'erd-sdk', 'uml-sdk'],
+  },
+  {
+    title: 'General & Automation',
+    slugs: ['flowchart-sdk', 'mindmap-sdk', 'workflow-sdk'],
+  },
+  {
+    title: 'Standards & Limits',
+    slugs: ['standards-and-interchange'],
+  },
+  {
+    title: 'Architecture & Customization',
     slugs: ['headless-processing', 'programmatic-modeling', 'theming', 'rendering-customization', 'extensibility'],
   },
   {
@@ -28,8 +40,8 @@ export const DOC_GROUPS = [
 export const DOC_PAGES = [
   {
     slug: 'installation',
-    title: 'Installation',
-    summary: 'Requirements, Dart/Flutter constraints, and installing Coim packages from pub.dev.',
+    title: 'Installation & Availability',
+    summary: 'Requirements, Dart/Flutter constraints, live pub.dev packages vs queued and workspace-preview packages.',
     html: `
 <h2>Requirements</h2>
 <ul>
@@ -37,29 +49,24 @@ export const DOC_PAGES = [
   <li><strong>Flutter SDK:</strong> <code>&gt;=3.50.0</code> (for Flutter packages)</li>
   <li><strong>Platforms:</strong> Android, iOS, iPadOS, macOS, Windows, Linux (Flutter Web is intentionally not supported)</li>
 </ul>
-<h2>Install a Public Flutter Package</h2>
-<p>Every diagram domain publishes exactly two public Flutter packages: a lightweight read-only viewer and a full SDK that re-exports its viewer.</p>
-<div class="code-wrap"><pre><code># Lightweight BPMN 2.0.2 viewer (zero editor/simulation/FEEL deps)
+<h2>Live on <code>pub.dev</code> (12 of 49 packages at <code>0.1.0</code>)</h2>
+<p>Only packages marked <span class="badge badge-live">pub.dev 0.1.0</span> on the <a href="/packages/">Packages catalog</a> are currently installable via <code>pub add</code>:</p>
+<div class="code-wrap"><pre><code># Currently live on pub.dev (0.1.0)
 flutter pub add coim_flutter_bpmnviewer
-
-# Full BPMN 2.0.2 SDK (re-exports coim_flutter_bpmnviewer)
-flutter pub add coim_flutter_bpmn
-
-# Lightweight Crow's Foot ERD viewer (zero editor/BPMN deps)
-flutter pub add coim_flutter_erdviewer
-
-# Full ERD SDK (re-exporting coim_flutter_erdviewer)
-flutter pub add coim_flutter_erd</code></pre></div>
-<h2>Install Headless Pure-Dart Packages</h2>
-<p>For CLIs, validation pipelines, SVG export, and backend services (zero Flutter dependency):</p>
-<div class="code-wrap"><pre><code>dart pub add coim_bpmn_moddle coim_bpmn_viewer_core
-dart pub add coim_bpmn_modeler
-dart pub add coim_erd_core coim_erd_modeler</code></pre></div>
+dart pub add coim_bpmn_moddle coim_bpmn_viewer_core coim_bpmn_modeler
+dart pub add coim_erd_core coim_erd_modeler coim_feel</code></pre></div>
+<h2>Queued <code>0.1.0</code> (7) &amp; Workspace Preview (30)</h2>
+<p>The remaining 7 initial packages (including <code>coim_flutter_bpmn</code>, <code>coim_flutter_erd</code>, <code>coim_flutter_erdviewer</code>, and collaboration packages) plus the 30 packages for DMN, CMMN, UML, Flowchart, Mind Map, and Workflow are not yet published on <code>pub.dev</code>. Consume them directly from Git while publication waves proceed:</p>
+<div class="code-wrap"><pre><code>dependencies:
+  coim_flutter_dmn:
+    git:
+      url: https://github.com/coimstark/coim-diagramming.git
+      path: packages/coim_flutter_dmn</code></pre></div>
 <h2>Platform Permissions (Collaboration Only)</h2>
 <p>Offline viewers and editors require <strong>zero</strong> network permissions. If you enable optional live collaboration:</p>
 <ul>
   <li><strong>macOS:</strong> Add <code>&lt;key&gt;com.apple.security.network.client&lt;/key&gt;&lt;true/&gt;</code> to both <code>DebugProfile.entitlements</code> and <code>Release.entitlements</code>.</li>
-  <li><strong>Android:</strong> Add <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code> to <code>android/app/src/main/AndroidManifest.xml</code>.</li>
+  <li><strong>Android:</strong> Add <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code> to <code>AndroidManifest.xml</code>.</li>
 </ul>`,
   },
   {
@@ -68,7 +75,7 @@ dart pub add coim_erd_core coim_erd_modeler</code></pre></div>
     summary: 'Pay-for-what-you-use dependency rules comparing viewers, full SDKs, headless engines, and collaboration.',
     html: `
 <h2>Viewer vs Full SDK</h2>
-<p>Viewers are first-class packages with zero editing engine dependencies — not editors with toolbars hidden.</p>
+<p>Every domain provides exactly two public Flutter packages: a lightweight read-only viewer with zero editor dependencies, and a full SDK that re-exports its viewer.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Scenario</th><th>Package(s)</th><th class="num">coim_* Pkgs</th><th class="num">AOT Delta (macOS)</th></tr></thead>
   <tbody>
@@ -82,12 +89,43 @@ dart pub add coim_erd_core coim_erd_modeler</code></pre></div>
 </table></div>
 <h2>Hard Isolation Guarantees</h2>
 <ul>
-  <li>Pure-Dart packages never import <code>package:flutter</code>, <code>dart:ui</code>, <code>dart:html</code>, <code>dart:js</code>, or <code>dart:ffi</code>.</li>
-  <li>Generic foundation packages (<code>coim_diagram_*</code>) never import BPMN, ERD, FEEL, or collaboration.</li>
-  <li>ERD packages never depend on BPMN or FEEL.</li>
-  <li>Viewer packages never depend on <code>coim_diagram_core</code>, <code>coim_diagram_flutter</code>, modelers, FEEL, templates, simulation, or collaboration.</li>
+  <li>Pure-Dart packages (30) never import <code>package:flutter</code>, <code>dart:ui</code>, <code>dart:html</code>, <code>dart:js</code>, or <code>dart:ffi</code>.</li>
+  <li>Generic foundation packages (<code>coim_diagram_*</code>) never import any domain, FEEL, or collaboration package.</li>
+  <li>All 8 domains remain mutually isolated (only BPMN and DMN use <code>coim_feel</code>).</li>
+  <li>Lightweight viewers never depend on editors, <code>coim_diagram_core</code>, <code>coim_diagram_flutter</code>, FEEL, simulation, templates, or collaboration.</li>
 </ul>
-<p>Try the interactive chooser on the <a href="/packages/">Packages catalog</a>.</p>`,
+<p>Use the 8-domain interactive chooser on the <a href="/packages/">Packages catalog</a>.</p>`,
+  },
+  {
+    slug: 'application-data-integration',
+    title: 'API, File & Controller Integration',
+    summary: 'Load diagrams from backend APIs, local files, bytes, or programmatic builders and drive live execution monitoring without SDK networking.',
+    html: `
+<h2>Consistent Constructors Across All 8 Domains</h2>
+<p>Every viewer and editor accepts application-supplied strings, bytes, local <code>File</code> handles, parsed domain documents, asset bundles, and external controllers — zero mandatory networking dependencies or app-shell lock-in:</p>
+<ul>
+  <li><code>.asset(path, assetBundle: ...)</code> — bundled assets</li>
+  <li><code>.xml(str)</code> / <code>.sql(str)</code> / <code>.json(str)</code> / <code>.xmi(str)</code> / <code>.mermaid(str)</code> / <code>.markdown(str)</code> / <code>.opml(str)</code> / <code>.freemind(str)</code></li>
+  <li><code>.memory(uint8List)</code> — binary API responses</li>
+  <li><code>.file(ioFile)</code> — local disk files (errors flow to <code>errorBuilder</code> / <code>onError</code>)</li>
+  <li><code>.document(doc)</code> / <code>.schema(doc)</code> — pre-parsed semantic models</li>
+  <li><code>.controller(controller: ctrl)</code> — dynamic reloads, navigation, badges, and state management integration</li>
+  <li><code>.blank()</code> — empty authoring document (on editors)</li>
+</ul>
+<h2>External Backend BPMN Execution Monitor</h2>
+<div class="code-wrap"><pre><code>final ctrl = CoimBpmnViewerController();
+await ctrl.importXml(apiResponseXml);
+ctrl.applyExecutionState({
+  'Task_Approve': BpmnElementStatus.active,
+  'StartEvent_1': BpmnElementStatus.completed,
+}, badges: {'Task_Approve': 'SLA 18m'});
+ctrl.focusElement('Task_Approve', zoom: 1.15);</code></pre></div>
+<h2>ERD Table &amp; Column Explorer</h2>
+<div class="code-wrap"><pre><code>final erd = CoimErdViewerController();
+erd.importSql(backendDdl, dialect: ErdDialect.postgresql);
+erd.focusTable('orders');
+erd.focusColumn('orders', 'customer_id');
+erd.setTableBadge('orders', '1.2M rows');</code></pre></div>`,
   },
   {
     slug: 'bpmn-viewer',
@@ -95,359 +133,337 @@ dart pub add coim_erd_core coim_erd_modeler</code></pre></div>
     summary: 'Lightweight read-only native Flutter BPMN 2.0.2 viewer with overlays, search, minimap, and status markers.',
     html: `
 <h2>Constructors</h2>
-<p><code>CoimBpmnViewer</code> supports five input constructors:</p>
-<ul>
-  <li><code>CoimBpmnViewer.xml(xmlString)</code></li>
-  <li><code>CoimBpmnViewer.asset('assets/process.bpmn')</code></li>
-  <li><code>CoimBpmnViewer.memory(uint8List)</code></li>
-  <li><code>CoimBpmnViewer.document(bpmnDefinitions)</code></li>
-  <li><code>CoimBpmnViewer.controller(controller: viewerController)</code></li>
-</ul>
-<h2>Minimal Example</h2>
+<p><code>CoimBpmnViewer</code> supports <code>.xml(str, diagramId: ...)</code>, <code>.asset</code>, <code>.memory</code>, <code>.file</code>, <code>.document</code>, and <code>.controller(controller: ...)</code>. <em>(Currently live on <code>pub.dev</code> at <code>0.1.0</code>; <code>0.1.1</code> maturity updates are in the workspace.)</em></p>
 <div class="code-wrap"><pre><code>import 'package:coim_flutter_bpmnviewer/bpmnviewer.dart';
-import 'package:flutter/material.dart';
 
-class ProcessPreview extends StatelessWidget {
-  const ProcessPreview({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Order Flow')),
-      body: CoimBpmnViewer.asset(
-        'assets/order_fulfillment.bpmn',
-        interactive: true,
-        enableSelection: true,
-        showMinimap: true,
-        showSearch: true,
-        onElementTap: (element) {
-          debugPrint('Tapped: \${element.id} (\${element.type})');
-        },
-      ),
-    );
-  }
-}</code></pre></div>
-<h2>Noninteractive Previews &amp; Multi-Viewer Lists</h2>
-<p>Set <code>interactive: false, showMinimap: false, showZoomControls: false, showSearch: false</code> to embed crisp static BPMN cards inside scrolling lists or dashboards. Multiple independent viewers coexist cleanly on the same screen with isolated scene graphs and render caches.</p>`,
+CoimBpmnViewer.xml(
+  processXmlFromApi,
+  interactive: true,
+  enableSelection: true,
+  showMinimap: true,
+  showSearch: true,
+  emptyBuilder: (_) => const Text('No process loaded'),
+  errorBuilder: (_, err) => Text('Parse error: \$err'),
+  onElementTap: (element) => debugPrint('\${element.id}: \${element.type}'),
+);</code></pre></div>
+<h2>Noninteractive Previews</h2>
+<p>Set <code>interactive: false, showMinimap: false, showZoomControls: false, showSearch: false</code> to render lightweight BPMN previews inside scrollable lists. Multiple independent viewers coexist cleanly with isolated scene graphs and render caches.</p>`,
   },
   {
     slug: 'bpmn-sdk',
     title: 'Full BPMN SDK',
     summary: 'Complete native Flutter BPMN 2.0.2 authoring with Camunda 7/Zeebe, Element Templates, FEEL, lint, and simulation.',
     html: `
-<h2>Overview</h2>
-<p><code>coim_flutter_bpmn</code> re-exports all of <code>coim_flutter_bpmnviewer</code> and adds <code>CoimBpmnEditor</code>, <code>CoimBpmnController</code>, palette/context pad providers, properties panels, JSON Element Templates, FEEL editing, linting, diffing, auto-layout, Choreography &amp; Conversation modeling, and native token simulation.</p>
 <h2>Quick Start</h2>
+<p><code>coim_flutter_bpmn</code> re-exports <code>coim_flutter_bpmnviewer</code> and adds <code>CoimBpmnEditor</code>, <code>CoimBpmnController</code>, Camunda 7/Zeebe properties panels, Element Templates, FEEL editing, linting, diffing, Choreography &amp; Conversation modeling, and native token simulation. <em>(Queued <code>0.1.0</code> / workspace <code>0.1.1</code> — see <a href="/packages/">availability</a>.)</em></p>
 <div class="code-wrap"><pre><code>import 'package:coim_flutter_bpmn/bpmn.dart';
-import 'package:flutter/material.dart';
 
-class ProcessEditorPage extends StatefulWidget {
-  const ProcessEditorPage({super.key});
-  @override
-  State&lt;ProcessEditorPage&gt; createState() => _ProcessEditorPageState();
-}
+final ctrl = CoimBpmnController(
+  profile: BpmnModdleProfile.zeebe,
+  additionalPackages: [myVendorModdleDescriptor],
+)..createDiagram();
 
-class _ProcessEditorPageState extends State&lt;ProcessEditorPage&gt; {
-  final _controller = CoimBpmnController(
-    profile: BpmnModdleProfile.zeebe,
-  )..createDiagram();
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: CoimBpmnEditor(
-        controller: _controller,
-        enableLinting: true,
-        enableTokenSimulation: true,
-      ),
-    );
-  }
-}</code></pre></div>
-<h2>Included Subsystems</h2>
+CoimBpmnEditor(
+  controller: ctrl,
+  readOnly: false,
+  enableLinting: true,
+  enableTokenSimulation: true,
+  onError: (err) => debugPrint('Load error: \$err'),
+);</code></pre></div>
+<p>Supports collapsed <code>SubProcess</code> and <code>SubChoreography</code> drilldown, <code>importBytes</code>, <code>importDefinitions</code>, <code>openDiagramById</code>, <code>drillUp</code>, custom <code>toolbarBuilder</code>/<code>paletteBuilder</code>/<code>inspectorBuilder</code>, and runtime <code>didUpdateWidget</code> reloading.</p>`,
+  },
+  {
+    slug: 'dmn-sdk',
+    title: 'DMN 1.3 SDK & Viewer',
+    summary: 'DRD modeling, adaptive decision-table editing, BKM/context logic, and live native FEEL evaluation.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>DRD, Decision Tables &amp; Evaluator</h2>
 <ul>
-  <li><strong>Properties Panels:</strong> Standard BPMN 2.0.2, Camunda 7, Camunda 8 / Zeebe, custom moddle extensions.</li>
-  <li><strong>Element Templates:</strong> Load local JSON templates, validate constraints, bind properties, upgrade versions, undo/redo cleanly.</li>
-  <li><strong>FEEL Editor:</strong> Pure-Dart tokenizer, parser diagnostics, syntax highlighting, and cursor-aware completion via <code>coim_feel</code>.</li>
-  <li><strong>Token Simulation:</strong> Visual playback for processes, collaborations, parallel/inclusive/event-based gateways, subprocesses, boundary events, errors, escalations, and compensation.</li>
-</ul>`,
+  <li><strong>DRD Canvas:</strong> Create Decisions, InputData, BKMs, Knowledge Sources, Decision Services, and Text Annotations; connect requirements via the <strong>Connect</strong> tool backed by <code>DmnRules.allowedRequirementKind</code>; rename and edit metadata in the <strong>Props</strong> tab.</li>
+  <li><strong>Adaptive Table Editor:</strong> Spreadsheet <code>DataTable</code> on tablet/desktop and touch rule cards on smartphone. Tap column headers to edit/delete input &amp; output clauses, reorder rules up/down, edit rule descriptions, and validate FEEL expressions inline.</li>
+  <li><strong>Boxed Logic &amp; BKM:</strong> Edit literal FEEL expressions, boxed context entries, and BKM encapsulated logic with formal parameters.</li>
+  <li><strong>Mobile Reachability:</strong> Tabbed bottom sheet exposes <strong>Props | Eval | Lint</strong> on phones (<code>&lt;680px</code>).</li>
+</ul>
+<div class="code-wrap"><pre><code>import 'package:coim_flutter_dmn/dmn.dart';
+
+final ctrl = CoimDmnController()..createBlankDiagram(name: 'Credit Rules');
+final inp = ctrl.modeling.createInputData(name: 'Credit Score');
+final dec = ctrl.modeling.createDecision(name: 'Risk Tier');
+ctrl.modeling.connect(inp.id, dec.id);
+final res = ctrl.evaluate({'creditScore': 740});</code></pre></div>`,
+  },
+  {
+    slug: 'cmmn-sdk',
+    title: 'CMMN 1.1 SDK & Viewer',
+    summary: 'Nested case stages, host-attached entry/exit sentry diamonds, roles, discretionary items, and lifecycle overlays.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>Case Plan Semantics</h2>
+<ul>
+  <li><strong>Real Stage Nesting:</strong> Child plan items are parented to their owning stage shape so moving a stage moves its nested children; collapsing a stage hides nested items and shows a <code>+</code> badge.</li>
+  <li><strong>Sentries &amp; Criteria:</strong> Entry/exit diamonds attach as <code>host</code> children on tasks/stages. Use the <strong>Connect (Sentry)</strong> tool or the Inspector to edit <code>standardEvent</code> and <code>ifPart</code> conditions.</li>
+  <li><strong>Roles &amp; Task Kinds:</strong> Manage case roles, assign <code>roleId</code> to human tasks, switch task/listener kinds, and toggle <code>requiredRule</code>, <code>repetitionRule</code>, <code>manualActivationRule</code>, and <code>isDiscretionary</code>.</li>
+  <li><strong>Lifecycle Overlay:</strong> Drive active/completed/enabled states externally via <code>applyCaseLifecycleState(...)</code>.</li>
+</ul>
+<div class="code-wrap"><pre><code>import 'package:coim_flutter_cmmn/cmmn.dart';
+
+final ctrl = CoimCmmnController()..createBlankCase(name: 'Claim');
+final stage = ctrl.modeling.createStage(name: 'Investigation');
+final task = ctrl.modeling.createTask(
+  name: 'Assess Damage',
+  taskKind: CmmnTaskKind.human,
+  parentStageId: stage.id,
+);
+ctrl.applyCaseLifecycleState({task.id: CmmnLifecycleState.active});</code></pre></div>`,
   },
   {
     slug: 'erd-viewer',
     title: 'ERD Viewer',
     summary: "Lightweight read-only Crow's Foot ERD viewer with SQL DDL and JSON loading and zero BPMN dependencies.",
     html: `
-<h2>Quick Start</h2>
-<div class="code-wrap"><pre><code>import 'package:coim_flutter_erdviewer/erdviewer.dart';
-import 'package:flutter/material.dart';
-
-class SchemaPreview extends StatelessWidget {
-  const SchemaPreview({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    const sql = '''
-CREATE TABLE users (
-  id BIGSERIAL PRIMARY KEY,
-  email VARCHAR(255) NOT NULL UNIQUE
-);
-CREATE TABLE orders (
-  id BIGSERIAL PRIMARY KEY,
-  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  total NUMERIC(12,2) NOT NULL
-);
-''';
-    return const Scaffold(
-      body: CoimErdViewer.sql(sql, dialect: ErdDialect.postgresql),
-    );
-  }
-}</code></pre></div>
-<p><code>coim_flutter_erdviewer</code> pulls strictly 4 <code>coim_*</code> packages with <strong>zero</strong> BPMN, FEEL, editing engine, or collaboration dependencies.</p>
-<h2>Supported Input Formats</h2>
+<p><span class="badge badge-queued">Queued 0.1.0</span> Workspace version <code>0.1.1</code>; <code>coim_erd_core</code> is already live on <code>pub.dev</code> at <code>0.1.0</code>.</p>
+<h2>Constructors</h2>
 <ul>
-  <li><code>CoimErdViewer.sql(...)</code> — PostgreSQL, MySQL, SQLite, SQL Server</li>
-  <li><code>CoimErdViewer.json(...)</code> — Deterministic Coim ERD JSON codec</li>
-  <li><code>CoimErdViewer.document(...)</code> — Pre-parsed <code>ErdSchemaDocument</code></li>
-  <li><code>CoimErdViewer.asset(...)</code>, <code>.memory(...)</code>, and <code>.controller(...)</code></li>
-</ul>`,
+  <li><code>CoimErdViewer.sql(sql, dialect: ErdDialect.postgresql)</code> — PostgreSQL, MySQL, SQLite, SQL Server</li>
+  <li><code>CoimErdViewer.json(jsonStr)</code> — deterministic Coim ERD JSON codec</li>
+  <li><code>CoimErdViewer.schema(erdSchemaDocument)</code> — pre-parsed <code>ErdSchemaDocument</code></li>
+  <li><code>CoimErdViewer.asset(...)</code>, <code>.memory(...)</code>, <code>.file(...)</code>, and <code>.controller(controller: ...)</code></li>
+</ul>
+<div class="code-wrap"><pre><code>import 'package:coim_flutter_erdviewer/erdviewer.dart';
+
+const CoimErdViewer.sql(
+  'CREATE TABLE users (id BIGSERIAL PRIMARY KEY, email VARCHAR(255) NOT NULL UNIQUE);',
+  dialect: ErdDialect.postgresql,
+);</code></pre></div>`,
   },
   {
     slug: 'erd-sdk',
     title: 'Full ERD SDK',
     summary: 'Adaptive native Flutter ERD modeling with SQL DDL round-trip, composite keys, M:N helpers, and auto-layout.',
     html: `
+<p><span class="badge badge-queued">Queued 0.1.0</span> Workspace version <code>0.1.1</code>.</p>
 <h2>Quick Start</h2>
 <div class="code-wrap"><pre><code>import 'package:coim_flutter_erd/erd.dart';
-import 'package:flutter/material.dart';
 
-class SchemaEditorPage extends StatefulWidget {
-  const SchemaEditorPage({super.key});
-  @override
-  State&lt;SchemaEditorPage&gt; createState() => _SchemaEditorPageState();
-}
+final ctrl = CoimErdController()..createBlankSchema(name: 'Shop');
+final users = ctrl.addTable(name: 'users');
+ctrl.modeling.addColumn(users.id, name: 'email', dataType: 'VARCHAR(255)');
+ctrl.modeling.materializeManyToMany(tableAId: users.id, tableBId: roles.id);
 
-class _SchemaEditorPageState extends State&lt;SchemaEditorPage&gt; {
-  final _controller = CoimErdController()..createBlankSchema(name: 'Shop');
+CoimErdEditor(
+  controller: ctrl,
+  onColumnTap: (table, col) => debugPrint('\${table.name}.\${col.name}'),
+);</code></pre></div>
+<p>Supports multi-select deletion, column hit-testing inside the editor, phone Inspector &amp; Validation sheet, and round-trip SQL DDL export across PostgreSQL, MySQL, SQLite, and SQL Server.</p>`,
+  },
+  {
+    slug: 'uml-sdk',
+    title: 'UML 2.5 SDK (All 14 Types)',
+    summary: 'Shared reusable UmlModel across all 7 structural and 7 behavioral UML diagrams with practical XMI 2.5.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>All 14 Diagram Types Over One Shared Model</h2>
+<p>Structural: Class, Object, Package, Component, Composite Structure, Deployment, Profile. Behavioral: Use Case, Activity, State Machine, Sequence, Communication, Interaction Overview, Timing.</p>
+<ul>
+  <li><strong>Shared Repository:</strong> Renaming a class updates every diagram referencing it. Search the uncapped Model Browser to place existing elements onto additional views.</li>
+  <li><strong>Domain-Specific Inspectors:</strong> Edit attributes, operations, and enum literals on classifiers; quick <code>+ Message</code> and <code>alt/opt/loop/par/break/ref</code> fragment operators on Sequence diagrams; tick/state interval CRUD on Timing waveforms; entry/do/exit actions on States; labels and multiplicities on relationships.</li>
+  <li><strong>Rendering:</strong> Hollow/filled diamonds for aggregation/composition, dashed open arrows for async/reply/dependency, and end multiplicities/roles.</li>
+</ul>`,
+  },
+  {
+    slug: 'flowchart-sdk',
+    title: 'Flowchart & Mermaid SDK',
+    summary: '15 standard symbols, custom node catalogs, swimlanes, groups, TD/LR orthogonal & curved routing, Mermaid/DOT.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>Capabilities</h2>
+<ul>
+  <li>All 15 standard <code>FlowchartNodeKind</code> symbols plus developer-registered <code>FlowchartNodeCatalog</code> custom nodes with custom fill/stroke hex colors.</li>
+  <li>Direction-aware TD/LR orthogonal routing and true cubic bezier <code>curved</code> routing with tangent-aligned arrowheads.</li>
+  <li>Mermaid decoder supporting inline node definitions, chained edges (<code>A --&gt; B --&gt; C</code>), dotted/thick arrows (<code>-.-></code>, <code>==&gt;</code>), <code>subgraph ... end</code> groups, and automatic layered layout.</li>
+  <li>Swimlanes, groups (bounds synced on move/resize), DOT cluster export, and Connect tool + Inspector.</li>
+</ul>
+<div class="code-wrap"><pre><code>import 'package:coim_flutter_flowchartviewer/flowchartviewer.dart';
 
-  @override
-  void initState() {
-    super.initState();
-    final users = _controller.addTable(name: 'users');
-    _controller.addColumn(users.id, name: 'email', type: 'VARCHAR(255)');
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(body: CoimErdEditor(controller: _controller));
-  }
-}</code></pre></div>
-<h2>Dialect Adapters</h2>
-<p>Import and export SQL DDL across <strong>PostgreSQL</strong>, <strong>MySQL</strong>, <strong>SQLite</strong>, and <strong>SQL Server</strong> while preserving unsupported dialect options in extension maps. Includes deterministic Crow's Foot SVG export and PNG export.</p>`,
+const CoimFlowchartViewer.mermaid('''
+flowchart TD
+  S(["Start"]) --> C{"Authorized?"}
+  C -->|Yes| P["Process"]
+  C -.-> N["Notify"]
+''');</code></pre></div>`,
+  },
+  {
+    slug: 'mindmap-sdk',
+    title: 'Mind Map & Outline SDK',
+    summary: 'Dual Canvas + Outline editing, radial/tree/orgChart layouts, keyboard shortcuts, and OPML/Markdown/FreeMind.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>Dual Canvas &amp; Outline Editing</h2>
+<ul>
+  <li>5 layout modes: <code>radial</code>, <code>balancedTree</code>, <code>rightTree</code>, <code>leftTree</code>, and <code>orgChart</code>.</li>
+  <li>Keyboard flow (guarded against focused <code>EditableText</code>): <code>Tab</code> adds child &amp; selects it, <code>Enter</code> adds sibling &amp; selects it, <code>Delete</code> removes non-root topic, Arrow keys navigate tree.</li>
+  <li>Rich Topic Inspector: title, notes, icons, tags, priority (1–5), progress (0–100%), color swatches, cycle-safe reparent dropdown, and cross-topic relationships with labeled arrowheads.</li>
+  <li>Codecs: JSON, OPML 2.0 (incl. multi-root wrapping), Markdown (headings + notes), and FreeMind <code>.mm</code> (<code>&lt;richcontent&gt;</code> notes &amp; <code>&lt;icon&gt;</code>).</li>
+</ul>`,
+  },
+  {
+    slug: 'workflow-sdk',
+    title: 'Workflow & Typed Ports SDK',
+    summary: 'Extensible node catalogs, typed port compatibility checks, dynamic schema forms, variables, and execution overlays.',
+    html: `
+<p><span class="badge badge-preview">Workspace Preview</span> Not yet published on <code>pub.dev</code>.</p>
+<h2>Typed-Port Authoring</h2>
+<ul>
+  <li><strong>Shared Geometry:</strong> <code>WorkflowPortGeometry</code> guarantees pixel-exact port positions across scene building, rendering, and tap hit-testing.</li>
+  <li><strong>Canvas + Inspector Connections:</strong> Tap an output port to highlight compatible input ports in green (incompatible in muted red); incompatible taps explain the type mismatch via SnackBar. On phones, connect with 1 tap inside the Node Inspector.</li>
+  <li><strong>All 6 Field Kinds:</strong> <code>string</code>, <code>number</code>, <code>boolean</code> (Switch), <code>select</code>, <code>json</code> (live syntax check), and <code>expression</code> (clickable <code>{{var}}</code> chips), with persistent controllers so typing never loses focus or cursor position.</li>
+  <li><strong>Graph Rules &amp; Variables:</strong> Enforces <code>port.multiple == false</code>, Tarjan SCC cycle checks (unless <code>allowLoops</code> or loop node), full Variables CRUD, groups, and <code>durationMs</code>/<code>outputPreview</code> execution overlays.</li>
+</ul>`,
+  },
+  {
+    slug: 'standards-and-interchange',
+    title: 'Standards & Interchange Limits',
+    summary: 'Honest coverage matrix detailing lossless round-trips vs practical interchange subsets across all 8 domains.',
+    html: `
+<div class="table-wrap"><table>
+  <thead><tr><th>Domain</th><th>Standard / Format</th><th>Coverage &amp; Honest Limits</th></tr></thead>
+  <tbody>
+    <tr><td><strong>BPMN 2.0.2</strong></td><td>OMG BPMN 2.0.2 XML + BPMNDI, Camunda 7, Zeebe</td><td>Lossless round-trip of unknown extensions &amp; vendor attributes verified by differential oracles. Choreography &amp; Conversation supported natively (beyond upstream bpmn-js).</td></tr>
+    <tr><td><strong>ERD</strong></td><td>PostgreSQL, MySQL, SQLite, SQL Server DDL + JSON</td><td>Covers tables, columns, PK/FK/UK/composite keys, defaults, indexes, check constraints. Exotic procedural triggers/stored procedures are not modeled visually.</td></tr>
+    <tr><td><strong>DMN 1.3</strong></td><td>DMN XML + DMNDI + JSON + FEEL</td><td>Covers DRDs, decision tables (7 hit policies + collect aggregators), literal/context expressions, BKM logic, and live <code>FeelEvaluator</code>. Some exotic boxed invocations/relations have simplified UI editing.</td></tr>
+    <tr><td><strong>CMMN 1.1</strong></td><td>CMMN XML + CMMNDI + JSON</td><td>Covers cases, nested stages, tasks, milestones, event listeners, sentries (onPart + ifPart), discretionary items, roles, case files. Not a full server-side case execution engine.</td></tr>
+    <tr><td><strong>UML 2.5</strong></td><td>JSON + Practical XMI 2.5 Subset</td><td>All 14 diagram types share one <code>UmlModel</code>. Coim-to-Coim XMI round-trips losslessly via embedded <code>&lt;xmi:Extension extender="coim-uml"&gt;</code>. Foreign XMI 2.5 import supports nested packages, generalizations, <code>ownedEnd</code> associations, visibility, and enum literals — complex OMG UMLDI and behavioral XMI profiles are partial.</td></tr>
+    <tr><td><strong>Flowchart</strong></td><td>JSON + Mermaid + Graphviz DOT</td><td>Mermaid import handles inline defs, chained edges, dotted/thick arrows, and subgraphs with auto-layout; arbitrary Mermaid theme directives/CSS are ignored. DOT is export-only (clusters included).</td></tr>
+    <tr><td><strong>Mind Map</strong></td><td>JSON + OPML 2.0 + Markdown + FreeMind <code>.mm</code></td><td>Markdown supports headings, bullets, and notes. FreeMind supports notes &amp; icons. Proprietary XMind/MindManager binary themes are not supported.</td></tr>
+    <tr><td><strong>Workflow</strong></td><td>Coim JSON schema</td><td>Domain-extensible graph contract with typed ports, variables, groups, and validation. Intentionally backend-agnostic (bring your own runner).</td></tr>
+  </tbody>
+</table></div>`,
   },
   {
     slug: 'headless-processing',
     title: 'Headless Processing',
-    summary: 'Pure-Dart BPMN XML, SVG export, diffing, linting, auto-layout, and SQL DDL pipelines with zero Flutter.',
+    summary: 'Pure-Dart XML, SQL DDL, FEEL, SVG export, diffing, linting, and auto-layout pipelines with zero Flutter.',
     html: `
-<h2>BPMN XML Round-Trip (<code>coim_bpmn_moddle</code>)</h2>
+<h2>BPMN XML &amp; SVG (<code>coim_bpmn_moddle</code>, <code>coim_bpmn_viewer_core</code>)</h2>
 <div class="code-wrap"><pre><code>import 'package:coim_bpmn_moddle/coim_bpmn_moddle.dart';
+import 'package:coim_bpmn_viewer_core/coim_bpmn_viewer_core.dart';
 
-void main() {
-  final moddle = BpmnModdle.withZeebe();
-  final parsed = moddle.fromXmlSync(xmlString);
-  final exported = moddle.toXmlSync(parsed.rootElement as BpmnDefinitions, format: true);
-  print(exported.xml);
-}</code></pre></div>
-<h2>Headless BPMN SVG Export &amp; Diff (<code>coim_bpmn_viewer_core</code>)</h2>
-<div class="code-wrap"><pre><code>import 'package:coim_bpmn_viewer_core/coim_bpmn_viewer_core.dart';
-
-void main() {
-  final viewer = HeadlessBpmnViewer()..importXmlSync(xmlString);
-  final svg = viewer.saveSvg();
-  print('SVG bytes: \${svg.length}');
-  viewer.dispose();
-}</code></pre></div>
-<h2>Headless ERD SQL &amp; Auto-Layout</h2>
+final viewer = HeadlessBpmnViewer()..importXmlSync(xmlString);
+final svg = viewer.saveSvg();
+viewer.dispose();</code></pre></div>
+<h2>ERD SQL &amp; Auto-Layout (<code>coim_erd_core</code>, <code>coim_erd_modeler</code>)</h2>
 <div class="code-wrap"><pre><code>import 'package:coim_erd_core/coim_erd_core.dart';
 import 'package:coim_erd_modeler/coim_erd_modeler.dart';
 
-void main() {
-  final parsed = const ErdSqlParser().parse(sql, dialect: ErdDialect.postgresql);
-  const ErdAutoLayout().layout(parsed.document);
-  final svg = const ErdSvgExporter().export(parsed.document);
-  print('Tables: \${parsed.document.tables.length}, SVG: \${svg.length}B');
-}</code></pre></div>`,
+final parsed = const ErdSqlParser().parse(sql, dialect: ErdDialect.postgresql);
+const ErdAutoLayout().layout(parsed.document);
+final svg = const ErdSvgExporter().export(parsed.document);</code></pre></div>
+<p>Every one of the 8 domains ships a pure-Dart <code>coim_&lt;domain&gt;_core</code> and <code>coim_&lt;domain&gt;_modeler</code> runnable in CLIs, backend validators, and SVG export pipelines.</p>`,
   },
   {
     slug: 'programmatic-modeling',
     title: 'Programmatic Modeling',
-    summary: 'Transactional CommandStack modeling, undo/redo, auto-placement, and ERD M:N materialization.',
+    summary: 'Transactional CommandStack modeling, undo/redo, live-shape resolution, and auto-placement.',
     html: `
-<h2>BPMN Programmatic Editing</h2>
+<p>Every modeling operation updates the semantic model, Diagram Interchange, scene graph, spatial index, and undo/redo history atomically. <code>MoveShapeHandler</code> and <code>ResizeShapeHandler</code> resolve live shapes from <code>ElementRegistry</code> so undo/redo remains consistent even across full scene rebuilds.</p>
 <div class="code-wrap"><pre><code>import 'package:coim_bpmn_modeler/coim_bpmn_modeler.dart';
 import 'package:coim_diagram_core/coim_diagram_core.dart';
 
-void main() {
-  final modeler = HeadlessBpmnModeler()..createDiagram();
-  final start = modeler.elementRegistry.get('StartEvent_1')! as DiagramShape;
-  final task = modeler.elementFactory.createBpmnShape(type: 'bpmn:ServiceTask');
-  modeler.modeling.updateProperties(task, const {'name': 'Audit Invoice'});
-  modeler.autoPlace.append(start, task);
-  modeler.undo();
-  modeler.redo();
-  modeler.dispose();
-}</code></pre></div>
-<h2>ERD Programmatic Editing</h2>
-<div class="code-wrap"><pre><code>import 'package:coim_erd_modeler/coim_erd_modeler.dart';
-
-void main() {
-  final modeler = HeadlessErdModeler()..createBlankSchema(name: 'RBAC');
-  final users = modeler.erdModeling.createTable(name: 'users', x: 80, y: 80);
-  final roles = modeler.erdModeling.createTable(name: 'roles', x: 420, y: 80);
-  modeler.erdModeling.materializeManyToMany(tableAId: users.id, tableBId: roles.id);
-  modeler.dispose();
-}</code></pre></div>
-<p>Every modeling operation updates the semantic model, Diagram Interchange, scene graph, spatial index, and undo/redo history atomically.</p>`,
+final modeler = HeadlessBpmnModeler()..createDiagram();
+final start = modeler.elementRegistry.get('StartEvent_1')! as DiagramShape;
+final task = modeler.elementFactory.createBpmnShape(type: 'bpmn:ServiceTask');
+modeler.modeling.updateProperties(task, const {'name': 'Audit Invoice'});
+modeler.autoPlace.append(start, task);
+modeler.undo();
+modeler.redo();</code></pre></div>`,
   },
   {
     slug: 'theming',
     title: 'Theming',
-    summary: 'Built-in light/dark palettes, Material 3 integration, and custom BPMN/ERD theme tokens.',
+    summary: 'Value-equal light/dark palettes across all 8 domains with Material 3 integration.',
     html: `
-<h2>Light &amp; Dark Themes</h2>
-<div class="code-wrap"><pre><code>final viewer = CoimBpmnViewer.xml(
-  xml,
-  theme: isDark ? BpmnThemeData.dark() : BpmnThemeData.light(),
-);
-
-final erdViewer = CoimErdViewer.sql(
-  sql,
-  theme: isDark ? ErdThemeData.dark() : ErdThemeData.light(),
-);</code></pre></div>
-<p>Both <code>BpmnThemeData</code> and <code>ErdThemeData</code> support color customization for canvas background, grid dots, shapes, strokes, text, selection highlights, badges, and Crow's Foot strokes while keeping accessible contrast.</p>
-<p><code>color:background-color</code>, <code>color:border-color</code>, and <code>bioc:*</code> BPMNDI extensions remain honored and are preserved across round-trips.</p>`,
+<p>All 8 domain theme classes (<code>BpmnThemeData</code>, <code>ErdThemeData</code>, <code>DmnThemeData</code>, <code>CmmnThemeData</code>, <code>UmlThemeData</code>, <code>FlowchartThemeData</code>, <code>MindMapThemeData</code>, <code>WorkflowThemeData</code>) implement <code>operator ==</code> and <code>hashCode</code>, so passing inline <code>.light()</code> or <code>.dark()</code> themes never thrashes render caches. All widgets sync theme changes cleanly in <code>didUpdateWidget</code>.</p>`,
   },
   {
     slug: 'rendering-customization',
     title: 'Rendering Customization',
     summary: 'Custom DiagramElementRenderers, foreground painters, element-anchored overlays, and SVG/PNG export.',
     html: `
-<h2>Extension Slots</h2>
-<p>Both viewers and editors expose clean composition slots without coupling core packages to your domain overlays:</p>
 <ul>
-  <li><code>customRenderers</code>: prepend custom <code>DiagramElementRenderer</code> implementations to override drawing for specific element types.</li>
-  <li><code>foregroundPainter</code> / <code>canvasForegroundPainter</code>: paint live overlays (presence cursors, SLA heatmaps, coverage highlights) in canvas coordinates.</li>
-  <li><code>overlayBuilder</code> / <code>canvasOverlayBuilder</code>: anchor interactive Flutter widgets (comment pins, runtime counters, warning badges) to diagram elements.</li>
+  <li><code>customRenderers</code>: override drawing for specific element types via <code>DiagramElementRenderer</code>.</li>
+  <li><code>foregroundPainter</code> / <code>canvasForegroundPainter</code>: paint live overlays (presence cursors, heatmaps, SLA indicators) in canvas space.</li>
+  <li><code>overlayBuilder</code> / <code>canvasOverlayBuilder</code>: anchor interactive Flutter widgets to diagram elements.</li>
 </ul>
-<h2>Exporting SVG &amp; PNG</h2>
-<p>Pure-Dart SVG export runs anywhere via <code>BpmnSvgExporter</code> and <code>ErdSvgExporter</code> with safe color sanitization. High-DPI PNG export is provided by Flutter viewer/editor controllers without requiring a WebView or server.</p>`,
+<p>Pure-Dart SVG exporters exist for all 8 domains with safe XML/color sanitization; Flutter viewers and controllers provide high-DPI raster PNG export via <code>DiagramPngExporter</code>.</p>`,
+  },
+  {
+    slug: 'extensibility',
+    title: 'Extensibility',
+    summary: 'Custom moddle descriptors, lint rules, node catalogs, providers, and collab transports.',
+    html: `
+<ul>
+  <li><strong>Moddle Descriptors:</strong> Pass <code>additionalPackages</code> to <code>BpmnModdle</code>, <code>CoimBpmnViewerController</code>, or <code>CoimBpmnController</code> (or call <code>registerModdlePackage</code> dynamically).</li>
+  <li><strong>Custom Node Catalogs:</strong> Register domain node definitions on <code>FlowchartNodeCatalog</code> and <code>WorkflowNodeCatalog</code> — custom colors, ports, and dynamic property schemas appear automatically in toolbars and inspectors.</li>
+  <li><strong>Custom Lint Rules &amp; Providers:</strong> Subclass <code>BpmnLintRule</code>, <code>BpmnPaletteProvider</code>, <code>BpmnContextPadProvider</code>, or <code>BpmnPropertiesProvider</code>.</li>
+  <li><strong>Custom Collab Transports &amp; Storage:</strong> Implement <code>CollabTransport</code>, <code>CollabAuthProvider</code>, <code>CollabStorage</code>, or <code>CollabServerDomainValidator</code>.</li>
+</ul>`,
   },
   {
     slug: 'mobile-integration',
     title: 'Mobile Integration',
-    summary: 'Adaptive smartphone, tablet, and desktop layouts with zoom-independent touch handles and gesture disambiguation.',
+    summary: 'Viewport-driven layouts for smartphones, tablets, and desktops with touch-friendly sheets and controls.',
     html: `
-<h2>Viewport-Driven Adaptation</h2>
-<p>Coim adapts layouts based on available constraints rather than OS names:</p>
 <ul>
-  <li><strong>Smartphone (&lt; 680 px):</strong> Tap-to-select, double-tap label editing, long-press context actions, pinch-to-zoom, two-finger pan, floating contextual bars, searchable palette sheets, and bottom-sheet properties editors.</li>
-  <li><strong>Tablet (680–1079 px):</strong> Collapsible palette, split properties sheets, stylus &amp; hardware keyboard shortcut support.</li>
-  <li><strong>Desktop (&ge; 1080 px):</strong> Persistent palette, side-by-side properties/lint tabs, marquee lasso, scroll-wheel zoom, and keyboard navigation.</li>
-</ul>
-<p>Touch targets remain comfortably sized regardless of canvas zoom level, and edge auto-scrolling engages automatically while dragging elements near viewport edges.</p>`,
+  <li><strong>Smartphone (&lt; 680 px):</strong> Pinch-zoom, two-finger pan, touch handles, tabbed bottom sheets (DMN <strong>Props | Eval | Lint</strong>, ERD <strong>Inspector | Validation</strong>, CMMN/Flowchart/Workflow inspectors, Mind Map outline), and 1-tap port connections.</li>
+  <li><strong>Tablet (680–1079 px):</strong> Balanced split panes, collapsible palettes, stylus and hardware keyboard shortcuts.</li>
+  <li><strong>Desktop (&ge; 1080 px):</strong> Persistent palettes, side-by-side inspectors, marquee lasso, scroll-wheel zoom, and full keyboard navigation.</li>
+</ul>`,
   },
   {
     slug: 'accessibility',
     title: 'Accessibility',
-    summary: 'Semantic tree nodes, keyboard navigation, localization delegates, high contrast, and reduced clutter.',
+    summary: 'Semantics layer, keyboard navigation, localization, high contrast, and non-color-only notation.',
     html: `
-<h2>Built-In Accessibility Features</h2>
 <ul>
-  <li>Diagram elements expose semantic labels and focus metadata through Flutter's semantics layer.</li>
-  <li>Use <code>BpmnLocalizations.delegate</code> and <code>BpmnLocalizations.supportedLocales</code> in <code>MaterialApp</code> for localized SDK chrome.</li>
-  <li>Desktop keyboard shortcuts support undo/redo, delete, copy/paste, select all, zoom controls, and arrow nudging.</li>
-  <li>Both light and dark themes keep legible typography and distinct stroke weights, never relying on color alone for BPMN gateways, events, or Crow's Foot cardinalities.</li>
+  <li><code>DiagramSemanticsLayer</code> exposes visible shapes and connections to assistive tech.</li>
+  <li><code>BpmnLocalizations.delegate</code> supports <code>en</code>, <code>de</code>, and <code>id</code>.</li>
+  <li>Keyboard support covers undo/redo, delete, zoom, tab traversal, and Mind Map <code>Tab</code>/<code>Enter</code>/Arrow navigation (guarded against focused <code>EditableText</code>).</li>
 </ul>`,
   },
   {
     slug: 'collaboration',
     title: 'Collaboration',
-    summary: 'Revisioned operations, optimistic local editing, semantic conflict resolution, offline queues, and presence.',
+    summary: 'Granular revisioned operations, clean remote undo isolation, offline queues, and server-side validation.',
     html: `
-<h2>Design Overview</h2>
-<p>Coim uses an authoritative revisioned transaction model (<code>coim_collab_core</code>) instead of naive whole-XML last-write-wins or global document locks:</p>
+<p>All 8 domains ship optional collaboration adapters (<code>coim_&lt;domain&gt;_collab</code>) sharing <code>coim_collab_core</code>, <code>coim_collab_server</code>, and <code>coim_flutter_collab</code>:</p>
 <ul>
-  <li><strong>Optimistic local edits</strong> apply immediately on the client and reconcile deterministically against authoritative server revisions.</li>
-  <li><strong>Idempotency:</strong> every operation carries a unique <code>opId</code> so retries and duplicates never double-apply.</li>
-  <li><strong>Offline queues &amp; recovery:</strong> edits made while offline queue safely and surface unresolved semantic conflicts in <code>CoimCollabConflictBanner</code> (Retry or Dismiss — never silently dropped).</li>
-  <li><strong>Ephemeral presence:</strong> remote selections (touch-aware badges on mobile, cursors on pointer devices), Follow Collaborator mode, and drag previews stay separate from durable operation logs.</li>
-</ul>
-<h2>Live Read-Only Monitoring</h2>
-<p>Combine <code>coim_flutter_bpmnviewer</code> (or <code>coim_flutter_erdviewer</code>) with <code>coim_flutter_collab</code> and <code>CollabReadOnlyBridge</code> to observe live collaborative edits with zero editing UI or editor dependencies.</p>`,
+  <li><strong>Granular Semantic Ops:</strong> DMN, CMMN, UML (with <code>diagramId</code> scoping &amp; bulk-move dedupe), Flowchart (incl. move/resize sync), Mind Map (tree reparenting &amp; cycle checks), Workflow (port-type validation &amp; move/resize sync), and BPMN emit granular mutations with true <code>inverseMutations</code>.</li>
+  <li><strong>Clean Local Undo:</strong> Remote peer operations apply directly to the model under <code>_applyingRemote</code> guards and never pollute the local user's undo stack.</li>
+  <li><strong>Server-Side Validation:</strong> Each domain's <code>CollabServerDomainValidator</code> validates snapshots and committed ops (rejecting cycles, root deletes, dangling endpoints, incompatible workflow ports, and invalid table cells).</li>
+</ul>`,
   },
   {
     slug: 'server-deployment',
     title: 'Reference Server Deployment',
     summary: 'Self-hosting coim_collab_server with Docker, TLS termination, JSONL persistence, and resource limits.',
     html: `
-<h2>Self-Hosted Pure-Dart Server</h2>
-<p><code>coim_collab_server</code> is an optional MIT-licensed pure-Dart WebSocket server with zero mandatory Coim cloud dependencies. Standalone viewers and editors work completely offline without it.</p>
-<div class="code-wrap"><pre><code># Build minimal non-root AOT container from repository root
-docker build -f packages/coim_collab_server/Dockerfile -t coim-collab-server:0.1.0 .
-
-# Run behind a TLS reverse proxy with persistent storage and 256 MiB limit
+<div class="code-wrap"><pre><code>docker build -f packages/coim_collab_server/Dockerfile -t coim-collab-server:0.1.0 .
 docker run -d --name coim-collab --memory=256m --read-only \\
-  -p 127.0.0.1:8080:8080 \\
-  -v collab_data:/data \\
+  -p 127.0.0.1:8080:8080 -v collab_data:/data \\
   -e COIM_EDITOR_TOKEN="replace-with-strong-token" \\
-  -e COIM_VIEWER_TOKEN="replace-with-viewer-token" \\
   coim-collab-server:0.1.0</code></pre></div>
-<h2>Production Checklist</h2>
-<ul>
-  <li>Terminate TLS (<code>wss://</code>) in Nginx, Caddy, or Traefik with WebSocket <code>Upgrade</code> headers and <code>120s</code> read timeout.</li>
-  <li>Replace <code>StaticTokenAuthProvider</code> with your JWT/OIDC <code>CollabAuthProvider</code> implementation.</li>
-  <li>Plug in <code>BpmnCollabServerValidator</code> and/or <code>ErdCollabServerValidator</code> for server-side structural validation.</li>
-  <li>Back up the <code>/data</code> volume containing <code>FileSystemCollabStorage</code> JSONL logs and periodic snapshots.</li>
-</ul>
-<p>Full guide: <a href="https://github.com/coimstark/coim-diagramming/blob/main/docs/server-deployment.md" target="_blank" rel="noopener">docs/server-deployment.md</a>.</p>`,
+<p>See <a href="https://github.com/coimstark/coim-diagramming/blob/main/docs/server-deployment.md" target="_blank" rel="noopener">docs/server-deployment.md</a> for TLS proxy and auth hook examples.</p>`,
   },
   {
     slug: 'security-integration',
     title: 'Security Integration',
     summary: 'XML safety guards, SVG color sanitization, server-side RBAC, and vulnerability reporting.',
     html: `
-<h2>Hardened Parsers &amp; Exporters</h2>
 <ul>
-  <li><strong>XML Security (<code>coim_bpmn_moddle</code>):</strong> Blocks DTD/entity expansion attacks and enforces maximum payload size and nesting depth limits.</li>
-  <li><strong>SVG Sanitization (<code>coim_bpmn_viewer_core</code>, <code>coim_erd_core</code>):</strong> Escapes XML text/attributes and restricts CSS color values to safe hex, <code>rgb()/hsl()</code>, and named literals (blocking <code>url()</code>, <code>expression()</code>, and script injection).</li>
-</ul>
-<h2>Collaboration Authorization</h2>
-<p>All roles (<code>owner</code>, <code>editor</code>, <code>commenter</code>, <code>viewer</code>) are enforced server-side on every mutation, comment, and history restore — never solely through hidden client buttons. Configure <code>maxOpsPerSecond</code> and payload limits on <code>CollabServer</code>.</p>
-<p>Report security vulnerabilities privately via <a href="https://github.com/coimstark/coim-diagramming/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a>.</p>`,
-  },
-  {
-    slug: 'extensibility',
-    title: 'Extensibility',
-    summary: 'Registering custom moddle descriptors, lint rules, renderers, palette/context-pad/properties providers, and templates.',
-    html: `
-<h2>Extension Points</h2>
-<ul>
-  <li><strong>Custom Moddle Descriptors:</strong> Pass <code>additionalPackages</code> to <code>BpmnModdle</code>, <code>CoimBpmnViewerController</code>, or <code>CoimBpmnController</code>.</li>
-  <li><strong>Custom Lint Rules:</strong> Subclass <code>BpmnLintRule</code> and pass via <code>customLintRules</code>.</li>
-  <li><strong>Custom Renderers:</strong> Register <code>DiagramElementRenderer</code> instances on <code>customRenderers</code>.</li>
-  <li><strong>UI Providers:</strong> Extend <code>BpmnPaletteProvider</code>, <code>BpmnContextPadProvider</code>, or <code>BpmnPropertiesProvider</code> with explicit priorities.</li>
-  <li><strong>Custom Collab Transports &amp; Storage:</strong> Implement <code>CollabTransport</code>, <code>CollabAuthProvider</code>, <code>CollabStorage</code>, or <code>CollabServerDomainValidator</code>.</li>
+  <li><strong>XML Security:</strong> Blocks DTD/entity expansion and enforces payload size and nesting depth limits.</li>
+  <li><strong>SVG Sanitization:</strong> Escapes XML text/attributes and restricts colors to safe hex/functional literals.</li>
+  <li><strong>Collab RBAC:</strong> Enforces <code>owner</code>, <code>editor</code>, <code>commenter</code>, and <code>viewer</code> server-side on every mutation.</li>
 </ul>`,
   },
   {
@@ -466,72 +482,32 @@ docker run -d --name coim-collab --memory=256m --read-only \\
     <tr><td>5,000 nodes</td><td class="num">10,001</td><td class="num">166.54 ms</td><td class="num">4.48 / 4.86 ms</td><td class="num">100%</td><td class="num">0.27 ms</td></tr>
   </tbody>
 </table></div>
-<h2>Ecosystem Native AOT Highlights (macOS ARM64)</h2>
-<ul>
-  <li><strong>BPMN 500-node Viewer vs Modeler (5 warmups + 20 alternating runs):</strong> Viewer init <code>0.123 ms</code> vs Modeler <code>0.209 ms</code>; import median <code>8.27 ms</code> vs <code>8.38 ms</code>; isolated subprocess peak RSS <code>57.0 MiB</code> vs <code>58.1 MiB</code>.</li>
-  <li><strong>ERD 1,000 tables / 999 relationships:</strong> SQL parse <code>25.29 ms</code>, auto-layout <code>0.55 ms</code>, scene build <code>1.17 ms</code>, JSON round-trip <code>12.92 ms</code>.</li>
-  <li><strong>Collab 1,000 burst ops:</strong> <code>1,000/1,000</code> delivered, <code>293.2 B/op</code> avg, cold reconnect catch-up <code>9.03 ms</code>.</li>
-</ul>
-<p>Note: Hardware frame timings reflect macOS ARM64 Metal Impeller and are not extrapolated to smartphone SoCs.</p>`,
+<p>Measured on macOS ARM64 Metal Impeller; not extrapolated to smartphone SoCs.</p>`,
   },
   {
     slug: 'troubleshooting',
     title: 'Troubleshooting',
-    summary: 'Solutions for SDK constraints, WebSocket permissions, label overlaps, and missing BPMNDI.',
+    summary: 'Solutions for SDK constraints, unpublished workspace packages, WebSocket permissions, and missing BPMNDI.',
     html: `
-<h2>Common Issues</h2>
 <ul>
+  <li><strong><code>pub add</code> says package not found:</strong> Only 12 packages are currently live on <code>pub.dev</code> (<code>0.1.0</code>). Check the <a href="/packages/">availability badge</a> and use Git path dependencies for queued or workspace-preview packages.</li>
   <li><strong>Flutter version mismatch:</strong> Upgrade to Flutter <code>3.50.3</code>+ / Dart <code>3.14.3</code>+.</li>
   <li><strong>Web build fails:</strong> Coim is intentionally native-only (Android, iOS, iPadOS, macOS, Windows, Linux).</li>
-  <li><strong>Blank BPMN canvas:</strong> Check <code>result.warnings</code>; DI-less XML needs <code>BpmnAutoLayout().layoutXml(xml)</code> and bounded layout constraints.</li>
-  <li><strong>macOS sandbox blocks WebSocket:</strong> Enable <code>com.apple.security.network.client</code> in both entitlements files.</li>
-  <li><strong>Android blocks WebSocket:</strong> Add <code>INTERNET</code> permission and use <code>wss://</code> in production.</li>
-  <li><strong>Conflicts banner appears:</strong> Offline edits conflicted with concurrent authoritative edits — use Review to Retry or Dismiss.</li>
+  <li><strong>Blank BPMN canvas:</strong> DI-less XML needs <code>BpmnAutoLayout().layoutXml(xml)</code> and bounded layout constraints.</li>
 </ul>`,
   },
   {
     slug: 'migration-and-versioning',
-    title: 'Migration & Versioning',
-    summary: 'SemVer policy across 19 packages, migration from bpmn-dart, and OIDC tag publishing conventions.',
+    title: 'Migration & 49-Package Publication Plan',
+    summary: 'SemVer policy, pre-Coim renames, and the resumable 4-wave pub.dev publication plan.',
     html: `
-<h2>Package Renames from <code>baseline-bpmn-dart-v0.1.0</code></h2>
-<div class="table-wrap"><table>
-  <thead><tr><th>Pre-Coim Package</th><th>Coim Package(s)</th></tr></thead>
-  <tbody>
-    <tr><td><code>diagram_core</code></td><td><code>coim_diagram_scene</code> + <code>coim_diagram_core</code></td></tr>
-    <tr><td><code>diagram_flutter</code></td><td><code>coim_diagram_flutter_viewer</code> + <code>coim_diagram_flutter</code></td></tr>
-    <tr><td><code>bpmn_moddle</code></td><td><code>coim_bpmn_moddle</code></td></tr>
-    <tr><td><code>bpmn_modeler</code></td><td><code>coim_bpmn_viewer_core</code> + <code>coim_feel</code> + <code>coim_bpmn_modeler</code></td></tr>
-    <tr><td><code>bpmn_flutter</code></td><td><code>coim_flutter_bpmnviewer</code> or <code>coim_flutter_bpmn</code></td></tr>
-  </tbody>
-</table></div>
-<h2>Tag Conventions</h2>
+<h2>Current Publication Waves</h2>
+<p><code>tools/release/ecosystem_manifest.json</code> tracks all 49 packages (44 at <code>0.1.0</code>, 5 at <code>0.1.1</code>) respecting <code>pub.dev</code>'s 12 new-packages/day rate limit:</p>
 <ul>
-  <li><strong>Per-package OIDC publishing:</strong> <code>&lt;package_name&gt;-v&lt;version&gt;</code> (e.g. <code>coim_flutter_bpmn-v0.1.1</code>).</li>
-  <li><strong>Ecosystem GitHub release:</strong> <code>coim-ecosystem-v&lt;version&gt;</code> (disjoint so GitHub releases never trigger duplicate pub uploads).</li>
+  <li><strong>Wave 1 (snapshot <code>22d1d50</code>):</strong> Finish the remaining 7 queued <code>0.1.0</code> packages and transfer all 19 to verified publisher <code>coim.uk</code>.</li>
+  <li><strong>Wave 2 (<code>main</code>):</strong> Publish 5 <code>0.1.1</code> updates (incl. <code>coim_feel 0.1.1</code> before DMN) + first 12 new packages (DMN, CMMN, UML core/modeler/viewer).</li>
+  <li><strong>Wave 3 (<code>main</code>):</strong> Next 12 new packages (CMMN collab, UML SDK/collab, Flowchart/Mind Map/Workflow foundations &amp; viewers).</li>
+  <li><strong>Wave 4 (<code>main</code>):</strong> Final 6 new packages (Flowchart, Mind Map, Workflow full SDKs &amp; collab adapters).</li>
 </ul>`,
-  },
-  {
-    slug: 'application-data-integration',
-    title: 'Backend API, File & Controller Integration',
-    summary: 'Load diagrams from APIs, local files, bytes, or programmatic builders and drive live execution monitoring without SDK networking.',
-    html: `
-<h2>Beyond <code>.asset()</code></h2>
-<p>Every Coim viewer and full SDK accepts application-supplied strings, bytes, local <code>File</code> handles, parsed domain documents, and programmatic controllers with zero mandatory networking dependencies.</p>
-<pre><code>// External backend BPMN execution monitor
-final ctrl = CoimBpmnViewerController();
-ctrl.importXml(apiResponseXml);
-ctrl.applyExecutionState(apiStatuses);
-ctrl.setBadge('Task_Approve', 'SLA 18m');
-ctrl.focusElement('Task_Approve', zoom: 1.15);
-
-// ERD table &amp; column explorer
-final erd = CoimErdViewerController();
-erd.importSql(backendDdl, dialect: ErdDialect.postgresql);
-erd.focusTable('orders');
-erd.focusColumn('orders', 'customer_id');
-erd.setTableBadge('orders', '1.2M rows');</code></pre>
-<h2>All 8 Domains (Workspace Preview)</h2>
-<p>DMN 1.3 (<code>coim_flutter_dmn</code>), CMMN 1.1 (<code>coim_flutter_cmmn</code>), UML 2.5 covering all 14 diagram types (<code>coim_flutter_uml</code>), Flowchart (<code>coim_flutter_flowchart</code>), Mind Map (<code>coim_flutter_mindmap</code>), and Workflow (<code>coim_flutter_workflow</code>) share identical viewer/editor/controller conventions. These 30 new packages and the <code>0.1.1</code> BPMN/ERD/FEEL updates currently live in the repository workspace and are not yet published on <code>pub.dev</code>.</p>`,
   },
 ];

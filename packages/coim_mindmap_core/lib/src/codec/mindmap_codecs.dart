@@ -48,31 +48,79 @@ final class MindMapOpmlCodec {
 
   MindMapDocument decode(String opml) {
     final doc = XmlDocument.parse(opml);
-    final body = doc.rootElement.childElements.where((e) => e.localName == 'body').firstOrNull;
-    final first = body?.childElements.where((e) => e.localName == 'outline').firstOrNull;
+    final head = doc.rootElement.childElements
+        .where((e) => e.localName == 'head')
+        .firstOrNull;
+    final headTitle = head?.childElements
+        .where((e) => e.localName == 'title')
+        .firstOrNull
+        ?.innerText
+        .trim();
+    final mapTitle = (headTitle != null && headTitle.isNotEmpty)
+        ? headTitle
+        : 'Map';
+    final body = doc.rootElement.childElements
+        .where((e) => e.localName == 'body')
+        .firstOrNull;
+    final topOutlines =
+        body?.childElements.where((e) => e.localName == 'outline').toList() ??
+        const <XmlElement>[];
     var seq = 0;
     MindMapTopic read(XmlElement e) => MindMapTopic(
       id: 't_${++seq}',
       title: e.getAttribute('text') ?? 'Topic',
       notes: e.getAttribute('_note') ?? '',
-      children: e.childElements.where((c) => c.localName == 'outline').map(read).toList(),
+      children: e.childElements
+          .where((c) => c.localName == 'outline')
+          .map(read)
+          .toList(),
     );
-    return MindMapDocument(id: 'mm_opml', root: first == null ? MindMapTopic(id: 'root', title: 'Map') : read(first));
+    if (topOutlines.isEmpty) {
+      return MindMapDocument(
+        id: 'mm_opml',
+        root: MindMapTopic(id: 'root', title: mapTitle),
+      );
+    }
+    if (topOutlines.length == 1) {
+      return MindMapDocument(id: 'mm_opml', root: read(topOutlines.first));
+    }
+    return MindMapDocument(
+      id: 'mm_opml',
+      root: MindMapTopic(
+        id: 'root',
+        title: mapTitle,
+        children: topOutlines.map(read).toList(),
+      ),
+    );
   }
 }
 
-/// Indented Markdown bullet-list import/export codec.
+/// Indented Markdown heading & bullet-list import/export codec with notes.
 final class MindMapMarkdownCodec {
   const MindMapMarkdownCodec();
 
+  static final RegExp _headingPattern = RegExp(r'^(#{1,6})\s+(.*)$');
+
   String encode(MindMapDocument doc) {
     final sb = StringBuffer()..writeln('# ${doc.root.title}');
+    if (doc.root.notes.isNotEmpty) {
+      for (final noteLine in doc.root.notes.split('\n')) {
+        sb.writeln('> $noteLine');
+      }
+    }
     void write(MindMapTopic t, int depth) {
-      sb.writeln('${'  ' * depth}- ${t.title}');
+      final prefix = '  ' * depth;
+      sb.writeln('$prefix- ${t.title}');
+      if (t.notes.isNotEmpty) {
+        for (final noteLine in t.notes.split('\n')) {
+          sb.writeln('$prefix  > $noteLine');
+        }
+      }
       for (final c in t.children) {
         write(c, depth + 1);
       }
     }
+
     for (final c in doc.root.children) {
       write(c, 0);
     }
@@ -80,50 +128,139 @@ final class MindMapMarkdownCodec {
   }
 
   MindMapDocument decode(String md) {
-    final lines = md.split('\n').where((l) => l.trim().isNotEmpty).toList();
+    final rawLines = md.replaceAll('\r\n', '\n').split('\n');
     var rootTitle = 'Central Topic';
     var seq = 0;
-    final stack = <(int, MindMapTopic)>[];
+    var seenH1 = false;
+    final headingStack = <(int, MindMapTopic)>[];
+    final bulletStack = <(int, MindMapTopic)>[];
     MindMapTopic? root;
-    for (final line in lines) {
-      final t = line.trimLeft();
-      if (t.startsWith('# ')) {
-        rootTitle = t.substring(2).trim();
-        root = MindMapTopic(id: 'root', title: rootTitle);
-        stack
-          ..clear()
-          ..add((-1, root));
-      } else if (t.startsWith('- ') || t.startsWith('* ')) {
-        root ??= MindMapTopic(id: 'root', title: rootTitle);
-        if (stack.isEmpty) stack.add((-1, root));
-        final indent = line.length - t.length;
-        final node = MindMapTopic(id: 't_${++seq}', title: t.substring(2).trim());
-        while (stack.length > 1 && stack.last.$1 >= indent) {
-          stack.removeLast();
+    MindMapTopic? lastTopic;
+
+    void appendNote(MindMapTopic target, String line) {
+      final cleaned = line.startsWith('> ')
+          ? line.substring(2).trimRight()
+          : (line == '>' ? '' : line.trim());
+      if (cleaned.isEmpty) return;
+      target.notes = target.notes.isEmpty ? cleaned : '${target.notes}\n$cleaned';
+    }
+
+    for (final rawLine in rawLines) {
+      if (rawLine.trim().isEmpty) continue;
+      final expanded = rawLine.replaceAll('\t', '  ');
+      final trimmedLeft = expanded.trimLeft();
+      final indent = expanded.length - trimmedLeft.length;
+
+      final headingMatch = _headingPattern.firstMatch(trimmedLeft);
+      if (headingMatch != null) {
+        final level = headingMatch.group(1)!.length;
+        final title = headingMatch.group(2)!.trim();
+        if (level == 1 && !seenH1) {
+          seenH1 = true;
+          rootTitle = title.isEmpty ? 'Central Topic' : title;
+          if (root == null) {
+            root = MindMapTopic(id: 'root', title: rootTitle);
+          } else {
+            root.title = rootTitle;
+          }
+          headingStack
+            ..clear()
+            ..add((1, root));
+          bulletStack.clear();
+          lastTopic = root;
+        } else {
+          final targetLevel = level == 1 ? 2 : level;
+          root ??= MindMapTopic(id: 'root', title: rootTitle);
+          if (headingStack.isEmpty) headingStack.add((1, root));
+          final node = MindMapTopic(
+            id: 't_${++seq}',
+            title: title.isEmpty ? 'Topic' : title,
+          );
+          while (headingStack.length > 1 &&
+              headingStack.last.$1 >= targetLevel) {
+            headingStack.removeLast();
+          }
+          headingStack.last.$2.children.add(node);
+          headingStack.add((targetLevel, node));
+          bulletStack.clear();
+          lastTopic = node;
         }
-        stack.last.$2.children.add(node);
-        stack.add((indent, node));
+      } else if (trimmedLeft.startsWith('- ') || trimmedLeft.startsWith('* ')) {
+        root ??= MindMapTopic(id: 'root', title: rootTitle);
+        if (headingStack.isEmpty) headingStack.add((1, root));
+        final node = MindMapTopic(
+          id: 't_${++seq}',
+          title: trimmedLeft.substring(2).trim(),
+        );
+        while (bulletStack.isNotEmpty && bulletStack.last.$1 >= indent) {
+          bulletStack.removeLast();
+        }
+        final parent = bulletStack.isNotEmpty
+            ? bulletStack.last.$2
+            : headingStack.last.$2;
+        parent.children.add(node);
+        bulletStack.add((indent, node));
+        lastTopic = node;
+      } else {
+        root ??= MindMapTopic(id: 'root', title: rootTitle);
+        appendNote(lastTopic ?? root, trimmedLeft);
       }
     }
-    return MindMapDocument(id: 'mm_md', root: root ?? MindMapTopic(id: 'root', title: rootTitle));
+    return MindMapDocument(
+      id: 'mm_md',
+      root: root ?? MindMapTopic(id: 'root', title: rootTitle),
+    );
   }
 }
 
-/// FreeMind `.mm` XML import/export codec.
+/// FreeMind `.mm` XML import/export codec with `<richcontent>` notes & `<icon>`.
 final class MindMapFreeMindCodec {
   const MindMapFreeMindCodec();
 
   String encode(MindMapDocument doc) {
     final b = XmlBuilder();
-    b.element('map', attributes: const {'version': '1.0.1'}, nest: () => _write(b, doc.root));
+    b.element(
+      'map',
+      attributes: const {'version': '1.0.1'},
+      nest: () => _write(b, doc.root),
+    );
     return b.buildDocument().toXmlString(pretty: true);
   }
 
   void _write(XmlBuilder b, MindMapTopic t) {
     b.element(
       'node',
-      attributes: {'ID': t.id, 'TEXT': t.title, if (t.collapsed) 'FOLDED': 'true'},
+      attributes: <String, String>{
+        'ID': t.id,
+        'TEXT': t.title,
+        if (t.collapsed) 'FOLDED': 'true',
+        if (t.colorHex != null) 'COLOR': t.colorHex!,
+      },
       nest: () {
+        for (final icon in t.icons) {
+          b.element('icon', attributes: <String, String>{'BUILTIN': icon});
+        }
+        if (t.notes.isNotEmpty) {
+          b.element(
+            'richcontent',
+            attributes: const <String, String>{'TYPE': 'NOTE'},
+            nest: () {
+              b.element(
+                'html',
+                nest: () {
+                  b.element(
+                    'body',
+                    nest: () {
+                      for (final line in t.notes.split('\n')) {
+                        b.element('p', nest: line);
+                      }
+                    },
+                  );
+                },
+              );
+            },
+          );
+        }
         for (final c in t.children) {
           _write(b, c);
         }
@@ -131,16 +268,71 @@ final class MindMapFreeMindCodec {
     );
   }
 
+  String _extractRichContentText(XmlElement rc) {
+    final blocks = rc.descendants
+        .whereType<XmlElement>()
+        .where((e) => e.localName == 'p' || e.localName == 'li')
+        .toList();
+    if (blocks.isNotEmpty) {
+      return blocks
+          .map((e) => e.innerText.replaceAll(RegExp(r'\s+'), ' ').trim())
+          .where((s) => s.isNotEmpty)
+          .join('\n');
+    }
+    return rc.innerText
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty)
+        .join('\n');
+  }
+
   MindMapDocument decode(String xml) {
     final doc = XmlDocument.parse(xml);
-    final rootEl = doc.rootElement.childElements.where((e) => e.localName == 'node').firstOrNull;
+    final rootEl = doc.rootElement.childElements
+        .where((e) => e.localName == 'node')
+        .firstOrNull;
     var seq = 0;
-    MindMapTopic read(XmlElement e) => MindMapTopic(
-      id: e.getAttribute('ID') ?? 'fm_${++seq}',
-      title: e.getAttribute('TEXT') ?? 'Topic',
-      collapsed: e.getAttribute('FOLDED') == 'true',
-      children: e.childElements.where((c) => c.localName == 'node').map(read).toList(),
+    MindMapTopic read(XmlElement e) {
+      final icons = <String>[];
+      final noteParts = <String>[];
+      final children = <MindMapTopic>[];
+      for (final child in e.childElements) {
+        switch (child.localName) {
+          case 'icon':
+            final builtin =
+                child.getAttribute('BUILTIN') ?? child.getAttribute('name');
+            if (builtin != null && builtin.trim().isNotEmpty) {
+              icons.add(builtin.trim());
+            }
+          case 'richcontent':
+            final type = child.getAttribute('TYPE')?.toUpperCase();
+            if (type == null || type == 'NOTE') {
+              final text = _extractRichContentText(child);
+              if (text.isNotEmpty) noteParts.add(text);
+            }
+          case 'node':
+            children.add(read(child));
+        }
+      }
+      final color = e.getAttribute('COLOR');
+      return MindMapTopic(
+        id: e.getAttribute('ID') ?? 'fm_${++seq}',
+        title: e.getAttribute('TEXT') ?? 'Topic',
+        notes: noteParts.join('\n'),
+        collapsed: e.getAttribute('FOLDED') == 'true',
+        colorHex: (color != null && color.trim().isNotEmpty)
+            ? color.trim()
+            : null,
+        icons: icons,
+        children: children,
+      );
+    }
+
+    return MindMapDocument(
+      id: 'mm_fm',
+      root: rootEl == null
+          ? MindMapTopic(id: 'root', title: 'Map')
+          : read(rootEl),
     );
-    return MindMapDocument(id: 'mm_fm', root: rootEl == null ? MindMapTopic(id: 'root', title: 'Map') : read(rootEl));
   }
 }

@@ -306,6 +306,18 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
           interactive: widget.interactive,
           enableSelection: widget.enableSelection,
         );
+    if (!_ownsController) {
+      if (widget.theme != null && widget.theme != _controller.theme) {
+        _controller.updateTheme(widget.theme!, notify: false);
+      }
+      _controller.interactive = widget.interactive;
+      _controller.enableSelection = widget.enableSelection;
+      for (final renderer in widget.customRenderers) {
+        if (!_controller.rendererRegistry.renderers.contains(renderer)) {
+          _controller.rendererRegistry.register(renderer);
+        }
+      }
+    }
     _selUnsub = _controller.viewer.eventBus.on('selection.changed', (_) {
       widget.onSelectionChanged?.call(_controller.selection.selectedElements);
       return null;
@@ -379,6 +391,7 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
                   _isLoading = false;
                   _error = err;
                 });
+                widget.onError?.call(err);
               });
       }
     } catch (err) {

@@ -48,11 +48,23 @@ class _CollabBpmnStudioPageState extends State<CollabBpmnStudioPage> {
   int _activeMobileTab = 0;
   bool _showComments = false;
   String? _error;
+  bool _disposed = false;
 
   @override
   void initState() {
     super.initState();
     _bootstrap();
+  }
+
+  @override
+  void didUpdateWidget(covariant CollabBpmnStudioPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.darkMode != widget.darkMode && _ready) {
+      final theme = widget.darkMode ? BpmnThemeData.dark() : BpmnThemeData.light();
+      _ctrlA.updateTheme(theme);
+      _ctrlB.updateTheme(theme);
+      _monitorCtrl.updateTheme(theme);
+    }
   }
 
   Future<void> _bootstrap() async {
@@ -88,6 +100,10 @@ class _CollabBpmnStudioPageState extends State<CollabBpmnStudioPage> {
         },
       );
       await server.start(port: 0);
+      if (_disposed || !mounted) {
+        await server.stop();
+        return;
+      }
       _server = server;
 
       _adapterA = BpmnCollabAdapter(
@@ -147,6 +163,10 @@ class _CollabBpmnStudioPageState extends State<CollabBpmnStudioPage> {
       await _sessA!.connect();
       await _sessB!.connect();
       await _sessM!.connect();
+      if (_disposed || !mounted) {
+        await server.stop();
+        return;
+      }
 
       _bridgeA = CoimCollabCanvasBridge(
         session: _sessA!,
@@ -175,6 +195,7 @@ class _CollabBpmnStudioPageState extends State<CollabBpmnStudioPage> {
 
   @override
   void dispose() {
+    _disposed = true;
     _bridgeA?.dispose();
     _bridgeB?.dispose();
     _bridgeM?.dispose();
@@ -376,6 +397,8 @@ class _CollabErdStudioPageState extends State<CollabErdStudioPage> {
   CoimCollabCanvasBridge? _bridgeA;
   CoimCollabCanvasBridge? _bridgeB;
   bool _ready = false;
+  bool _disposed = false;
+  String? _error;
   int _mobileTab = 0;
 
   @override
@@ -384,90 +407,113 @@ class _CollabErdStudioPageState extends State<CollabErdStudioPage> {
     _bootstrap();
   }
 
+  @override
+  void didUpdateWidget(covariant CollabErdStudioPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.darkMode != widget.darkMode && _ready) {
+      final theme = widget.darkMode ? ErdThemeData.dark() : ErdThemeData.light();
+      _ctrlA.updateTheme(theme);
+      _ctrlB.updateTheme(theme);
+    }
+  }
+
   Future<void> _bootstrap() async {
-    final theme = widget.darkMode ? ErdThemeData.dark() : ErdThemeData.light();
-    final sample = sampleSqlSchemas.first;
-    _ctrlA = CoimErdController(theme: theme)
-      ..importSql(sample.sql, dialect: sample.dialect, documentName: sample.title);
-    _ctrlB = CoimErdController(theme: theme)
-      ..importSql(sample.sql, dialect: sample.dialect, documentName: sample.title);
+    try {
+      final theme = widget.darkMode ? ErdThemeData.dark() : ErdThemeData.light();
+      final sample = sampleSqlSchemas.first;
+      _ctrlA = CoimErdController(theme: theme)
+        ..importSql(sample.sql, dialect: sample.dialect, documentName: sample.title);
+      _ctrlB = CoimErdController(theme: theme)
+        ..importSql(sample.sql, dialect: sample.dialect, documentName: sample.title);
 
-    final server = CollabServer(
-      authProvider: StaticTokenAuthProvider(
-        tokens: const <String, CollabAuthPrincipal>{
-          'tok-a': CollabAuthPrincipal(
-            userId: 'alice',
-            displayName: 'Alice',
-            defaultRole: CollabRole.owner,
-          ),
-          'tok-b': CollabAuthPrincipal(
-            userId: 'bob',
-            displayName: 'Bob',
-            defaultRole: CollabRole.editor,
-          ),
+      final server = CollabServer(
+        authProvider: StaticTokenAuthProvider(
+          tokens: const <String, CollabAuthPrincipal>{
+            'tok-a': CollabAuthPrincipal(
+              userId: 'alice',
+              displayName: 'Alice',
+              defaultRole: CollabRole.owner,
+            ),
+            'tok-b': CollabAuthPrincipal(
+              userId: 'bob',
+              displayName: 'Bob',
+              defaultRole: CollabRole.editor,
+            ),
+          },
+        ),
+        validators: const <String, CollabServerDomainValidator>{
+          'erd': ErdCollabServerValidator(),
         },
-      ),
-      validators: const <String, CollabServerDomainValidator>{
-        'erd': ErdCollabServerValidator(),
-      },
-    );
-    await server.start(port: 0);
-    _server = server;
+      );
+      await server.start(port: 0);
+      if (_disposed || !mounted) {
+        await server.stop();
+        return;
+      }
+      _server = server;
 
-    _adapterA = ErdCollabAdapter(
-      modeler: _ctrlA.modeler,
-      documentId: 'studio_erd',
-      clientId: 'erd_alice',
-      userId: 'alice',
-    );
-    _adapterB = ErdCollabAdapter(
-      modeler: _ctrlB.modeler,
-      documentId: 'studio_erd',
-      clientId: 'erd_bob',
-      userId: 'bob',
-    );
-    _txA = WebSocketCollabTransport(uri: server.wsUri, authToken: 'tok-a');
-    _txB = WebSocketCollabTransport(uri: server.wsUri, authToken: 'tok-b');
-    _sessA = CollabSessionController(
-      documentId: 'studio_erd',
-      domain: 'erd',
-      clientId: 'erd_alice',
-      userId: 'alice',
-      displayName: 'Alice',
-      colorHex: '#2563EB',
-      transport: _txA!,
-      adapter: _adapterA,
-    );
-    _sessB = CollabSessionController(
-      documentId: 'studio_erd',
-      domain: 'erd',
-      clientId: 'erd_bob',
-      userId: 'bob',
-      displayName: 'Bob',
-      colorHex: '#8B5CF6',
-      transport: _txB!,
-      adapter: _adapterB,
-    );
-    await _sessA!.connect();
-    await _sessB!.connect();
+      _adapterA = ErdCollabAdapter(
+        modeler: _ctrlA.modeler,
+        documentId: 'studio_erd',
+        clientId: 'erd_alice',
+        userId: 'alice',
+      );
+      _adapterB = ErdCollabAdapter(
+        modeler: _ctrlB.modeler,
+        documentId: 'studio_erd',
+        clientId: 'erd_bob',
+        userId: 'bob',
+      );
+      _txA = WebSocketCollabTransport(uri: server.wsUri, authToken: 'tok-a');
+      _txB = WebSocketCollabTransport(uri: server.wsUri, authToken: 'tok-b');
+      _sessA = CollabSessionController(
+        documentId: 'studio_erd',
+        domain: 'erd',
+        clientId: 'erd_alice',
+        userId: 'alice',
+        displayName: 'Alice',
+        colorHex: '#2563EB',
+        transport: _txA!,
+        adapter: _adapterA,
+      );
+      _sessB = CollabSessionController(
+        documentId: 'studio_erd',
+        domain: 'erd',
+        clientId: 'erd_bob',
+        userId: 'bob',
+        displayName: 'Bob',
+        colorHex: '#8B5CF6',
+        transport: _txB!,
+        adapter: _adapterB,
+      );
+      await _sessA!.connect();
+      await _sessB!.connect();
+      if (_disposed || !mounted) {
+        await server.stop();
+        return;
+      }
 
-    _bridgeA = CoimCollabCanvasBridge(
-      session: _sessA!,
-      viewport: _ctrlA.viewport,
-      selection: _ctrlA.selection,
-      scene: _ctrlA.scene,
-    );
-    _bridgeB = CoimCollabCanvasBridge(
-      session: _sessB!,
-      viewport: _ctrlB.viewport,
-      selection: _ctrlB.selection,
-      scene: _ctrlB.scene,
-    );
-    if (mounted) setState(() => _ready = true);
+      _bridgeA = CoimCollabCanvasBridge(
+        session: _sessA!,
+        viewport: _ctrlA.viewport,
+        selection: _ctrlA.selection,
+        scene: _ctrlA.scene,
+      );
+      _bridgeB = CoimCollabCanvasBridge(
+        session: _sessB!,
+        viewport: _ctrlB.viewport,
+        selection: _ctrlB.selection,
+        scene: _ctrlB.scene,
+      );
+      if (mounted) setState(() => _ready = true);
+    } catch (err) {
+      if (mounted) setState(() => _error = '$err');
+    }
   }
 
   @override
   void dispose() {
+    _disposed = true;
     _bridgeA?.dispose();
     _bridgeB?.dispose();
     _sessA?.dispose();
@@ -484,6 +530,9 @@ class _CollabErdStudioPageState extends State<CollabErdStudioPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_error != null) {
+      return Center(child: Text('ERD Collaboration failed to start: $_error'));
+    }
     if (!_ready) {
       return const Center(child: CircularProgressIndicator.adaptive());
     }

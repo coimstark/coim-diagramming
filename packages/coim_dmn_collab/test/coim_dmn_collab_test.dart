@@ -110,6 +110,48 @@ void main() {
       expect(mA.definitions!.inputDataById('inp_score'), isNotNull);
       expect(mB.definitions!.decisionById('dec_tier')!.bounds!.x, 160);
 
+      // Rename + table cell edit sync cleanly over WebSocket
+      mA.dmnModeling.updateNodeDetails('dec_tier', name: 'Risk Tier', typeRef: 'string');
+      mA.dmnModeling.setRuleCell('dec_tier', ruleIndex: 0, isInput: false, columnIndex: 0, expression: '"prime"');
+      await Future<void>.delayed(const Duration(milliseconds: 140));
+      expect(mB.definitions!.decisionById('dec_tier')!.name, 'Risk Tier');
+      final dtB = mB.definitions!.decisionById('dec_tier')!.decisionLogic! as DmnDecisionTable;
+      expect(dtB.rules.first.outputEntries.first, '"prime"');
+
+      // Remote ops must not pollute local commandStack undo!
+      final mFresh = HeadlessDmnModeler()..createBlankDiagram(name: 'Fresh');
+      final aFresh = DmnCollabAdapter(
+        modeler: mFresh,
+        documentId: 'dmn_fresh',
+        clientId: 'c_f',
+        userId: 'carol',
+      );
+      final createOp = CollabOperation(
+        opId: 'remote_1',
+        clientId: 'c_x',
+        userId: 'dave',
+        documentId: 'dmn_fresh',
+        baseRevision: 0,
+        timestampUtc: DateTime.utc(2026, 12, 19),
+        mutations: const <CollabMutation>[
+          CreateElementMutation(
+            elementId: 'dec_remote',
+            elementType: DmnSceneBuilder.decisionType,
+            parentId: 'DMNDiagram_1',
+            x: 100,
+            y: 100,
+            width: 180,
+            height: 80,
+            properties: <String, Object?>{'name': 'Remote Decision'},
+          ),
+        ],
+      );
+      expect(aFresh.applyOperation(createOp, isRemote: true), isTrue);
+      expect(mFresh.definitions!.decisionById('dec_remote')?.name, 'Remote Decision');
+      expect(mFresh.canUndo, isFalse);
+      aFresh.dispose();
+      mFresh.dispose();
+
       sA.dispose();
       sB.dispose();
       aA.dispose();
@@ -121,6 +163,98 @@ void main() {
       await server.stop();
     },
   );
+
+  test('DmnCollabAdapter emits granular mutations with true inverses and validates ops', () {
+    final m = HeadlessDmnModeler()..createBlankDiagram();
+    final emitted = <CollabOperation>[];
+    final a = DmnCollabAdapter(
+      modeler: m,
+      documentId: 'dmn_g',
+      clientId: 'c_g',
+      userId: 'alice',
+    )..onLocalOperation = emitted.add;
+
+    final dec = m.dmnModeling.createDecision(id: 'd1', name: 'Dec 1');
+    final inp = m.dmnModeling.createInputData(id: 'i1', name: 'Inp 1');
+    m.dmnModeling.connect(inp.id, dec.id, id: 'r1');
+    m.dmnModeling.updateNodeDetails(dec.id, name: 'Renamed', typeRef: 'string');
+    m.dmnModeling.setHitPolicy(dec.id, DmnHitPolicy.first);
+    m.dmnModeling.setRuleCell(dec.id, ruleIndex: 0, isInput: true, columnIndex: 0, expression: '>= 10');
+    m.dmnModeling.addInputClause(dec.id, label: 'Flag', expression: 'flag');
+    m.dmnModeling.setLiteralExpression(dec.id, 'score + 1');
+    m.dmnModeling.setContextEntry(dec.id, index: 0, name: 'x', expression: '2');
+    m.dmnModeling.runAutoLayout();
+
+    expect(emitted[0].mutations.single, isA<CreateElementMutation>());
+    expect(emitted[0].inverseMutations!.single, isA<DeleteElementMutation>());
+    expect(emitted[1].mutations.single, isA<CreateElementMutation>());
+    expect(emitted[2].mutations.single, isA<CreateConnectionMutation>());
+    expect(emitted[3].mutations.single, isA<UpdatePropertiesMutation>());
+    expect(emitted[4].mutations.single, isA<UpdatePropertiesMutation>());
+    expect(emitted[5].mutations.single, isA<UpdatePropertiesMutation>());
+    expect(emitted[6].mutations.single, isA<UpdatePropertiesMutation>());
+    expect(emitted[7].mutations.single, isA<UpdatePropertiesMutation>());
+    expect(emitted[8].mutations.single, isA<UpdatePropertiesMutation>());
+    // Only autoLayout uses documentReplace fallback.
+    expect(emitted[9].mutations.single, isA<DomainCustomMutation>());
+
+    final parents = a.parentMap();
+    expect(parents['DMNDiagram_1'], isNull);
+    expect(parents['d1'], 'DMNDiagram_1');
+    expect(parents['i1'], 'DMNDiagram_1');
+
+    final badConn = a.validateOperation(
+      CollabOperation(
+        opId: 'bad_c',
+        clientId: 'c_g',
+        userId: 'alice',
+        documentId: 'dmn_g',
+        baseRevision: 0,
+        timestampUtc: DateTime.utc(2026, 12, 19),
+        mutations: const <CollabMutation>[
+          CreateConnectionMutation(
+            connectionId: 'r_bad',
+            connectionType: DmnSceneBuilder.infoReqType,
+            sourceId: 'd1',
+            targetId: 'i1',
+            parentId: 'DMNDiagram_1',
+          ),
+        ],
+      ),
+    );
+    expect(badConn.isValid, isFalse);
+
+    const serverValidator = DmnCollabServerValidator();
+    final badTable = serverValidator.validateOperation(
+      operation: CollabOperation(
+        opId: 'bad_t',
+        clientId: 'c_g',
+        userId: 'alice',
+        documentId: 'dmn_g',
+        baseRevision: 0,
+        timestampUtc: DateTime.utc(2026, 12, 19),
+        mutations: <CollabMutation>[
+          UpdatePropertiesMutation(
+            elementId: 'd1',
+            properties: <String, Object?>{
+              'decisionTable': DmnDecisionTable(
+                id: 'dt_bad',
+                hitPolicy: DmnHitPolicy.unique,
+                aggregation: DmnBuiltinAggregator.sum,
+              ).toJson(),
+            },
+          ),
+        ],
+      ),
+      latestSnapshot: null,
+      committedOps: const <CollabOperation>[],
+    );
+    expect(badTable.isValid, isFalse);
+    expect(badTable.structuralErrors.length, greaterThanOrEqualTo(2));
+
+    a.dispose();
+    m.dispose();
+  });
 
   test(
     'DMN conflict resolver rejects requirement to concurrently deleted decision',

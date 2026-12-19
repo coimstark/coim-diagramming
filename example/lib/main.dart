@@ -13,26 +13,60 @@ import 'collab_demo_views.dart';
 import 'erd_studio_views.dart';
 import 'sample_diagrams.dart';
 
-/// All 13 modes showcased by Coim Studio covering all 8 domains, viewers, and collaboration.
+/// All 19 modes showcased by Coim Studio covering Viewer + Editor for all 8 domains plus collaboration.
 enum CoimStudioMode {
   bpmnViewer('BPMN Viewer', Icons.visibility_outlined),
-  bpmnEditor('BPMN Editor', Icons.account_tree_outlined),
+  bpmnEditor('BPMN', Icons.account_tree_outlined),
   erdViewer('ERD Viewer', Icons.table_view_outlined),
-  erdEditor('ERD Editor', Icons.schema_outlined),
+  erdEditor('ERD', Icons.schema_outlined),
+  dmnViewer('DMN Viewer', Icons.visibility_outlined),
   dmnEditor('DMN', Icons.grid_on_outlined),
+  cmmnViewer('CMMN Viewer', Icons.visibility_outlined),
   cmmnEditor('CMMN', Icons.work_outline),
+  umlViewer('UML Viewer', Icons.visibility_outlined),
   umlEditor('UML (14)', Icons.class_outlined),
+  flowchartViewer('Flowchart Viewer', Icons.visibility_outlined),
   flowchartEditor('Flowchart', Icons.mediation_outlined),
+  mindmapViewer('Mind Map Viewer', Icons.visibility_outlined),
   mindmapEditor('Mind Map', Icons.hub_outlined),
+  workflowViewer('Workflow Viewer', Icons.visibility_outlined),
   workflowEditor('Workflow', Icons.bolt_outlined),
   collabBpmn('Collab BPMN', Icons.groups_outlined),
   collabErd('Collab ERD', Icons.sync_alt_outlined),
-  liveMonitor('Live Monitor', Icons.monitor_heart_outlined);
+  liveMonitor('Monitor', Icons.monitor_heart_outlined);
 
   const CoimStudioMode(this.label, this.icon);
   final String label;
   final IconData icon;
+
+  bool get isViewer => name.endsWith('Viewer');
+
+  CoimStudioMode get primaryNavMode => switch (this) {
+        CoimStudioMode.bpmnViewer => CoimStudioMode.bpmnEditor,
+        CoimStudioMode.erdViewer => CoimStudioMode.erdEditor,
+        CoimStudioMode.dmnViewer => CoimStudioMode.dmnEditor,
+        CoimStudioMode.cmmnViewer => CoimStudioMode.cmmnEditor,
+        CoimStudioMode.umlViewer => CoimStudioMode.umlEditor,
+        CoimStudioMode.flowchartViewer => CoimStudioMode.flowchartEditor,
+        CoimStudioMode.mindmapViewer => CoimStudioMode.mindmapEditor,
+        CoimStudioMode.workflowViewer => CoimStudioMode.workflowEditor,
+        _ => this,
+      };
 }
+
+const List<CoimStudioMode> _primaryNavModes = <CoimStudioMode>[
+  CoimStudioMode.bpmnEditor,
+  CoimStudioMode.erdEditor,
+  CoimStudioMode.dmnEditor,
+  CoimStudioMode.cmmnEditor,
+  CoimStudioMode.umlEditor,
+  CoimStudioMode.flowchartEditor,
+  CoimStudioMode.mindmapEditor,
+  CoimStudioMode.workflowEditor,
+  CoimStudioMode.collabBpmn,
+  CoimStudioMode.collabErd,
+  CoimStudioMode.liveMonitor,
+];
 
 void main() {
   runApp(const BpmnExampleApp());
@@ -111,125 +145,218 @@ class _CoimStudioShell extends StatelessWidget {
   final VoidCallback onToggleDarkMode;
   final ValueChanged<Locale> onChangeLocale;
 
+  Widget _buildDomainScaffold({
+    required BuildContext context,
+    required String title,
+    required Widget body,
+    required bool isNarrow,
+    CoimStudioMode? viewerMode,
+    CoimStudioMode? editorMode,
+  }) {
+    final canSwitch = viewerMode != null && editorMode != null;
+    final inViewer = viewerMode != null && mode == viewerMode;
+    return Scaffold(
+      appBar: AppBar(
+        leading: isNarrow
+            ? PopupMenuButton<CoimStudioMode>(
+                tooltip: 'Switch Coim domain',
+                icon: const Icon(Icons.apps_outlined),
+                initialValue: mode.primaryNavMode,
+                onSelected: onSelectMode,
+                itemBuilder: (_) => <PopupMenuEntry<CoimStudioMode>>[
+                  for (final m in _primaryNavModes)
+                    PopupMenuItem<CoimStudioMode>(
+                      value: m,
+                      child: Row(
+                        children: <Widget>[
+                          Icon(m.icon, size: 18),
+                          const SizedBox(width: 10),
+                          Text(m.label),
+                        ],
+                      ),
+                    ),
+                ],
+              )
+            : null,
+        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: <Widget>[
+          if (canSwitch)
+            IconButton(
+              tooltip: inViewer ? 'Switch to Editor' : 'Switch to Viewer',
+              icon: Icon(
+                inViewer ? Icons.edit_outlined : Icons.visibility_outlined,
+              ),
+              onPressed: () => onSelectMode(inViewer ? editorMode : viewerMode),
+            ),
+          IconButton(
+            tooltip: darkMode ? 'Light theme' : 'Dark theme',
+            icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
+            onPressed: onToggleDarkMode,
+          ),
+        ],
+      ),
+      body: body,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final content = switch (mode) {
-      CoimStudioMode.bpmnEditor => BpmnStudioHome(
-          darkMode: darkMode,
-          locale: locale,
-          onToggleDarkMode: onToggleDarkMode,
-          onChangeLocale: onChangeLocale,
-        ),
-      CoimStudioMode.bpmnViewer => Scaffold(
-          appBar: AppBar(
-            title: const Text('Standalone BPMN Viewer'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: CoimBpmnViewer.xml(
-            sampleBpmnDocuments.first.xml,
-            theme: darkMode ? BpmnThemeData.dark() : BpmnThemeData.light(),
-          ),
-        ),
-      CoimStudioMode.erdViewer => Scaffold(
-          appBar: AppBar(
-            title: const Text('Standalone ERD Viewer'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: ErdViewerStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.erdEditor => Scaffold(
-          appBar: AppBar(
-            title: const Text('Coim ERD Editor'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: ErdEditorStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.dmnEditor => Scaffold(
-          appBar: AppBar(title: const Text('DMN 1.3 Studio')),
-          body: DmnStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.cmmnEditor => Scaffold(
-          appBar: AppBar(title: const Text('CMMN 1.1 Studio')),
-          body: CmmnStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.umlEditor => Scaffold(
-          appBar: AppBar(title: const Text('UML 2.5 Studio (All 14 Types)')),
-          body: UmlStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.flowchartEditor => Scaffold(
-          appBar: AppBar(title: const Text('Flowchart Studio')),
-          body: FlowchartStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.mindmapEditor => Scaffold(
-          appBar: AppBar(title: const Text('Mind Map Studio')),
-          body: MindMapStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.workflowEditor => Scaffold(
-          appBar: AppBar(title: const Text('Workflow Studio')),
-          body: WorkflowStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.collabBpmn => Scaffold(
-          appBar: AppBar(
-            title: const Text('Collaborative BPMN'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: CollabBpmnStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.collabErd => Scaffold(
-          appBar: AppBar(
-            title: const Text('Collaborative ERD'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: CollabErdStudioPage(darkMode: darkMode),
-        ),
-      CoimStudioMode.liveMonitor => Scaffold(
-          appBar: AppBar(
-            title: const Text('Live Read-Only Monitor'),
-            actions: <Widget>[
-              IconButton(
-                tooltip: darkMode ? 'Light theme' : 'Dark theme',
-                icon: Icon(darkMode ? Icons.light_mode : Icons.dark_mode),
-                onPressed: onToggleDarkMode,
-              ),
-            ],
-          ),
-          body: CollabBpmnStudioPage(darkMode: darkMode, monitorOnly: true),
-        ),
-    };
-
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth >= 900) {
+        final isNarrow = constraints.maxWidth < 900;
+        final content = switch (mode) {
+          CoimStudioMode.bpmnEditor => BpmnStudioHome(
+              darkMode: darkMode,
+              locale: locale,
+              onToggleDarkMode: onToggleDarkMode,
+              onChangeLocale: onChangeLocale,
+              onSwitchMode: isNarrow ? onSelectMode : null,
+            ),
+          CoimStudioMode.bpmnViewer => _buildDomainScaffold(
+              context: context,
+              title: 'BPMN Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.bpmnViewer,
+              editorMode: CoimStudioMode.bpmnEditor,
+              body: CoimBpmnViewer.xml(
+                sampleBpmnDocuments.first.xml,
+                theme: darkMode ? BpmnThemeData.dark() : BpmnThemeData.light(),
+              ),
+            ),
+          CoimStudioMode.erdViewer => _buildDomainScaffold(
+              context: context,
+              title: 'ERD Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.erdViewer,
+              editorMode: CoimStudioMode.erdEditor,
+              body: ErdViewerStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.erdEditor => _buildDomainScaffold(
+              context: context,
+              title: 'ERD Editor',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.erdViewer,
+              editorMode: CoimStudioMode.erdEditor,
+              body: ErdEditorStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.dmnViewer => _buildDomainScaffold(
+              context: context,
+              title: 'DMN Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.dmnViewer,
+              editorMode: CoimStudioMode.dmnEditor,
+              body: DmnStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.dmnEditor => _buildDomainScaffold(
+              context: context,
+              title: 'DMN 1.3 Studio',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.dmnViewer,
+              editorMode: CoimStudioMode.dmnEditor,
+              body: DmnStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.cmmnViewer => _buildDomainScaffold(
+              context: context,
+              title: 'CMMN Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.cmmnViewer,
+              editorMode: CoimStudioMode.cmmnEditor,
+              body: CmmnStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.cmmnEditor => _buildDomainScaffold(
+              context: context,
+              title: 'CMMN 1.1 Studio',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.cmmnViewer,
+              editorMode: CoimStudioMode.cmmnEditor,
+              body: CmmnStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.umlViewer => _buildDomainScaffold(
+              context: context,
+              title: 'UML Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.umlViewer,
+              editorMode: CoimStudioMode.umlEditor,
+              body: UmlStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.umlEditor => _buildDomainScaffold(
+              context: context,
+              title: 'UML 2.5 Studio (14)',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.umlViewer,
+              editorMode: CoimStudioMode.umlEditor,
+              body: UmlStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.flowchartViewer => _buildDomainScaffold(
+              context: context,
+              title: 'Flowchart Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.flowchartViewer,
+              editorMode: CoimStudioMode.flowchartEditor,
+              body: FlowchartStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.flowchartEditor => _buildDomainScaffold(
+              context: context,
+              title: 'Flowchart Studio',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.flowchartViewer,
+              editorMode: CoimStudioMode.flowchartEditor,
+              body: FlowchartStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.mindmapViewer => _buildDomainScaffold(
+              context: context,
+              title: 'Mind Map Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.mindmapViewer,
+              editorMode: CoimStudioMode.mindmapEditor,
+              body: MindMapStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.mindmapEditor => _buildDomainScaffold(
+              context: context,
+              title: 'Mind Map Studio',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.mindmapViewer,
+              editorMode: CoimStudioMode.mindmapEditor,
+              body: MindMapStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.workflowViewer => _buildDomainScaffold(
+              context: context,
+              title: 'Workflow Viewer',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.workflowViewer,
+              editorMode: CoimStudioMode.workflowEditor,
+              body: WorkflowStudioPage(darkMode: darkMode, viewerMode: true),
+            ),
+          CoimStudioMode.workflowEditor => _buildDomainScaffold(
+              context: context,
+              title: 'Workflow Studio',
+              isNarrow: isNarrow,
+              viewerMode: CoimStudioMode.workflowViewer,
+              editorMode: CoimStudioMode.workflowEditor,
+              body: WorkflowStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.collabBpmn => _buildDomainScaffold(
+              context: context,
+              title: 'Collaborative BPMN',
+              isNarrow: isNarrow,
+              body: CollabBpmnStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.collabErd => _buildDomainScaffold(
+              context: context,
+              title: 'Collaborative ERD',
+              isNarrow: isNarrow,
+              body: CollabErdStudioPage(darkMode: darkMode),
+            ),
+          CoimStudioMode.liveMonitor => _buildDomainScaffold(
+              context: context,
+              title: 'Live Read-Only Monitor',
+              isNarrow: isNarrow,
+              body: CollabBpmnStudioPage(darkMode: darkMode, monitorOnly: true),
+            ),
+        };
+
+        if (!isNarrow) {
+          final selectedIdx = _primaryNavModes.indexOf(mode.primaryNavMode);
           return Row(
             children: <Widget>[
               Material(
@@ -238,17 +365,18 @@ class _CoimStudioShell extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: IntrinsicHeight(
                     child: NavigationRail(
-                      selectedIndex: mode.index,
+                      selectedIndex: selectedIdx < 0 ? 0 : selectedIdx,
                       labelType: NavigationRailLabelType.all,
+                      minWidth: 74,
                       onDestinationSelected: (i) =>
-                          onSelectMode(CoimStudioMode.values[i]),
+                          onSelectMode(_primaryNavModes[i]),
                       destinations: <NavigationRailDestination>[
-                        for (final m in CoimStudioMode.values)
+                        for (final m in _primaryNavModes)
                           NavigationRailDestination(
                             icon: Icon(m.icon),
                             label: Text(
                               m.label,
-                              style: const TextStyle(fontSize: 10),
+                              style: const TextStyle(fontSize: 11.5),
                             ),
                           ),
                       ],
@@ -262,38 +390,8 @@ class _CoimStudioShell extends StatelessWidget {
           );
         }
 
-        // Phone & narrow tablet: scrollable compact bottom mode strip.
-        return Column(
-          children: <Widget>[
-            Expanded(child: content),
-            Material(
-              elevation: 4,
-              color: Theme.of(context).colorScheme.surfaceContainerLow,
-              child: SafeArea(
-                top: false,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                  child: Row(
-                    children: <Widget>[
-                      for (final m in CoimStudioMode.values)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 4),
-                          child: ChoiceChip(
-                            avatar: Icon(m.icon, size: 15),
-                            label: Text(m.label, style: const TextStyle(fontSize: 11)),
-                            selected: m == mode,
-                            showCheckmark: false,
-                            onSelected: (_) => onSelectMode(m),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
+        // Phone & narrow tablet: zero double bottom bar — domain switching lives in AppBar menu/drawer.
+        return content;
       },
     );
   }
@@ -337,12 +435,14 @@ class BpmnStudioHome extends StatefulWidget {
     required this.locale,
     required this.onToggleDarkMode,
     required this.onChangeLocale,
+    this.onSwitchMode,
   });
 
   final bool darkMode;
   final Locale locale;
   final VoidCallback onToggleDarkMode;
   final ValueChanged<Locale> onChangeLocale;
+  final ValueChanged<CoimStudioMode>? onSwitchMode;
 
   @override
   State<BpmnStudioHome> createState() => _BpmnStudioHomeState();
@@ -888,6 +988,29 @@ class _BpmnStudioHomeState extends State<BpmnStudioHome> {
               Expanded(
                 child: ListView(
                   children: <Widget>[
+                    if (widget.onSwitchMode != null) ...<Widget>[
+                      const Padding(
+                        padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                        child: Text(
+                          'Switch Coim Domain',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      for (final m in _primaryNavModes)
+                        ListTile(
+                          dense: true,
+                          leading: Icon(m.icon, size: 19),
+                          title: Text(m.label),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            widget.onSwitchMode!(m);
+                          },
+                        ),
+                      const Divider(height: 16),
+                    ],
                     for (final sample in sampleBpmnDocuments)
                       ListTile(
                         selected: identical(sample, _activeDoc) &&

@@ -1,3 +1,4 @@
+import 'package:coim_diagram_scene/coim_diagram_scene.dart';
 import 'package:coim_dmn_core/coim_dmn_core.dart';
 import 'package:test/test.dart';
 
@@ -124,5 +125,20 @@ void main() {
     );
     final rules = const DmnValidator().validate(defs).map((i) => i.ruleId).toSet();
     expect(rules, containsAll(['dmn-table-no-outputs', 'dmn-invalid-aggregation', 'dmn-cycle', 'dmn-broken-ref']));
+  });
+
+  test('DmnSceneBuilder.build preserves selection for IDs still in the model', () {
+    final viewer = HeadlessDmnViewer();
+    final defs = viewer.importXml(_sampleDmnXml);
+    final dec = viewer.elementRegistry.get('dec_dish')!;
+    final inp = viewer.elementRegistry.get('input_season')!;
+    viewer.selection.select(<DiagramElement>[dec, inp]);
+    expect(viewer.selection.selectedElements.map((e) => e.id).toSet(), {'dec_dish', 'input_season'});
+
+    // Rebuild with input_season removed -> dec_dish stays selected, input_season dropped.
+    final next = defs.copy()..inputData.removeWhere((i) => i.id == 'input_season');
+    const DmnSceneBuilder().build(next, viewer.diagramScene);
+    expect(viewer.selection.selectedElements.map((e) => e.id).toList(), ['dec_dish']);
+    viewer.dispose();
   });
 }

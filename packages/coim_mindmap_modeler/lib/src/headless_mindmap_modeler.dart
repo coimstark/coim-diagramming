@@ -63,10 +63,26 @@ class HeadlessMindMapModeler {
     importDocument(d);
     return d;
   }
+
+  MindMapDocument importFreeMind(String xml) {
+    final d = const MindMapFreeMindCodec().decode(xml);
+    importDocument(d);
+    return d;
+  }
+
   MindMapDocument importBytes(Uint8List bytes) {
     final txt = utf8.decode(bytes);
-    if (txt.trimLeft().startsWith('{')) return importJson(txt);
-    if (txt.trimLeft().startsWith('<')) return importOpml(txt);
+    final trim = txt.trimLeft();
+    if (trim.startsWith('{')) return importJson(txt);
+    if (trim.startsWith('<')) {
+      if (RegExp(r'<opml(\s|>|$)', caseSensitive: false).hasMatch(trim)) {
+        return importOpml(txt);
+      }
+      if (RegExp(r'<map(\s|>|$)', caseSensitive: false).hasMatch(trim)) {
+        return importFreeMind(txt);
+      }
+      return importOpml(txt);
+    }
     return importMarkdown(txt);
   }
 

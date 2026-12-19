@@ -18,6 +18,7 @@ final class DmnSceneBuilder {
   static const String associationType = 'dmn:Association';
 
   void build(DmnDefinitions defs, DiagramScene scene) {
+    final prevIds = scene.selection.selectedElements.map((e) => e.id).toList();
     scene.selection.clear();
     scene.canvas.clear();
     final root = scene.elementFactory.createRoot(
@@ -132,7 +133,7 @@ final class DmnSceneBuilder {
       if (src == null || tgt == null) continue;
       final wps = req.waypoints.isNotEmpty
           ? req.waypoints.map((w) => DiagramPoint(w.x, w.y)).toList()
-          : _autoWaypoints(src.bounds, tgt.bounds);
+          : autoWaypoints(src.bounds, tgt.bounds);
       final conn = scene.elementFactory.createConnection(
         id: req.id,
         type: requirementType(req.kind),
@@ -143,6 +144,16 @@ final class DmnSceneBuilder {
       );
       scene.canvas.addConnection(conn, root);
     }
+
+    if (prevIds.isNotEmpty) {
+      final restored = <DiagramElement>[
+        for (final id in prevIds)
+          if (scene.elementRegistry.get(id) case final DiagramElement el) el,
+      ];
+      if (restored.isNotEmpty) {
+        scene.selection.select(restored);
+      }
+    }
   }
 
   static String requirementType(DmnRequirementKind kind) => switch (kind) {
@@ -152,7 +163,8 @@ final class DmnSceneBuilder {
     DmnRequirementKind.association => associationType,
   };
 
-  static List<DiagramPoint> _autoWaypoints(DiagramRect a, DiagramRect b) {
+  /// Computes clipped straight-line waypoints between two DRD node rectangles.
+  static List<DiagramPoint> autoWaypoints(DiagramRect a, DiagramRect b) {
     final ac = a.exactMid;
     final bc = b.exactMid;
     final start = _clipToRect(a, bc);

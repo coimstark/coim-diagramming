@@ -40,11 +40,17 @@ class DiagramInteractionController extends ChangeNotifier {
     required this.scene,
     required this.viewport,
     this.readOnly = false,
+    this.enableClipboardShortcuts = true,
     this.onElementTap,
+    this.onElementTapWithPosition,
     this.onElementDoubleTap,
     this.onElementContextMenu,
     this.onRequestDirectEdit,
     this.onRequestSearch,
+    this.onDeleteElements,
+    this.onConnectElements,
+    this.canConnectPredicate,
+    this.onCustomKeyEvent,
     this.canResizePredicate,
     this.canMovePredicate,
   }) : hitTester = DiagramHitTester(scene: scene, viewport: viewport) {
@@ -57,12 +63,21 @@ class DiagramInteractionController extends ChangeNotifier {
   final DiagramHitTester hitTester;
 
   bool readOnly;
+  bool enableClipboardShortcuts;
   void Function(DiagramElement element)? onElementTap;
+  void Function(DiagramElement element, Offset diagramPosition)?
+  onElementTapWithPosition;
   void Function(DiagramElement element)? onElementDoubleTap;
   void Function(DiagramElement element, Offset screenPosition)?
   onElementContextMenu;
   void Function(DiagramElement element)? onRequestDirectEdit;
   void Function()? onRequestSearch;
+  void Function(List<DiagramElement> elements)? onDeleteElements;
+  void Function(DiagramElement source, DiagramElement target)?
+  onConnectElements;
+  bool Function(DiagramElement source, DiagramElement target)?
+  canConnectPredicate;
+  KeyEventResult Function(KeyEvent event)? onCustomKeyEvent;
   bool Function(DiagramShape shape)? canResizePredicate;
   bool Function(DiagramElement element)? canMovePredicate;
 
@@ -513,7 +528,11 @@ class DiagramInteractionController extends ChangeNotifier {
         final src = scene.connectSource;
         final tgt = scene.connectTarget;
         if (src != null && tgt != null && scene.connectAllowed && !readOnly) {
-          diagram.modeling.connect(src, tgt);
+          if (onConnectElements != null) {
+            onConnectElements!(src, tgt);
+          } else {
+            diagram.modeling.connect(src, tgt);
+          }
           if (isTouch) HapticFeedback.selectionClick();
           cancelTool();
         } else if (!_exceededSlop &&
@@ -727,6 +746,13 @@ class DiagramInteractionController extends ChangeNotifier {
     final shift = keyboard.isShiftPressed;
     final key = event.logicalKey;
 
+    if (onCustomKeyEvent != null) {
+      final customRes = onCustomKeyEvent!(event);
+      if (customRes == KeyEventResult.handled) {
+        return customRes;
+      }
+    }
+
     if (ctrlOrCmd && key == LogicalKeyboardKey.keyZ) {
       if (!readOnly) {
         if (shift) {
@@ -748,14 +774,20 @@ class DiagramInteractionController extends ChangeNotifier {
       diagram.selection.select(all);
       return KeyEventResult.handled;
     }
-    if (ctrlOrCmd && key == LogicalKeyboardKey.keyC && !readOnly) {
+    if (enableClipboardShortcuts &&
+        ctrlOrCmd &&
+        key == LogicalKeyboardKey.keyC &&
+        !readOnly) {
       final sel = diagram.selection.selectedElements;
       if (sel.isNotEmpty) {
         diagram.copyPaste.copy(sel);
       }
       return KeyEventResult.handled;
     }
-    if (ctrlOrCmd && key == LogicalKeyboardKey.keyV && !readOnly) {
+    if (enableClipboardShortcuts &&
+        ctrlOrCmd &&
+        key == LogicalKeyboardKey.keyV &&
+        !readOnly) {
       if (diagram.copyPaste.hasClipboard &&
           diagram.canvas.rootElement != null) {
         final targetParent = _resolvePasteParent(
@@ -787,7 +819,10 @@ class DiagramInteractionController extends ChangeNotifier {
       onRequestSearch?.call();
       return KeyEventResult.handled;
     }
-    if (ctrlOrCmd && key == LogicalKeyboardKey.keyD && !readOnly) {
+    if (enableClipboardShortcuts &&
+        ctrlOrCmd &&
+        key == LogicalKeyboardKey.keyD &&
+        !readOnly) {
       final sel = diagram.selection.selectedElements;
       if (sel.isNotEmpty && diagram.canvas.rootElement != null) {
         final targetParent = _resolvePasteParent(sel);
@@ -847,7 +882,12 @@ class DiagramInteractionController extends ChangeNotifier {
         !readOnly) {
       final sel = diagram.selection.selectedElements;
       if (sel.isNotEmpty) {
-        diagram.modeling.removeElements(List<DiagramElement>.of(sel));
+        final copy = List<DiagramElement>.of(sel);
+        if (onDeleteElements != null) {
+          onDeleteElements!(copy);
+        } else {
+          diagram.modeling.removeElements(copy);
+        }
         return KeyEventResult.handled;
       }
     }
@@ -988,6 +1028,10 @@ class DiagramInteractionController extends ChangeNotifier {
       _lastTapElementId = hit.id;
       _lastTapPos = screenPos;
       onElementTap?.call(hit);
+      if (onElementTapWithPosition != null) {
+        final dp = viewport.screenToDiagram(screenPos);
+        onElementTapWithPosition!(hit, Offset(dp.x, dp.y));
+      }
     }
   }
 
@@ -1200,11 +1244,13 @@ class DiagramInteractionController extends ChangeNotifier {
     scene.connectCursor = cursor;
     scene.connectAllowed =
         target != null &&
-        diagram.rules.allowed('connection.create', <String, Object?>{
-              'source': src,
-              'target': target,
-            }) !=
-            false;
+        (canConnectPredicate != null
+            ? canConnectPredicate!(src, target)
+            : diagram.rules.allowed('connection.create', <String, Object?>{
+                    'source': src,
+                    'target': target,
+                  }) !=
+                  false);
     final startPt = src.bounds.exactMid;
     final endPt = target?.bounds.exactMid ?? cursor;
     scene.connectPreviewWaypoints = <DiagramPoint>[

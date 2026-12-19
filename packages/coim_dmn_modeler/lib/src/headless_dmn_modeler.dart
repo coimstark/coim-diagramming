@@ -25,23 +25,32 @@ class HeadlessDmnModeler {
       diagram.eventBus.onMany(
         const <String>[
           'commandStack.shape.move.executed',
+          'commandStack.shape.move.postExecuted',
           'commandStack.shape.move.reverted',
           'commandStack.shape.resize.executed',
+          'commandStack.shape.resize.postExecuted',
           'commandStack.shape.resize.reverted',
           'commandStack.elements.move.executed',
+          'commandStack.elements.move.postExecuted',
           'commandStack.elements.move.reverted',
         ],
         (event) {
           final ctx = event['context'] as Map<String, Object?>? ?? const {};
+          final movedIds = <String>{};
           final el = ctx['shape'];
           if (el is DiagramElement) {
             dmnModeling.syncBoundsFromScene(el);
+            movedIds.add(el.id);
           }
           final shapes = ctx['shapes'];
           if (shapes is Iterable) {
             for (final s in shapes.whereType<DiagramElement>()) {
               dmnModeling.syncBoundsFromScene(s);
+              movedIds.add(s.id);
             }
+          }
+          if (movedIds.isNotEmpty) {
+            dmnModeling.rerouteRequirementsFor(movedIds);
           }
           return null;
         },

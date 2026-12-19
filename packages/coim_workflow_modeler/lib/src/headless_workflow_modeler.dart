@@ -26,6 +26,8 @@ class HeadlessWorkflowModeler {
           'commandStack.shape.move.reverted',
           'commandStack.elements.move.executed',
           'commandStack.elements.move.reverted',
+          'commandStack.shape.resize.executed',
+          'commandStack.shape.resize.reverted',
         ],
         (event) {
           final ctx = event['context'] as Map<String, Object?>? ?? const {};
@@ -84,8 +86,9 @@ class HeadlessWorkflowModeler {
       _doc == null ? const [] : const WorkflowValidator().validate(_doc!, catalog);
   String exportJson({bool pretty = true}) =>
       _doc == null ? '' : const WorkflowJsonCodec().encode(_doc!, pretty: pretty);
-  String exportSvg({bool dark = false}) =>
-      _doc == null ? '' : const WorkflowSvgExporter().export(_doc!, dark: dark);
+  String exportSvg({bool dark = false}) => _doc == null
+      ? ''
+      : const WorkflowSvgExporter().export(_doc!, catalog: catalog, dark: dark);
   void dispose() {
     for (final u in _subs) {
       u();

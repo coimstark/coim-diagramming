@@ -49,6 +49,7 @@ class CoimUmlViewerController extends ChangeNotifier {
   late final DiagramRendererRegistry rendererRegistry;
   late UmlElementRenderer _defaultRenderer;
   late final DiagramOverlayController overlays;
+  final Set<String> _badgeIds = <String>{};
   final List<void Function()> _subs = <void Function()>[];
   bool _disposed = false;
 
@@ -58,40 +59,110 @@ class CoimUmlViewerController extends ChangeNotifier {
   bool get hasDocument => viewer.model != null && viewer.model!.diagrams.isNotEmpty;
   List<DiagramElement> get selectedElements => viewer.selection.selectedElements;
 
+  void _safeNotify() {
+    if (!_disposed) notifyListeners();
+  }
+
   UmlModel importJson(String json) {
+    clearAllBadges();
     final m = viewer.importJson(json);
     viewport.zoomToFit();
-    notifyListeners();
+    _safeNotify();
     return m;
   }
 
   UmlModel importXmi(String xmi) {
+    clearAllBadges();
     final m = viewer.importXmi(xmi);
     viewport.zoomToFit();
-    notifyListeners();
+    _safeNotify();
     return m;
   }
 
   UmlModel importBytes(Uint8List bytes) {
+    clearAllBadges();
     final m = viewer.importBytes(bytes);
     viewport.zoomToFit();
-    notifyListeners();
+    _safeNotify();
     return m;
   }
 
   Future<UmlModel> importFile(File file) async => importBytes(await file.readAsBytes());
 
   void importModel(UmlModel model, {String? diagramId}) {
+    clearAllBadges();
     viewer.importModel(model, diagramId: diagramId);
     viewport.zoomToFit();
-    notifyListeners();
+    _safeNotify();
   }
 
   void selectDiagram(String diagramId) {
     viewer.selectDiagram(diagramId);
     viewport.zoomToFit();
-    notifyListeners();
+    _safeNotify();
   }
+
+  void selectElement(String elementId) {
+    final el = viewer.elementRegistry.get(elementId);
+    if (el != null) viewer.selection.select(el);
+  }
+
+  void clearSelection() => viewer.selection.clear();
+
+  void focusElement(String elementId, {double? zoom}) {
+    final el = viewer.elementRegistry.get(elementId);
+    if (el == null) return;
+    viewer.selection.select(el);
+    if (zoom != null) viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    viewport.scrollToElement(el);
+  }
+
+  void setBadge(String elementId, String label, {Color? backgroundColor}) {
+    final id = 'badge::$elementId';
+    _badgeIds.add(id);
+    overlays.add(
+      DiagramOverlayEntry(
+        id: id,
+        elementId: elementId,
+        builder: (_, _) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+          decoration: BoxDecoration(
+            color: backgroundColor ?? theme.accentColor,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            label,
+            style: const TextStyle(color: Colors.white, fontSize: 9.5, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) overlays.remove(id);
+  }
+
+  void clearAllBadges() {
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
+  }
+
+  void updateTheme(UmlThemeData next) {
+    if (theme == next) return;
+    theme = next;
+    final idx = rendererRegistry.renderers.indexWhere((r) => identical(r, _defaultRenderer));
+    _defaultRenderer = UmlElementRenderer(umlTheme: next);
+    if (idx >= 0) rendererRegistry.replace(_defaultRenderer, atIndex: idx);
+    scene.renderCache.clear();
+    scene.sceneRevision.value++;
+    _safeNotify();
+  }
+
+  List<UmlValidationIssue> validate() => viewer.validate();
 
   void zoomIn() => viewport.setTransform(pan: viewport.pan, zoom: (viewport.zoom * 1.2).clamp(0.1, 4.0));
   void zoomOut() => viewport.setTransform(pan: viewport.pan, zoom: (viewport.zoom / 1.2).clamp(0.1, 4.0));

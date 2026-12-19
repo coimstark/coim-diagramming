@@ -201,9 +201,15 @@ final class MoveShapeHandler extends CommandHandler {
   final Modeling _modeling;
   final ElementRegistry _elementRegistry;
 
+  DiagramShape _resolveLive(DiagramShape orig) {
+    final live = _elementRegistry.get(orig.id);
+    return live is DiagramShape ? live : orig;
+  }
+
   @override
   void preExecute(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
+    context['shape'] = shape;
     final delta = context['delta'] as DiagramPoint;
     final hints = context['hints'] as Map<String, Object?>? ?? const {};
 
@@ -242,7 +248,8 @@ final class MoveShapeHandler extends CommandHandler {
 
   @override
   List<DiagramElement> execute(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
+    context['shape'] = shape;
     final delta = context['delta'] as DiagramPoint;
     final newParent = context['newParent'] as DiagramContainer?;
     final newParentIndex = context['newParentIndex'] as int?;
@@ -264,7 +271,7 @@ final class MoveShapeHandler extends CommandHandler {
 
   @override
   void postExecute(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
     final delta = context['delta'] as DiagramPoint;
     final hints = context['hints'] as Map<String, Object?>? ?? const {};
     if (hints['layout'] != false) {
@@ -287,7 +294,7 @@ final class MoveShapeHandler extends CommandHandler {
 
   @override
   List<DiagramElement> revert(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
     final delta = context['delta'] as DiagramPoint;
     final oldParent = context['oldParent'] as DiagramContainer?;
     final oldIndex = context['oldParentIndex'] as int?;
@@ -300,8 +307,14 @@ final class MoveShapeHandler extends CommandHandler {
     if (oldParent != null &&
         (!identical(oldParent, shape.parent) ||
             (identical(newParent, oldParent) && newParentIndex != null))) {
+      final liveOldParent = oldParent is DiagramElement
+          ? _elementRegistry.get((oldParent as DiagramElement).id)
+          : null;
+      final targetParent = liveOldParent is DiagramContainer
+          ? liveOldParent as DiagramContainer
+          : oldParent;
       shape.setParentAt(
-        oldParent,
+        targetParent,
         oldIndex != null && oldIndex >= 0 ? oldIndex : null,
       );
     }
@@ -318,9 +331,15 @@ final class ResizeShapeHandler extends CommandHandler {
   final Modeling _modeling;
   final ElementRegistry _elementRegistry;
 
+  DiagramShape _resolveLive(DiagramShape orig) {
+    final live = _elementRegistry.get(orig.id);
+    return live is DiagramShape ? live : orig;
+  }
+
   @override
   List<DiagramElement> execute(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
+    context['shape'] = shape;
     final newBounds = context['newBounds'] as DiagramRect;
     context['oldBounds'] = shape.bounds;
     shape.setBounds(newBounds);
@@ -330,7 +349,7 @@ final class ResizeShapeHandler extends CommandHandler {
 
   @override
   void postExecute(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
     final oldBounds = context['oldBounds'] as DiagramRect? ?? shape.bounds;
     final newBounds = shape.bounds;
     final hints = context['hints'] as Map<String, Object?>? ?? const {};
@@ -374,7 +393,7 @@ final class ResizeShapeHandler extends CommandHandler {
 
   @override
   List<DiagramElement> revert(CommandContext context) {
-    final shape = context['shape'] as DiagramShape;
+    final shape = _resolveLive(context['shape'] as DiagramShape);
     final oldBounds = context['oldBounds'] as DiagramRect;
     shape.setBounds(oldBounds);
     _elementRegistry.updateBounds(shape);

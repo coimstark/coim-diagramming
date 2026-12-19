@@ -136,6 +136,7 @@ class CoimBpmnViewerController extends ChangeNotifier
 
   BpmnImportResult importXmlSync(String xml, {String? diagramId}) {
     clearAllStatuses(notify: false);
+    clearAllBadges();
     final res = viewer.importXmlSync(xml, diagramId: diagramId);
     _syncBreadcrumbs();
     viewport.zoomToFit();
@@ -148,6 +149,7 @@ class CoimBpmnViewerController extends ChangeNotifier
     String? diagramId,
   }) async {
     clearAllStatuses(notify: false);
+    clearAllBadges();
     final res = await viewer.importBytes(bytes, diagramId: diagramId);
     _syncBreadcrumbs();
     viewport.zoomToFit();
@@ -165,6 +167,7 @@ class CoimBpmnViewerController extends ChangeNotifier
     BpmndiBpmnDiagram? diagram,
   }) {
     clearAllStatuses(notify: false);
+    clearAllBadges();
     final res = viewer.importDefinitions(definitions, diagram: diagram);
     _syncBreadcrumbs();
     viewport.zoomToFit();

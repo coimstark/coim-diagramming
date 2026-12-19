@@ -53,4 +53,83 @@ void main() {
     final png = await tester.runAsync(() => ctrl.exportPng());
     expect(png, isNotEmpty);
   });
+
+  testWidgets('DmnThemeData equality, .json ctor, didUpdateWidget, removeBadge, and selection dedup', (
+    tester,
+  ) async {
+    expect(DmnThemeData.light(), equals(DmnThemeData.light()));
+    expect(DmnThemeData.light().hashCode, equals(DmnThemeData.light().hashCode));
+    expect(DmnThemeData.light(), isNot(equals(DmnThemeData.dark())));
+
+    final defs1 = DmnDefinitions(
+      id: 'd1',
+      name: 'First',
+      decisions: [DmnDecision(id: 'dec_1', name: 'One', bounds: DmnBounds(x: 100, y: 100, width: 160, height: 80))],
+    );
+    final defs2 = DmnDefinitions(
+      id: 'd2',
+      name: 'Second',
+      decisions: [DmnDecision(id: 'dec_2', name: 'Two', bounds: DmnBounds(x: 100, y: 100, width: 160, height: 80))],
+    );
+    final json1 = const DmnJsonCodec().encode(defs1);
+    final json2 = const DmnJsonCodec().encode(defs2);
+    final ctrl = CoimDmnViewerController();
+    addTearDown(ctrl.dispose);
+
+    final selEvents = <List<String>>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CoimDmnViewer.json(
+            json1,
+            controller: ctrl,
+            theme: DmnThemeData.light(),
+            overlayBuilder: (_, _, _) => const Positioned(
+              top: 4,
+              left: 4,
+              child: Text('overlay-slot'),
+            ),
+            onSelectionChanged: (els) => selEvents.add(els.map((e) => e.id).toList()),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('overlay-slot'), findsOneWidget);
+    expect(ctrl.definitions!.id, 'd1');
+
+    ctrl.setBadge('dec_1', 'OK');
+    await tester.pumpAndSettle();
+    expect(find.text('OK'), findsOneWidget);
+    ctrl.removeBadge('dec_1');
+    await tester.pumpAndSettle();
+    expect(find.text('OK'), findsNothing);
+
+    // Selection dedup: selecting dec_1 twice fires only once.
+    ctrl.selectElement('dec_1');
+    ctrl.selectElement('dec_1');
+    ctrl.viewer.eventBus.fire('selection.changed', const <String, Object?>{});
+    expect(selEvents, <List<String>>[['dec_1']]);
+
+    // didUpdateWidget syncs theme, interactive, enableSelection, and json source.
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: CoimDmnViewer.json(
+            json2,
+            controller: ctrl,
+            theme: DmnThemeData.dark(),
+            interactive: false,
+            enableSelection: false,
+            onSelectionChanged: (els) => selEvents.add(els.map((e) => e.id).toList()),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(ctrl.definitions!.id, 'd2');
+    expect(ctrl.theme, equals(DmnThemeData.dark()));
+    expect(ctrl.interactive, isFalse);
+    expect(ctrl.enableSelection, isFalse);
+  });
 }

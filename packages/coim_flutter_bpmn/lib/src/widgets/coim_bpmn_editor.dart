@@ -43,6 +43,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -76,6 +80,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -109,6 +117,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -140,6 +152,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -172,6 +188,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -204,6 +224,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -234,6 +258,10 @@ class CoimBpmnEditor extends StatefulWidget {
     this.onChanged,
     this.onElementTap,
     this.onSelectionChanged,
+    this.onError,
+    this.readOnly = false,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.showSearch = true,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -273,6 +301,10 @@ class CoimBpmnEditor extends StatefulWidget {
   final void Function(BpmnDocumentChangeEvent event)? onChanged;
   final void Function(DiagramElement element)? onElementTap;
   final void Function(List<DiagramElement> selected)? onSelectionChanged;
+  final void Function(Object error)? onError;
+  final bool readOnly;
+  final List<DiagramElementRenderer> customRenderers;
+  final bool showSearch;
   final bool showPalette;
   final bool showPropertiesPanel;
   final bool showMinimap;
@@ -319,9 +351,23 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   void _initController() {
     _selUnsub?.call();
     _ownsController = widget.controller == null;
-    _controller = widget.controller ?? CoimBpmnController(theme: widget.theme);
-    if (widget.theme != null && widget.theme != _controller.theme) {
-      _controller.updateTheme(widget.theme!, notify: false);
+    _controller =
+        widget.controller ??
+        CoimBpmnController(
+          theme: widget.theme,
+          customRenderers: widget.customRenderers,
+          readOnly: widget.readOnly,
+        );
+    if (!_ownsController) {
+      if (widget.theme != null && widget.theme != _controller.theme) {
+        _controller.updateTheme(widget.theme!, notify: false);
+      }
+      _controller.readOnly = widget.readOnly;
+      for (final r in widget.customRenderers) {
+        if (!_controller.rendererRegistry.renderers.contains(r)) {
+          _controller.rendererRegistry.register(r);
+        }
+      }
     }
     _selUnsub = _controller.modeler.eventBus.on('selection.changed', (_) {
       widget.onSelectionChanged?.call(_controller.selectedElements);
@@ -332,74 +378,94 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   void _loadInitialSource() {
     final token = ++_loadToken;
     _loadError = null;
-    switch (widget._kind) {
-      case _EditorSourceKind.controllerOnly:
-      case _EditorSourceKind.xml:
-        if (widget.xml != null && _controller.definitions == null) {
+    try {
+      switch (widget._kind) {
+        case _EditorSourceKind.controllerOnly:
+          if (widget.xml != null && _controller.definitions == null) {
+            _controller.importXmlSync(widget.xml!, diagramId: widget.diagramId);
+          } else if (_controller.definitions == null) {
+            _controller.createDiagram();
+          }
+        case _EditorSourceKind.xml:
           _controller.importXmlSync(widget.xml!, diagramId: widget.diagramId);
-        } else if (_controller.definitions == null) {
-          _controller.createDiagram();
-        }
-      case _EditorSourceKind.blank:
-        if (_controller.definitions == null) {
-          _controller.createDiagram();
-        }
-      case _EditorSourceKind.memory:
-        _controller.importXmlSync(
-          utf8.decode(widget.bytes!),
-          diagramId: widget.diagramId,
-        );
-      case _EditorSourceKind.document:
-        final defs = widget.definitions!;
-        BpmndiBpmnDiagram? target;
-        if (widget.diagramId != null) {
-          target = defs.diagrams.cast<BpmndiBpmnDiagram?>().firstWhere(
-            (d) => d?.id == widget.diagramId,
-            orElse: () => null,
+        case _EditorSourceKind.blank:
+          if (_controller.definitions == null) {
+            _controller.createDiagram();
+          }
+        case _EditorSourceKind.memory:
+          _controller.importXmlSync(
+            utf8.decode(widget.bytes!),
+            diagramId: widget.diagramId,
           );
-        }
-        _controller.modeler.importDefinitions(defs, diagram: target);
-        _controller.viewport.zoomToFit();
-      case _EditorSourceKind.file:
-        _isLoading = true;
-        widget.file!
-            .readAsBytes()
-            .then((content) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _controller.importXmlSync(
-                  utf8.decode(content),
-                  diagramId: widget.diagramId,
-                );
+        case _EditorSourceKind.document:
+          final defs = widget.definitions!;
+          BpmndiBpmnDiagram? target;
+          if (widget.diagramId != null) {
+            target = defs.diagrams.cast<BpmndiBpmnDiagram?>().firstWhere(
+              (d) => d?.id == widget.diagramId,
+              orElse: () => null,
+            );
+          }
+          _controller.importDefinitions(defs, diagram: target);
+        case _EditorSourceKind.file:
+          _isLoading = true;
+          widget.file!
+              .readAsBytes()
+              .then((content) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  try {
+                    _controller.importXmlSync(
+                      utf8.decode(content),
+                      diagramId: widget.diagramId,
+                    );
+                  } catch (err) {
+                    _loadError = err;
+                    widget.onError?.call(err);
+                  }
+                });
+              })
+              .catchError((Object err) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _loadError = err;
+                });
+                widget.onError?.call(err);
               });
-            })
-            .catchError((Object err) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _loadError = err;
+        case _EditorSourceKind.asset:
+          _isLoading = true;
+          final bundle = widget.assetBundle ?? rootBundle;
+          bundle
+              .loadString(widget.assetPath!)
+              .then((content) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  try {
+                    _controller.importXmlSync(
+                      content,
+                      diagramId: widget.diagramId,
+                    );
+                  } catch (err) {
+                    _loadError = err;
+                    widget.onError?.call(err);
+                  }
+                });
+              })
+              .catchError((Object err) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _loadError = err;
+                });
+                widget.onError?.call(err);
               });
-            });
-      case _EditorSourceKind.asset:
-        _isLoading = true;
-        final bundle = widget.assetBundle ?? rootBundle;
-        bundle
-            .loadString(widget.assetPath!)
-            .then((content) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _controller.importXmlSync(content, diagramId: widget.diagramId);
-              });
-            })
-            .catchError((Object err) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _loadError = err;
-              });
-            });
+      }
+    } catch (err) {
+      _loadError = err;
+      widget.onError?.call(err);
     }
   }
 
@@ -419,11 +485,26 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
       _initController();
       _bindChangeStream();
       _loadInitialSource();
+      return;
     } else if (oldWidget.onChanged != widget.onChanged) {
       _bindChangeStream();
     }
     if (widget.theme != null && widget.theme != _controller.theme) {
       _controller.updateTheme(widget.theme!, notify: false);
+    }
+    if (oldWidget.readOnly != widget.readOnly) {
+      _controller.readOnly = widget.readOnly;
+    }
+    final sourceChanged =
+        oldWidget._kind != widget._kind ||
+        oldWidget.xml != widget.xml ||
+        oldWidget.assetPath != widget.assetPath ||
+        oldWidget.bytes != widget.bytes ||
+        oldWidget.file?.path != widget.file?.path ||
+        !identical(oldWidget.definitions, widget.definitions) ||
+        oldWidget.diagramId != widget.diagramId;
+    if (sourceChanged) {
+      _loadInitialSource();
     }
   }
 
@@ -448,9 +529,6 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
           Center(child: Text('Failed to load BPMN: $_loadError'));
     }
     final ctrl = _controller;
-    if (!ctrl.hasDocument && widget.emptyBuilder != null) {
-      return widget.emptyBuilder!(context);
-    }
     final theme = widget.theme ?? ctrl.theme;
     final l10n = BpmnLocalizations.of(context);
 
@@ -468,6 +546,9 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
             ctrl.viewport,
           ]),
           builder: (context, _) {
+            if (!ctrl.hasDocument && widget.emptyBuilder != null) {
+              return widget.emptyBuilder!(context);
+            }
             final sidePanel = widget.inspectorBuilder != null
                 ? widget.inspectorBuilder!(context, ctrl)
                 : (_sideTab == _SideTab.lint && widget.enableLinting
@@ -580,7 +661,7 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
                                 top: 12,
                                 child: _ModelerBreadcrumbs(controller: ctrl),
                               ),
-                            if (_showSearch)
+                            if (widget.showSearch && _showSearch)
                               Positioned(
                                 top: 12,
                                 right: 12,

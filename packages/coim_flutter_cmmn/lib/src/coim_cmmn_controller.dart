@@ -35,18 +35,29 @@ class CoimCmmnController extends ChangeNotifier {
     );
     _subs.add(
       modeler.eventBus.onMany(
-        const <String>['commandStack.changed', 'selection.changed', 'import.done'],
+        const <String>['commandStack.changed', 'import.done'],
         (_) {
-          if (!_disposed) notifyListeners();
+          if (!_disposed) {
+            _changesController.add(modeler.definitions);
+            notifyListeners();
+          }
           return null;
         },
       ),
+    );
+    _subs.add(
+      modeler.eventBus.on('selection.changed', (_) {
+        if (!_disposed) notifyListeners();
+        return null;
+      }),
     );
   }
 
   CmmnThemeData theme;
   bool _readOnly;
   bool _disposed = false;
+  final StreamController<CmmnDefinitions?> _changesController =
+      StreamController<CmmnDefinitions?>.broadcast();
   final Set<String> _badgeIds = <String>{};
   final Map<String, CmmnLifecycleState> _states = <String, CmmnLifecycleState>{};
   final List<void Function()> _subs = <void Function()>[];
@@ -59,6 +70,7 @@ class CoimCmmnController extends ChangeNotifier {
   late CmmnElementRenderer _defaultRenderer;
   late final DiagramOverlayController overlays;
 
+  Stream<CmmnDefinitions?> get changes => _changesController.stream;
   CmmnDefinitions? get definitions => modeler.definitions;
   bool get hasDocument => modeler.definitions != null && modeler.elementRegistry.length > 0;
   CmmnModeling get modeling => modeler.cmmnModeling;
@@ -72,21 +84,21 @@ class CoimCmmnController extends ChangeNotifier {
     if (_readOnly == value) return;
     _readOnly = value;
     interaction.readOnly = value;
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   void createBlankCase({String name = 'Case Plan'}) {
     clearLifecycleStates();
     modeler.createBlankCase(name: name);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   CmmnDefinitions importXml(String xml) {
     clearLifecycleStates();
     final d = modeler.importXml(xml);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return d;
   }
 
@@ -94,7 +106,7 @@ class CoimCmmnController extends ChangeNotifier {
     clearLifecycleStates();
     final d = modeler.importJson(json);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return d;
   }
 
@@ -102,7 +114,7 @@ class CoimCmmnController extends ChangeNotifier {
     clearLifecycleStates();
     final d = modeler.importBytes(bytes);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
     return d;
   }
 
@@ -112,7 +124,7 @@ class CoimCmmnController extends ChangeNotifier {
     clearLifecycleStates();
     modeler.importDefinitions(defs);
     viewport.zoomToFit();
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   void applyCaseLifecycleState(Map<String, CmmnLifecycleState> states) {
@@ -131,7 +143,7 @@ class CoimCmmnController extends ChangeNotifier {
       };
       setBadge(e.key, e.value.name, backgroundColor: color);
     }
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   void clearLifecycleStates() {
@@ -139,10 +151,7 @@ class CoimCmmnController extends ChangeNotifier {
       modeler.canvas.removeMarker(e.key, e.value.name);
     }
     _states.clear();
-    for (final id in List<String>.of(_badgeIds)) {
-      overlays.remove(id);
-    }
-    _badgeIds.clear();
+    clearAllBadges();
   }
 
   void setBadge(String elementId, String label, {Color? backgroundColor}) {
@@ -167,6 +176,45 @@ class CoimCmmnController extends ChangeNotifier {
     );
   }
 
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) overlays.remove(id);
+  }
+
+  void clearAllBadges() {
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
+  }
+
+  void selectElement(String id) {
+    final el = modeler.elementRegistry.get(id);
+    if (el != null) modeler.selection.select(el);
+  }
+
+  void clearSelection() => modeler.selection.clear();
+
+  void focusElement(String id, {double? zoom}) {
+    final el = modeler.elementRegistry.get(id);
+    if (el == null) return;
+    modeler.selection.select(el);
+    if (zoom != null) viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    viewport.scrollToElement(el);
+  }
+
+  void zoomIn() => viewport.setTransform(
+    pan: viewport.pan,
+    zoom: (viewport.zoom * 1.2).clamp(0.1, 4.0),
+  );
+
+  void zoomOut() => viewport.setTransform(
+    pan: viewport.pan,
+    zoom: (viewport.zoom / 1.2).clamp(0.1, 4.0),
+  );
+
+  void zoomToFit() => viewport.zoomToFit();
+
   void undo() => modeler.undo();
   void redo() => modeler.redo();
   void runAutoLayout() {
@@ -181,6 +229,24 @@ class CoimCmmnController extends ChangeNotifier {
   Future<Uint8List> exportPng({double pixelRatio = 2.0}) =>
       const CmmnPngExporter().exportScene(modeler.diagram, theme: theme, pixelRatio: pixelRatio);
 
+  void replaceCustomRenderers(
+    List<DiagramElementRenderer> previous,
+    List<DiagramElementRenderer> next,
+  ) {
+    for (final r in previous) {
+      if (!identical(r, _defaultRenderer)) {
+        rendererRegistry.unregister(r);
+      }
+    }
+    for (final r in next) {
+      if (!identical(r, _defaultRenderer)) {
+        rendererRegistry.register(r);
+      }
+    }
+    scene.renderCache.clear();
+    scene.sceneRevision.value++;
+  }
+
   void updateTheme(CmmnThemeData next) {
     theme = next;
     final idx = rendererRegistry.renderers.indexWhere((r) => identical(r, _defaultRenderer));
@@ -188,7 +254,7 @@ class CoimCmmnController extends ChangeNotifier {
     if (idx >= 0) rendererRegistry.replace(_defaultRenderer, atIndex: idx);
     scene.renderCache.clear();
     scene.sceneRevision.value++;
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   @override
@@ -199,6 +265,7 @@ class CoimCmmnController extends ChangeNotifier {
       u();
     }
     _subs.clear();
+    unawaited(_changesController.close());
     interaction.dispose();
     scene.dispose();
     viewport.dispose();

@@ -53,4 +53,33 @@ class DmnThemeData {
     mutedTextColor: const Color(0xFF94A3B8),
     badgeColor: const Color(0xFF38BDF8),
   );
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is DmnThemeData &&
+          other.diagramTheme == diagramTheme &&
+          other.decisionFill == decisionFill &&
+          other.inputDataFill == inputDataFill &&
+          other.bkmFill == bkmFill &&
+          other.knowledgeSourceFill == knowledgeSourceFill &&
+          other.serviceStroke == serviceStroke &&
+          other.strokeColor == strokeColor &&
+          other.textColor == textColor &&
+          other.mutedTextColor == mutedTextColor &&
+          other.badgeColor == badgeColor;
+
+  @override
+  int get hashCode => Object.hash(
+    diagramTheme,
+    decisionFill,
+    inputDataFill,
+    bkmFill,
+    knowledgeSourceFill,
+    serviceStroke,
+    strokeColor,
+    textColor,
+    mutedTextColor,
+    badgeColor,
+  );
 }

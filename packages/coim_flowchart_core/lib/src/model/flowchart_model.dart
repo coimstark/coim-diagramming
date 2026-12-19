@@ -21,6 +21,9 @@ enum FlowchartNodeKind {
 /// Connector routing styles.
 enum FlowchartRoutingStyle { orthogonal, curved, straight }
 
+/// Connector line styles (matching Mermaid `-->`, `-.->`, `==>`).
+enum FlowchartEdgeStyle { solid, dotted, thick }
+
 /// Layout orientation.
 enum FlowchartDirection { topDown, leftRight }
 
@@ -136,6 +139,8 @@ final class FlowchartNode {
     this.customTypeKey,
     this.laneId,
     this.groupId,
+    this.fillHex,
+    this.strokeHex,
     this.x = 100,
     this.y = 100,
     this.width = 148,
@@ -149,6 +154,8 @@ final class FlowchartNode {
   String? customTypeKey;
   String? laneId;
   String? groupId;
+  String? fillHex;
+  String? strokeHex;
   double x;
   double y;
   double width;
@@ -162,6 +169,8 @@ final class FlowchartNode {
     customTypeKey: customTypeKey,
     laneId: laneId,
     groupId: groupId,
+    fillHex: fillHex,
+    strokeHex: strokeHex,
     x: x,
     y: y,
     width: width,
@@ -176,6 +185,8 @@ final class FlowchartNode {
     if (customTypeKey != null) 'customTypeKey': customTypeKey,
     if (laneId != null) 'laneId': laneId,
     if (groupId != null) 'groupId': groupId,
+    if (fillHex != null) 'fillHex': fillHex,
+    if (strokeHex != null) 'strokeHex': strokeHex,
     'x': x,
     'y': y,
     'width': width,
@@ -193,12 +204,14 @@ final class FlowchartNode {
     customTypeKey: j['customTypeKey'] as String?,
     laneId: j['laneId'] as String?,
     groupId: j['groupId'] as String?,
+    fillHex: j['fillHex'] as String?,
+    strokeHex: j['strokeHex'] as String?,
     x: (j['x'] as num?)?.toDouble() ?? 100,
     y: (j['y'] as num?)?.toDouble() ?? 100,
     width: (j['width'] as num?)?.toDouble() ?? 148,
     height: (j['height'] as num?)?.toDouble() ?? 68,
-    metadata: j['metadata'] is Map<String, Object?>
-        ? Map<String, Object?>.of(j['metadata']! as Map<String, Object?>)
+    metadata: j['metadata'] is Map
+        ? (j['metadata']! as Map).map((k, v) => MapEntry(k.toString(), v))
         : null,
   );
 }
@@ -211,6 +224,7 @@ final class FlowchartEdge {
     this.label = '',
     this.condition,
     this.routing = FlowchartRoutingStyle.orthogonal,
+    this.lineStyle = FlowchartEdgeStyle.solid,
   });
 
   String id;
@@ -219,6 +233,7 @@ final class FlowchartEdge {
   String label;
   String? condition;
   FlowchartRoutingStyle routing;
+  FlowchartEdgeStyle lineStyle;
 
   FlowchartEdge copy() => FlowchartEdge(
     id: id,
@@ -227,6 +242,7 @@ final class FlowchartEdge {
     label: label,
     condition: condition,
     routing: routing,
+    lineStyle: lineStyle,
   );
 
   Map<String, Object?> toJson() => {
@@ -236,6 +252,7 @@ final class FlowchartEdge {
     if (label.isNotEmpty) 'label': label,
     if (condition != null) 'condition': condition,
     'routing': routing.name,
+    if (lineStyle != FlowchartEdgeStyle.solid) 'lineStyle': lineStyle.name,
   };
 
   factory FlowchartEdge.fromJson(Map<String, Object?> j) => FlowchartEdge(
@@ -248,6 +265,10 @@ final class FlowchartEdge {
       (r) => r.name == j['routing'],
       orElse: () => FlowchartRoutingStyle.orthogonal,
     ),
+    lineStyle: FlowchartEdgeStyle.values.firstWhere(
+      (s) => s.name == j['lineStyle'],
+      orElse: () => FlowchartEdgeStyle.solid,
+    ),
   );
 }
 
@@ -256,6 +277,7 @@ final class FlowchartDocument {
     required this.id,
     this.name = 'Flowchart',
     this.direction = FlowchartDirection.topDown,
+    this.defaultRouting = FlowchartRoutingStyle.orthogonal,
     List<FlowchartSwimlane>? swimlanes,
     List<FlowchartGroup>? groups,
     List<FlowchartNode>? nodes,
@@ -268,11 +290,14 @@ final class FlowchartDocument {
   String id;
   String name;
   FlowchartDirection direction;
+  FlowchartRoutingStyle defaultRouting;
   final List<FlowchartSwimlane> swimlanes;
   final List<FlowchartGroup> groups;
   final List<FlowchartNode> nodes;
   final List<FlowchartEdge> edges;
 
+  FlowchartSwimlane? swimlaneById(String id) => swimlanes.where((s) => s.id == id).firstOrNull;
+  FlowchartGroup? groupById(String id) => groups.where((g) => g.id == id).firstOrNull;
   FlowchartNode? nodeById(String id) => nodes.where((n) => n.id == id).firstOrNull;
   FlowchartEdge? edgeById(String id) => edges.where((e) => e.id == id).firstOrNull;
 
@@ -287,6 +312,7 @@ final class FlowchartDocument {
     id: id,
     name: name,
     direction: direction,
+    defaultRouting: defaultRouting,
     swimlanes: swimlanes.map((s) => s.copy()).toList(),
     groups: groups.map((g) => g.copy()).toList(),
     nodes: nodes.map((n) => n.copy()).toList(),
@@ -297,6 +323,8 @@ final class FlowchartDocument {
     'id': id,
     'name': name,
     'direction': direction.name,
+    if (defaultRouting != FlowchartRoutingStyle.orthogonal)
+      'defaultRouting': defaultRouting.name,
     'swimlanes': swimlanes.map((s) => s.toJson()).toList(),
     'groups': groups.map((g) => g.toJson()).toList(),
     'nodes': nodes.map((n) => n.toJson()).toList(),
@@ -309,6 +337,10 @@ final class FlowchartDocument {
     direction: j['direction'] == 'leftRight'
         ? FlowchartDirection.leftRight
         : FlowchartDirection.topDown,
+    defaultRouting: FlowchartRoutingStyle.values.firstWhere(
+      (r) => r.name == j['defaultRouting'],
+      orElse: () => FlowchartRoutingStyle.orthogonal,
+    ),
     swimlanes: (j['swimlanes'] as List<Object?>? ?? const [])
         .whereType<Map<String, Object?>>()
         .map(FlowchartSwimlane.fromJson)

@@ -12,7 +12,7 @@ import 'coim_dmn_viewer_controller.dart';
 import 'dmn_logic_viewer.dart';
 import 'dmn_theme.dart';
 
-enum _DmnSourceKind { xml, asset, memory, file, document, controllerOnly }
+enum _DmnSourceKind { xml, json, asset, memory, file, document, controllerOnly }
 
 /// Lightweight native Flutter DMN 1.3 viewer supporting DRD navigation and
 /// read-only decision-table / boxed-expression inspection.
@@ -27,6 +27,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -34,6 +36,33 @@ class CoimDmnViewer extends StatefulWidget {
     this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.xml,
+       json = null,
+       assetPath = null,
+       assetBundle = null,
+       bytes = null,
+       file = null,
+       definitions = null;
+
+  const CoimDmnViewer.json(
+    String this.json, {
+    super.key,
+    this.controller,
+    this.theme,
+    this.interactive = true,
+    this.enableSelection = true,
+    this.showMinimap = true,
+    this.showZoomControls = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+  }) : _kind = _DmnSourceKind.json,
+       xml = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
@@ -51,6 +80,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -59,6 +90,7 @@ class CoimDmnViewer extends StatefulWidget {
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.asset,
        xml = null,
+       json = null,
        bytes = null,
        file = null,
        definitions = null;
@@ -73,6 +105,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -81,6 +115,7 @@ class CoimDmnViewer extends StatefulWidget {
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.memory,
        xml = null,
+       json = null,
        assetPath = null,
        assetBundle = null,
        file = null,
@@ -96,6 +131,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -104,6 +141,7 @@ class CoimDmnViewer extends StatefulWidget {
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.file,
        xml = null,
+       json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
@@ -119,6 +157,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -127,6 +167,7 @@ class CoimDmnViewer extends StatefulWidget {
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.document,
        xml = null,
+       json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
@@ -141,6 +182,8 @@ class CoimDmnViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.customRenderers = const <DiagramElementRenderer>[],
+    this.foregroundPainter,
+    this.overlayBuilder,
     this.onElementTap,
     this.onSelectionChanged,
     this.onError,
@@ -149,6 +192,7 @@ class CoimDmnViewer extends StatefulWidget {
     this.errorBuilder,
   }) : _kind = _DmnSourceKind.controllerOnly,
        xml = null,
+       json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
@@ -157,6 +201,7 @@ class CoimDmnViewer extends StatefulWidget {
 
   final _DmnSourceKind _kind;
   final String? xml;
+  final String? json;
   final String? assetPath;
   final AssetBundle? assetBundle;
   final Uint8List? bytes;
@@ -169,6 +214,8 @@ class CoimDmnViewer extends StatefulWidget {
   final bool showMinimap;
   final bool showZoomControls;
   final List<DiagramElementRenderer> customRenderers;
+  final CustomPainter? foregroundPainter;
+  final DiagramOverlayLayerBuilder? overlayBuilder;
   final void Function(DiagramElement element)? onElementTap;
   final void Function(List<DiagramElement> selected)? onSelectionChanged;
   final void Function(Object error)? onError;
@@ -187,6 +234,7 @@ class _CoimDmnViewerState extends State<CoimDmnViewer> {
   Object? _error;
   int _loadToken = 0;
   void Function()? _selUnsub;
+  List<String> _lastSelectedIds = const <String>[];
 
   @override
   void initState() {
@@ -206,21 +254,74 @@ class _CoimDmnViewerState extends State<CoimDmnViewer> {
           interactive: widget.interactive,
           enableSelection: widget.enableSelection,
         );
+    if (widget.theme != null && widget.theme != _controller.theme) {
+      _controller.updateTheme(widget.theme!, notify: false);
+    }
+    _controller.setInteractive(widget.interactive, notify: false);
+    _controller.setEnableSelection(widget.enableSelection, notify: false);
+    _lastSelectedIds = _controller.selection.selectedElements
+        .map((e) => e.id)
+        .toList(growable: false);
     _selUnsub = _controller.viewer.eventBus.on('selection.changed', (_) {
-      widget.onSelectionChanged?.call(_controller.selection.selectedElements);
+      final selected = _controller.selection.selectedElements;
+      final ids = selected.map((e) => e.id).toList(growable: false);
+      if (_sameIds(_lastSelectedIds, ids)) return null;
+      _lastSelectedIds = ids;
+      widget.onSelectionChanged?.call(selected);
       return null;
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant CoimDmnViewer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final controllerChanged = oldWidget.controller != widget.controller;
+    final sourceChanged =
+        oldWidget._kind != widget._kind ||
+        oldWidget.xml != widget.xml ||
+        oldWidget.json != widget.json ||
+        oldWidget.assetPath != widget.assetPath ||
+        oldWidget.assetBundle != widget.assetBundle ||
+        !identical(oldWidget.bytes, widget.bytes) ||
+        oldWidget.file?.path != widget.file?.path ||
+        !identical(oldWidget.definitions, widget.definitions);
+
+    if (controllerChanged) {
+      final prevOwned = _ownsController ? _controller : null;
+      _initController();
+      prevOwned?.dispose();
+      if (widget._kind != _DmnSourceKind.controllerOnly) {
+        _loadSource();
+      }
+      return;
+    }
+
+    if (widget.theme != null && widget.theme != oldWidget.theme) {
+      _controller.updateTheme(widget.theme!, notify: false);
+    }
+    if (oldWidget.interactive != widget.interactive) {
+      _controller.setInteractive(widget.interactive, notify: false);
+    }
+    if (oldWidget.enableSelection != widget.enableSelection) {
+      _controller.setEnableSelection(widget.enableSelection, notify: false);
+    }
+    if (sourceChanged) {
+      _loadSource();
+    }
   }
 
   void _loadSource() {
     final token = ++_loadToken;
     _error = null;
+    _isLoading = false;
     try {
       switch (widget._kind) {
         case _DmnSourceKind.controllerOnly:
           break;
         case _DmnSourceKind.xml:
           _controller.importXml(widget.xml!);
+        case _DmnSourceKind.json:
+          _controller.importJson(widget.json!);
         case _DmnSourceKind.memory:
           _controller.importBytes(widget.bytes!);
         case _DmnSourceKind.document:
@@ -271,6 +372,14 @@ class _CoimDmnViewerState extends State<CoimDmnViewer> {
       _error = err;
       widget.onError?.call(err);
     }
+  }
+
+  bool _sameIds(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   @override
@@ -335,6 +444,8 @@ class _CoimDmnViewerState extends State<CoimDmnViewer> {
               interactive: widget.interactive,
               enableSelection: widget.enableSelection,
               labelResolver: HeadlessDmnViewer.resolveLabel,
+              foregroundPainter: widget.foregroundPainter,
+              overlayBuilder: widget.overlayBuilder,
               onElementTap: (el, _, _) => widget.onElementTap?.call(el),
               onElementDoubleTap: (el) {
                 if (el.businessObject is DmnDecision) {

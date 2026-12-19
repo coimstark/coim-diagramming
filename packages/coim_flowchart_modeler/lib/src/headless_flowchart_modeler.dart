@@ -101,8 +101,13 @@ class HeadlessFlowchartModeler {
       _doc == null ? '' : const FlowchartJsonCodec().encode(_doc!, pretty: pretty);
   String exportMermaid() => _doc == null ? '' : const FlowchartMermaidCodec().encode(_doc!);
   String exportDot() => _doc == null ? '' : const FlowchartDotExporter().export(_doc!);
-  String exportSvg({bool dark = false}) =>
-      _doc == null ? '' : const FlowchartSvgExporter().export(_doc!, dark: dark);
+  String exportSvg({bool dark = false}) => _doc == null
+      ? ''
+      : const FlowchartSvgExporter().export(
+          _doc!,
+          dark: dark,
+          catalog: catalog,
+        );
 
   void dispose() {
     for (final u in _subs) {

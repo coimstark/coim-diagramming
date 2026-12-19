@@ -42,6 +42,8 @@ final class WorkflowValidator {
       }
     }
 
+    final srcPortCounts = <String, int>{};
+    final tgtPortCounts = <String, int>{};
     for (final e in doc.edges) {
       final src = doc.nodeById(e.sourceNodeId);
       final tgt = doc.nodeById(e.targetNodeId);
@@ -53,6 +55,16 @@ final class WorkflowValidator {
       final tp = catalog.get(tgt.definitionId)?.portById(e.targetPortId);
       if (sp != null && tp != null && !policy.isCompatible(sp.dataType, tp.dataType)) {
         issues.add(WorkflowValidationIssue(ruleId: 'wf-port-type', message: 'Incompatible port types (${sp.dataType} -> ${tp.dataType}).', severity: WorkflowIssueSeverity.error, elementId: e.id));
+      }
+      final sk = '${e.sourceNodeId}::${e.sourcePortId}';
+      srcPortCounts[sk] = (srcPortCounts[sk] ?? 0) + 1;
+      if (sp != null && !sp.multiple && srcPortCounts[sk]! > 1) {
+        issues.add(WorkflowValidationIssue(ruleId: 'wf-port-multiplicity', message: 'Output port "${sp.name}" on "${src.title}" allows only one connection.', severity: WorkflowIssueSeverity.error, elementId: e.id));
+      }
+      final tk = '${e.targetNodeId}::${e.targetPortId}';
+      tgtPortCounts[tk] = (tgtPortCounts[tk] ?? 0) + 1;
+      if (tp != null && !tp.multiple && tgtPortCounts[tk]! > 1) {
+        issues.add(WorkflowValidationIssue(ruleId: 'wf-port-multiplicity', message: 'Input port "${tp.name}" on "${tgt.title}" allows only one connection.', severity: WorkflowIssueSeverity.error, elementId: e.id));
       }
     }
 

@@ -40,4 +40,62 @@ final class UmlThemeData {
     textColor: const Color(0xFFF1F5F9),
     accentColor: const Color(0xFF60A5FA),
   );
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is UmlThemeData &&
+        classifierFill == other.classifierFill &&
+        containerFill == other.containerFill &&
+        behavioralFill == other.behavioralFill &&
+        strokeColor == other.strokeColor &&
+        textColor == other.textColor &&
+        accentColor == other.accentColor &&
+        _diagramThemeEquals(diagramTheme, other.diagramTheme);
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    classifierFill,
+    containerFill,
+    behavioralFill,
+    strokeColor,
+    textColor,
+    accentColor,
+    diagramTheme.backgroundColor,
+    diagramTheme.gridStyle,
+    diagramTheme.gridSpacing,
+    diagramTheme.gridColor,
+    diagramTheme.defaultStrokeColor,
+    diagramTheme.defaultFillColor,
+    diagramTheme.selectionColor,
+    diagramTheme.hoverColor,
+  );
+
+  static bool _diagramThemeEquals(DiagramThemeData a, DiagramThemeData b) {
+    if (identical(a, b)) return true;
+    if (a.backgroundColor != b.backgroundColor ||
+        a.gridStyle != b.gridStyle ||
+        a.gridSpacing != b.gridSpacing ||
+        a.gridColor != b.gridColor ||
+        a.defaultStrokeColor != b.defaultStrokeColor ||
+        a.defaultFillColor != b.defaultFillColor ||
+        a.selectionColor != b.selectionColor ||
+        a.hoverColor != b.hoverColor ||
+        a.handleFillColor != b.handleFillColor ||
+        a.handleStrokeColor != b.handleStrokeColor ||
+        a.snapGuideColor != b.snapGuideColor ||
+        a.lassoFillColor != b.lassoFillColor ||
+        a.lassoStrokeColor != b.lassoStrokeColor ||
+        a.allowedHighlightColor != b.allowedHighlightColor ||
+        a.disallowedHighlightColor != b.disallowedHighlightColor ||
+        a.labelStyle != b.labelStyle ||
+        a.markerColors.length != b.markerColors.length) {
+      return false;
+    }
+    for (final entry in a.markerColors.entries) {
+      if (b.markerColors[entry.key] != entry.value) return false;
+    }
+    return true;
+  }
 }

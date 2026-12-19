@@ -16,6 +16,10 @@ on:
       - ".github/workflows/ci.yml"
   workflow_dispatch:
     inputs:
+      run_all_49:
+        description: "Run analyze and tests across all 49 packages"
+        type: boolean
+        default: false
       run_native_builds:
         description: "Run multi-platform native builds (Android, Linux, Windows, macOS, iOS)"
         type: boolean
@@ -35,15 +39,31 @@ concurrency:
 
 jobs:
   core-checks:
-    if: github.event_name != 'workflow_dispatch'
+    if: github.event_name != 'workflow_dispatch' || inputs.run_all_49
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
+      - name: Select affected packages
+        id: affected
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.run_all_49 }}" = "true" ]; then
+            python3 tools/ci/select_affected_packages.py --all --github-output >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 tools/ci/select_affected_packages.py --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
+            python3 tools/ci/select_affected_packages.py --base "${{ github.event.before }}" --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci/select_affected_packages.py --all --github-output >> "$GITHUB_OUTPUT"
+          fi
+          cat "$GITHUB_OUTPUT"
       - run: flutter pub get
       - name: Verify deterministic moddle codegen (SHA-256)
+        if: steps.affected.outputs.run_codegen == 'true'
         run: dart run tools/codegen/bin/verify_codegen.dart
       - name: Validate strict runtime & domain isolation boundaries
         run: |
@@ -71,61 +91,21 @@ jobs:
             packages/coim_flutter_collab/lib
           ! grep -rnE "webview|WebView|dart:html|dart:js" \
             packages/coim_flutter_*/lib packages/coim_diagram_flutter*/lib example/lib
-      - name: Analyze & test all pure-Dart Coim packages
+      - name: Analyze & test affected pure-Dart packages
+        if: steps.affected.outputs.dart_packages != ''
         run: |
-          dart analyze \
-            packages/coim_diagram_scene packages/coim_diagram_core \
-            packages/coim_bpmn_moddle packages/coim_feel \
-            packages/coim_bpmn_viewer_core packages/coim_bpmn_modeler \
-            packages/coim_erd_core packages/coim_erd_modeler \
-            packages/coim_dmn_core packages/coim_dmn_modeler \
-            packages/coim_cmmn_core packages/coim_cmmn_modeler \
-            packages/coim_uml_core packages/coim_uml_modeler \
-            packages/coim_flowchart_core packages/coim_flowchart_modeler \
-            packages/coim_mindmap_core packages/coim_mindmap_modeler \
-            packages/coim_workflow_core packages/coim_workflow_modeler \
-            packages/coim_collab_core packages/coim_collab_server \
-            packages/coim_bpmn_collab packages/coim_erd_collab \
-            packages/coim_dmn_collab packages/coim_cmmn_collab \
-            packages/coim_uml_collab packages/coim_flowchart_collab \
-            packages/coim_mindmap_collab packages/coim_workflow_collab \
-            tools/codegen benchmarks
-          dart test \
-            packages/coim_diagram_scene packages/coim_diagram_core \
-            packages/coim_bpmn_moddle packages/coim_feel \
-            packages/coim_bpmn_viewer_core packages/coim_bpmn_modeler \
-            packages/coim_erd_core packages/coim_erd_modeler \
-            packages/coim_dmn_core packages/coim_dmn_modeler \
-            packages/coim_cmmn_core packages/coim_cmmn_modeler \
-            packages/coim_uml_core packages/coim_uml_modeler \
-            packages/coim_flowchart_core packages/coim_flowchart_modeler \
-            packages/coim_mindmap_core packages/coim_mindmap_modeler \
-            packages/coim_workflow_core packages/coim_workflow_modeler \
-            packages/coim_collab_core packages/coim_collab_server \
-            packages/coim_bpmn_collab packages/coim_erd_collab \
-            packages/coim_dmn_collab packages/coim_cmmn_collab \
-            packages/coim_uml_collab packages/coim_flowchart_collab \
-            packages/coim_mindmap_collab packages/coim_workflow_collab
-      - name: Analyze & test all Flutter Coim packages
+          dart analyze ${{ steps.affected.outputs.dart_packages }}
+          dart test ${{ steps.affected.outputs.dart_packages }}
+      - name: Analyze & test affected Flutter packages
+        if: steps.affected.outputs.flutter_packages != ''
         run: |
-          flutter analyze \
-            packages/coim_diagram_flutter_viewer packages/coim_diagram_flutter \
-            packages/coim_flutter_bpmnviewer packages/coim_flutter_bpmn \
-            packages/coim_flutter_erdviewer packages/coim_flutter_erd \
-            packages/coim_flutter_dmnviewer packages/coim_flutter_dmn \
-            packages/coim_flutter_cmmnviewer packages/coim_flutter_cmmn \
-            packages/coim_flutter_umlviewer packages/coim_flutter_uml \
-            packages/coim_flutter_flowchartviewer packages/coim_flutter_flowchart \
-            packages/coim_flutter_mindmapviewer packages/coim_flutter_mindmap \
-            packages/coim_flutter_workflowviewer packages/coim_flutter_workflow \
-            packages/coim_flutter_collab
-          flutter test \
-            $(find \
-              packages/coim_diagram_flutter_viewer/test \
-              packages/coim_diagram_flutter/test \
-              packages/coim_flutter_*/test \
-              -name '*_test.dart' \
-              ! -name 'bpmn_renderer_and_png_test.dart' | sort)
+          flutter analyze ${{ steps.affected.outputs.flutter_packages }}
+          if [ -n "${{ steps.affected.outputs.flutter_test_dirs }}" ]; then
+            TEST_FILES=$(find ${{ steps.affected.outputs.flutter_test_dirs }} -name '*_test.dart' ! -name 'bpmn_renderer_and_png_test.dart' | sort)
+            if [ -n "$TEST_FILES" ]; then
+              flutter test $TEST_FILES
+            fi
+          fi
 
   differential-oracles:
     if: github.event_name == 'workflow_dispatch' && inputs.run_differential_oracles

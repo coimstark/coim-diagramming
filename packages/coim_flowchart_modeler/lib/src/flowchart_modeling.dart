@@ -35,10 +35,16 @@ final class FlowchartModeling {
 
   void rebuildScene() {
     final d = getDoc();
-    if (d != null) const FlowchartSceneBuilder().build(d, diagram);
+    if (d != null) {
+      const FlowchartSceneBuilder().build(d, diagram, catalog: rules.catalog);
+    }
   }
 
-  void mutate(String action, void Function(FlowchartDocument draft) apply, {String? elementId}) {
+  void mutate(
+    String action,
+    void Function(FlowchartDocument draft) apply, {
+    String? elementId,
+  }) {
     final before = getDoc();
     if (before == null) throw StateError('No flowchart loaded.');
     final after = before.copy();
@@ -51,12 +57,32 @@ final class FlowchartModeling {
     });
   }
 
+  /// Synchronizes moved/resized bounds of nodes, swimlanes, and groups back
+  /// from the scene into the semantic model.
   void syncBoundsFromScene(DiagramElement el) {
     final d = getDoc();
     if (d == null || el is! DiagramShape) return;
     final n = d.nodeById(el.id);
     if (n != null) {
       n
+        ..x = el.x
+        ..y = el.y
+        ..width = el.width
+        ..height = el.height;
+      return;
+    }
+    final lane = d.swimlaneById(el.id);
+    if (lane != null) {
+      lane
+        ..x = el.x
+        ..y = el.y
+        ..width = el.width
+        ..height = el.height;
+      return;
+    }
+    final group = d.groupById(el.id);
+    if (group != null) {
+      group
         ..x = el.x
         ..y = el.y
         ..width = el.width
@@ -69,6 +95,10 @@ final class FlowchartModeling {
     required String label,
     required FlowchartNodeKind kind,
     String? customTypeKey,
+    String? swimlaneId,
+    String? groupId,
+    String? fillHex,
+    String? strokeHex,
     double? x,
     double? y,
   }) {
@@ -79,6 +109,10 @@ final class FlowchartModeling {
       label: label,
       kind: kind,
       customTypeKey: customTypeKey,
+      laneId: swimlaneId,
+      groupId: groupId,
+      fillHex: fillHex,
+      strokeHex: strokeHex,
       x: x ?? (80 + (idx % 3) * 200),
       y: y ?? (80 + (idx ~/ 3) * 116),
       width: def?.defaultWidth ?? (kind == FlowchartNodeKind.decision ? 136 : 148),
@@ -88,11 +122,133 @@ final class FlowchartModeling {
     return node;
   }
 
-  FlowchartSwimlane createSwimlane({String? id, required String name}) {
+  void updateNode(
+    String id, {
+    String? label,
+    FlowchartNodeKind? kind,
+    String? fillHex,
+    String? strokeHex,
+    String? swimlaneId,
+    String? groupId,
+    bool clearFillHex = false,
+    bool clearStrokeHex = false,
+    bool clearSwimlaneId = false,
+    bool clearGroupId = false,
+  }) {
+    mutate('updateNode', (d) {
+      final n = d.nodeById(id);
+      if (n == null) return;
+      if (label != null) n.label = label;
+      if (kind != null) n.kind = kind;
+      if (clearFillHex) {
+        n.fillHex = null;
+      } else if (fillHex != null) {
+        n.fillHex = fillHex.trim().isEmpty ? null : fillHex.trim();
+      }
+      if (clearStrokeHex) {
+        n.strokeHex = null;
+      } else if (strokeHex != null) {
+        n.strokeHex = strokeHex.trim().isEmpty ? null : strokeHex.trim();
+      }
+      if (clearSwimlaneId) {
+        n.laneId = null;
+      } else if (swimlaneId != null) {
+        n.laneId = swimlaneId.trim().isEmpty ? null : swimlaneId.trim();
+      }
+      if (clearGroupId) {
+        n.groupId = null;
+      } else if (groupId != null) {
+        n.groupId = groupId.trim().isEmpty ? null : groupId.trim();
+      }
+    }, elementId: id);
+  }
+
+  FlowchartSwimlane createSwimlane({
+    String? id,
+    required String name,
+    double? x,
+    double? y,
+    double width = 760,
+    double height = 180,
+  }) {
     final idx = getDoc()?.swimlanes.length ?? 0;
-    final lane = FlowchartSwimlane(id: id ?? _nextId('lane'), name: name, x: 40, y: 40 + idx * 190);
-    mutate('createSwimlane', (d) => d.swimlanes.add(lane.copy()), elementId: lane.id);
+    final lane = FlowchartSwimlane(
+      id: id ?? _nextId('lane'),
+      name: name,
+      x: x ?? 40,
+      y: y ?? (40 + idx * 190),
+      width: width,
+      height: height,
+    );
+    mutate(
+      'createSwimlane',
+      (d) => d.swimlanes.add(lane.copy()),
+      elementId: lane.id,
+    );
     return lane;
+  }
+
+  void updateSwimlane(
+    String id, {
+    String? name,
+    double? x,
+    double? y,
+    double? width,
+    double? height,
+  }) {
+    mutate('updateSwimlane', (d) {
+      final lane = d.swimlaneById(id);
+      if (lane == null) return;
+      if (name != null) lane.name = name;
+      if (x != null) lane.x = x;
+      if (y != null) lane.y = y;
+      if (width != null && width > 0) lane.width = width;
+      if (height != null && height > 0) lane.height = height;
+    }, elementId: id);
+  }
+
+  FlowchartGroup createGroup({
+    String? id,
+    required String name,
+    double? x,
+    double? y,
+    double width = 280,
+    double height = 200,
+  }) {
+    final idx = getDoc()?.groups.length ?? 0;
+    final group = FlowchartGroup(
+      id: id ?? _nextId('group'),
+      name: name,
+      x: x ?? (60 + (idx % 3) * 40),
+      y: y ?? (60 + idx * 40),
+      width: width,
+      height: height,
+    );
+    mutate(
+      'createGroup',
+      (d) => d.groups.add(group.copy()),
+      elementId: group.id,
+    );
+    return group;
+  }
+
+  void updateGroup(
+    String id, {
+    String? name,
+    double? x,
+    double? y,
+    double? width,
+    double? height,
+  }) {
+    mutate('updateGroup', (d) {
+      final group = d.groupById(id);
+      if (group == null) return;
+      if (name != null) group.name = name;
+      if (x != null) group.x = x;
+      if (y != null) group.y = y;
+      if (width != null && width > 0) group.width = width;
+      if (height != null && height > 0) group.height = height;
+    }, elementId: id);
   }
 
   FlowchartEdge? connect(
@@ -100,18 +256,41 @@ final class FlowchartModeling {
     String targetId, {
     String? id,
     String label = '',
-    FlowchartRoutingStyle routing = FlowchartRoutingStyle.orthogonal,
+    FlowchartRoutingStyle? routing,
+    FlowchartEdgeStyle lineStyle = FlowchartEdgeStyle.solid,
   }) {
     if (!rules.canConnect(sourceId, targetId)) return null;
+    final effectiveRouting =
+        routing ?? getDoc()?.defaultRouting ?? FlowchartRoutingStyle.orthogonal;
     final edge = FlowchartEdge(
       id: id ?? _nextId('edge'),
       sourceId: sourceId,
       targetId: targetId,
       label: label,
-      routing: routing,
+      routing: effectiveRouting,
+      lineStyle: lineStyle,
     );
     mutate('connect', (d) => d.edges.add(edge.copy()), elementId: edge.id);
     return edge;
+  }
+
+  void updateEdge(
+    String id, {
+    String? label,
+    FlowchartRoutingStyle? routingStyle,
+    FlowchartEdgeStyle? lineStyle,
+    String? condition,
+  }) {
+    mutate('updateEdge', (d) {
+      final e = d.edgeById(id);
+      if (e == null) return;
+      if (label != null) e.label = label;
+      if (routingStyle != null) e.routing = routingStyle;
+      if (lineStyle != null) e.lineStyle = lineStyle;
+      if (condition != null) {
+        e.condition = condition.trim().isEmpty ? null : condition.trim();
+      }
+    }, elementId: id);
   }
 
   void setDirection(FlowchartDirection dir) {
@@ -121,16 +300,35 @@ final class FlowchartModeling {
     });
   }
 
+  void setDefaultRoutingStyle(
+    FlowchartRoutingStyle style, {
+    bool applyToExistingEdges = false,
+  }) {
+    mutate('setDefaultRoutingStyle', (d) {
+      d.defaultRouting = style;
+      if (applyToExistingEdges) {
+        for (final e in d.edges) {
+          e.routing = style;
+        }
+      }
+    });
+  }
+
   void deleteElement(String id) {
     mutate('deleteElement', (d) {
       d.nodes.removeWhere((n) => n.id == id);
       d.swimlanes.removeWhere((s) => s.id == id);
       d.groups.removeWhere((g) => g.id == id);
+      for (final n in d.nodes) {
+        if (n.laneId == id) n.laneId = null;
+        if (n.groupId == id) n.groupId = null;
+      }
       d.edges.removeWhere((e) => e.id == id || e.sourceId == id || e.targetId == id);
     }, elementId: id);
   }
 
-  void runAutoLayout() => mutate('autoLayout', (d) => const FlowchartAutoLayout().layout(d));
+  void runAutoLayout() =>
+      mutate('autoLayout', (d) => const FlowchartAutoLayout().layout(d));
 }
 
 final class _FcMutateHandler implements CommandHandler {

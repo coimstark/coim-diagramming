@@ -76,6 +76,40 @@ final class DmnModeling {
     defs.setBounds(element.id, DmnBounds(x: b.x, y: b.y, width: b.width, height: b.height));
   }
 
+  /// Recomputes edge waypoints for every requirement incident to [nodeIds]
+  /// and syncs both the semantic model and live scene connections.
+  void rerouteRequirementsFor(Set<String> nodeIds) {
+    final defs = _getDefs();
+    if (defs == null || nodeIds.isEmpty) return;
+    for (final req in defs.requirements) {
+      if (!nodeIds.contains(req.sourceId) && !nodeIds.contains(req.targetId)) {
+        continue;
+      }
+      final srcBounds = _effectiveBoundsOf(defs, req.sourceId);
+      final tgtBounds = _effectiveBoundsOf(defs, req.targetId);
+      if (srcBounds == null || tgtBounds == null) continue;
+      final wps = DmnSceneBuilder.autoWaypoints(srcBounds, tgtBounds);
+      req.waypoints
+        ..clear()
+        ..addAll(wps.map((p) => DmnWaypoint(p.x, p.y)));
+      final conn = diagram.elementRegistry.get(req.id);
+      if (conn is DiagramConnection) {
+        conn.waypoints = wps;
+        diagram.eventBus.fire('connection.changed', <String, Object?>{
+          'element': conn,
+        });
+      }
+    }
+  }
+
+  DiagramRect? _effectiveBoundsOf(DmnDefinitions defs, String id) {
+    final live = diagram.elementRegistry.get(id);
+    if (live is DiagramShape) return live.bounds;
+    final b = defs.boundsOf(id);
+    if (b == null) return null;
+    return DiagramRect(b.x, b.y, b.width, b.height);
+  }
+
   // ---- DRD Node Operations ----
 
   DmnDecision createDecision({
@@ -256,16 +290,35 @@ final class DmnModeling {
         if (name != null) el.name = name;
         if (variableName != null) el.variable.name = variableName;
         if (description != null) el.description = description;
+        if (typeRef != null) el.variable.typeRef = typeRef;
       } else if (el is DmnKnowledgeSource) {
         if (name != null) el.name = name;
         if (description != null) el.description = description;
       } else if (el is DmnDecisionService) {
         if (name != null) el.name = name;
         if (description != null) el.description = description;
-      } else if (el is DmnTextAnnotation && text != null) {
-        el.text = text;
+      } else if (el is DmnTextAnnotation && (text != null || name != null)) {
+        el.text = text ?? name!;
       }
     }, elementId: id);
+  }
+
+  /// Convenience helper updating metadata fields across all DRD node types.
+  void updateNodeDetails(
+    String id, {
+    String? name,
+    String? variableName,
+    String? typeRef,
+    String? description,
+  }) {
+    updateNode(
+      id,
+      name: name,
+      variableName: variableName,
+      typeRef: typeRef,
+      description: description,
+      text: name,
+    );
   }
 
   void deleteElement(String id) {
@@ -309,9 +362,34 @@ final class DmnModeling {
 
   void setDecisionLogic(String decisionId, DmnDecisionLogic logic) {
     mutate('setDecisionLogic', (d) {
-      final dec = d.decisionById(decisionId);
-      if (dec != null) dec.decisionLogic = logic.copy();
+      _setLogicOf(d, decisionId, logic);
     }, elementId: decisionId);
+  }
+
+  /// Updates the encapsulated function body (and optionally parameters/kind)
+  /// of a Business Knowledge Model.
+  void updateBkmLogic(
+    String bkmId,
+    DmnDecisionLogic body, {
+    List<DmnInformationItem>? formalParameters,
+    String? kind,
+  }) {
+    mutate('updateBkmLogic', (d) {
+      final bkm = d.bkmById(bkmId);
+      if (bkm == null) return;
+      final fn = bkm.encapsulatedLogic ??= DmnFunctionDefinition(
+        id: _nextId('Fn'),
+        formalParameters: formalParameters?.map((p) => p.copy()).toList(),
+        kind: kind ?? 'FEEL',
+      );
+      if (formalParameters != null) {
+        fn.formalParameters
+          ..clear()
+          ..addAll(formalParameters.map((p) => p.copy()));
+      }
+      if (kind != null) fn.kind = kind;
+      fn.body = body.copy();
+    }, elementId: bkmId);
   }
 
   // ---- Decision Table Operations ----
@@ -529,12 +607,15 @@ final class DmnModeling {
 
   void setLiteralExpression(String decisionId, String text) {
     mutate('setLiteralExpression', (d) {
-      final dec = d.decisionById(decisionId);
-      if (dec == null) return;
-      if (dec.decisionLogic is DmnLiteralExpression) {
-        (dec.decisionLogic! as DmnLiteralExpression).text = text;
+      final current = _logicOf(d, decisionId);
+      if (current is DmnLiteralExpression) {
+        current.text = text;
       } else {
-        dec.decisionLogic = DmnLiteralExpression(id: _nextId('Lit'), text: text);
+        _setLogicOf(
+          d,
+          decisionId,
+          DmnLiteralExpression(id: _nextId('Lit'), text: text),
+        );
       }
     }, elementId: decisionId);
   }
@@ -546,11 +627,15 @@ final class DmnModeling {
     required String expression,
   }) {
     mutate('setContextEntry', (d) {
-      final dec = d.decisionById(decisionId);
-      if (dec == null) return;
-      final ctx = dec.decisionLogic is DmnContext
-          ? dec.decisionLogic! as DmnContext
-          : (dec.decisionLogic = DmnContext(id: _nextId('Ctx')));
+      final current = _logicOf(d, decisionId);
+      final DmnContext ctx;
+      if (current is DmnContext) {
+        ctx = current;
+      } else {
+        final created = DmnContext(id: _nextId('Ctx'));
+        if (!_setLogicOf(d, decisionId, created)) return;
+        ctx = _logicOf(d, decisionId)! as DmnContext;
+      }
       while (ctx.entries.length <= index) {
         ctx.entries.add(
           DmnContextEntry(
@@ -566,8 +651,45 @@ final class DmnModeling {
     }, elementId: decisionId);
   }
 
-  DmnDecisionTable? _tableOf(DmnDefinitions d, String decisionId) {
-    final logic = d.decisionById(decisionId)?.decisionLogic;
+  /// Removes the entry at [index] from a Decision or BKM boxed context.
+  void removeContextEntry(String decisionId, int index) {
+    mutate('removeContextEntry', (d) {
+      final ctx = _contextOf(d, decisionId);
+      if (ctx == null || index < 0 || index >= ctx.entries.length) return;
+      ctx.entries.removeAt(index);
+    }, elementId: decisionId);
+  }
+
+  DmnDecisionLogic? _logicOf(DmnDefinitions d, String ownerId) {
+    final dec = d.decisionById(ownerId);
+    if (dec != null) return dec.decisionLogic;
+    return d.bkmById(ownerId)?.encapsulatedLogic?.body;
+  }
+
+  bool _setLogicOf(DmnDefinitions d, String ownerId, DmnDecisionLogic logic) {
+    final dec = d.decisionById(ownerId);
+    if (dec != null) {
+      dec.decisionLogic = logic.copy();
+      return true;
+    }
+    final bkm = d.bkmById(ownerId);
+    if (bkm != null) {
+      final fn = bkm.encapsulatedLogic ??= DmnFunctionDefinition(
+        id: _nextId('Fn'),
+      );
+      fn.body = logic.copy();
+      return true;
+    }
+    return false;
+  }
+
+  DmnContext? _contextOf(DmnDefinitions d, String ownerId) {
+    final logic = _logicOf(d, ownerId);
+    return logic is DmnContext ? logic : null;
+  }
+
+  DmnDecisionTable? _tableOf(DmnDefinitions d, String ownerId) {
+    final logic = _logicOf(d, ownerId);
     return logic is DmnDecisionTable ? logic : null;
   }
 

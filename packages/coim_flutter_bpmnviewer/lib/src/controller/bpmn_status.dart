@@ -1,8 +1,8 @@
 /// Semantic execution / monitoring status attached to a BPMN element via
-/// [BpmnModelerController.markElement].
+/// [CoimBpmnViewerController.markElement].
 enum BpmnElementStatus { active, completed, error, warning, pending, skipped }
 
-/// Change notification emitted by [BpmnModelerController.changes].
+/// Change notification emitted by `CoimBpmnController.changes`.
 final class BpmnDocumentChangeEvent {
   BpmnDocumentChangeEvent({
     required this.command,

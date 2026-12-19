@@ -24,6 +24,7 @@ class CoimBpmnViewer extends StatefulWidget {
   const CoimBpmnViewer.xml(
     String this.xml, {
     super.key,
+    this.diagramId,
     this.controller,
     this.theme,
     this.interactive = true,
@@ -48,8 +49,7 @@ class CoimBpmnViewer extends StatefulWidget {
        assetBundle = null,
        bytes = null,
        file = null,
-       definitions = null,
-       diagramId = null;
+       definitions = null;
 
   const CoimBpmnViewer.asset(
     String this.assetPath, {
@@ -262,6 +262,18 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
           enableSelection: widget.enableSelection,
           customRenderers: widget.customRenderers,
         );
+    if (!_ownsController) {
+      if (widget.theme != null && widget.theme != _controller.theme) {
+        _controller.updateTheme(widget.theme!, notify: false);
+      }
+      _controller.interactive = widget.interactive;
+      _controller.enableSelection = widget.enableSelection;
+      for (final renderer in widget.customRenderers) {
+        if (!_controller.rendererRegistry.renderers.contains(renderer)) {
+          _controller.rendererRegistry.register(renderer);
+        }
+      }
+    }
     _selUnsub = _controller.viewer.eventBus.on('selection.changed', (_) {
       widget.onSelectionChanged?.call(_controller.selectedElements);
       return null;

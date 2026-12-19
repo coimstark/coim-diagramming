@@ -386,74 +386,90 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   void _loadSource() {
     final token = ++_loadToken;
     _error = null;
-    switch (widget._kind) {
-      case _ErdEditorSourceKind.controllerOnly:
-        if (_controller.document == null) {
-          _controller.createBlankSchema(dialect: widget.dialect);
-        }
-      case _ErdEditorSourceKind.blank:
-        if (_controller.document == null) {
-          _controller.createBlankSchema(dialect: widget.dialect);
-        }
-      case _ErdEditorSourceKind.sql:
-        _controller.importSql(widget.sql!, dialect: widget.dialect);
-      case _ErdEditorSourceKind.json:
-        _controller.importJson(widget.json!);
-      case _ErdEditorSourceKind.memory:
-        final text = utf8.decode(widget.bytes!);
-        if (text.trimLeft().startsWith('{')) {
-          _controller.importJson(text);
-        } else {
-          _controller.importSql(text, dialect: widget.dialect);
-        }
-      case _ErdEditorSourceKind.schema:
-        _controller.importSchema(widget.schema!);
-      case _ErdEditorSourceKind.file:
-        _isLoading = true;
-        widget.file!
-            .readAsString()
-            .then((text) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                if (text.trimLeft().startsWith('{')) {
-                  _controller.importJson(text);
-                } else {
-                  _controller.importSql(text, dialect: widget.dialect);
-                }
+    try {
+      switch (widget._kind) {
+        case _ErdEditorSourceKind.controllerOnly:
+          if (_controller.document == null) {
+            _controller.createBlankSchema(dialect: widget.dialect);
+          }
+        case _ErdEditorSourceKind.blank:
+          if (_controller.document == null) {
+            _controller.createBlankSchema(dialect: widget.dialect);
+          }
+        case _ErdEditorSourceKind.sql:
+          _controller.importSql(widget.sql!, dialect: widget.dialect);
+        case _ErdEditorSourceKind.json:
+          _controller.importJson(widget.json!);
+        case _ErdEditorSourceKind.memory:
+          final text = utf8.decode(widget.bytes!);
+          if (text.trimLeft().startsWith('{')) {
+            _controller.importJson(text);
+          } else {
+            _controller.importSql(text, dialect: widget.dialect);
+          }
+        case _ErdEditorSourceKind.schema:
+          _controller.importSchema(widget.schema!);
+        case _ErdEditorSourceKind.file:
+          _isLoading = true;
+          widget.file!
+              .readAsString()
+              .then((text) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  try {
+                    if (text.trimLeft().startsWith('{')) {
+                      _controller.importJson(text);
+                    } else {
+                      _controller.importSql(text, dialect: widget.dialect);
+                    }
+                  } catch (err) {
+                    _error = err;
+                    widget.onError?.call(err);
+                  }
+                });
+              })
+              .catchError((Object err) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _error = err;
+                });
+                widget.onError?.call(err);
               });
-            })
-            .catchError((Object err) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _error = err;
+        case _ErdEditorSourceKind.asset:
+          _isLoading = true;
+          final bundle = widget.assetBundle ?? rootBundle;
+          bundle
+              .loadString(widget.assetPath!)
+              .then((text) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  try {
+                    if (text.trimLeft().startsWith('{')) {
+                      _controller.importJson(text);
+                    } else {
+                      _controller.importSql(text, dialect: widget.dialect);
+                    }
+                  } catch (err) {
+                    _error = err;
+                    widget.onError?.call(err);
+                  }
+                });
+              })
+              .catchError((Object err) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _error = err;
+                });
+                widget.onError?.call(err);
               });
-              widget.onError?.call(err);
-            });
-      case _ErdEditorSourceKind.asset:
-        _isLoading = true;
-        final bundle = widget.assetBundle ?? rootBundle;
-        bundle
-            .loadString(widget.assetPath!)
-            .then((text) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                if (text.trimLeft().startsWith('{')) {
-                  _controller.importJson(text);
-                } else {
-                  _controller.importSql(text, dialect: widget.dialect);
-                }
-              });
-            })
-            .catchError((Object err) {
-              if (!mounted || token != _loadToken) return;
-              setState(() {
-                _isLoading = false;
-                _error = err;
-              });
-            });
+      }
+    } catch (err) {
+      _error = err;
+      widget.onError?.call(err);
     }
   }
 
@@ -466,11 +482,27 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
       _initController();
       _bindChanges();
       _loadSource();
+      return;
     } else if (oldWidget.onChanged != widget.onChanged) {
       _bindChanges();
     }
     if (widget.theme != null && widget.theme != _controller.theme) {
       _controller.updateTheme(widget.theme!, notify: false);
+    }
+    if (oldWidget.readOnly != widget.readOnly) {
+      _controller.readOnly = widget.readOnly;
+    }
+    final sourceChanged =
+        oldWidget._kind != widget._kind ||
+        oldWidget.sql != widget.sql ||
+        oldWidget.json != widget.json ||
+        oldWidget.assetPath != widget.assetPath ||
+        oldWidget.bytes != widget.bytes ||
+        oldWidget.file?.path != widget.file?.path ||
+        !identical(oldWidget.schema, widget.schema) ||
+        oldWidget.dialect != widget.dialect;
+    if (sourceChanged) {
+      _loadSource();
     }
   }
 
@@ -496,9 +528,6 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
     }
 
     final ctrl = _controller;
-    if (!ctrl.hasDocument && widget.emptyBuilder != null) {
-      return widget.emptyBuilder!(context);
-    }
     final theme = widget.theme ?? ctrl.theme;
     final l10n = ErdLocalizations.of(context);
 
@@ -512,6 +541,9 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
             ctrl.viewport,
           ]),
           builder: (context, _) {
+            if (!ctrl.hasDocument && widget.emptyBuilder != null) {
+              return widget.emptyBuilder!(context);
+            }
             return Column(
               children: <Widget>[
                 if (widget.showToolbar)
@@ -543,6 +575,21 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
                                   widget.onTableTap?.call(bo);
                                 } else if (bo is ErdRelationship) {
                                   widget.onRelationshipTap?.call(bo);
+                                }
+                              },
+                              onElementTapWithPosition: (el, diagramPos) {
+                                final bo = el.businessObject;
+                                if (bo is ErdTable && el is DiagramShape) {
+                                  final col = ErdElementRenderer.hitTestColumn(
+                                    el,
+                                    DiagramPoint(diagramPos.dx, diagramPos.dy),
+                                  );
+                                  if (col != null) {
+                                    ctrl.selectColumn(bo.id, col.id);
+                                    widget.onColumnTap?.call(bo, col);
+                                  } else {
+                                    ctrl.clearSelectedColumn();
+                                  }
                                 }
                               },
                               onElementDoubleTap: (_) {
@@ -718,6 +765,12 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
                   () => _showInspectorDrawer = !_showInspectorDrawer,
                 ),
               ),
+            if (isPhone && widget.showInspector)
+              IconButton(
+                tooltip: 'Inspector & Validation',
+                icon: const Icon(Icons.tune, size: 18),
+                onPressed: () => _openInspectorSheet(context, ctrl),
+              ),
           ],
         ),
       ),
@@ -725,16 +778,49 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   }
 
   void _openInspectorSheet(BuildContext context, CoimErdController ctrl) {
+    final l10n = ErdLocalizations.of(context);
+    var tab = _sideTab;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.62,
-        minChildSize: 0.35,
-        maxChildSize: 0.92,
-        builder: (_, _) => ErdInspectorPanel(controller: ctrl),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheetState) => DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.65,
+          minChildSize: 0.35,
+          maxChildSize: 0.92,
+          builder: (_, _) => Column(
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+                child: SegmentedButton<_ErdSideTab>(
+                  segments: <ButtonSegment<_ErdSideTab>>[
+                    const ButtonSegment<_ErdSideTab>(
+                      value: _ErdSideTab.inspector,
+                      label: Text('Inspector'),
+                      icon: Icon(Icons.tune, size: 15),
+                    ),
+                    ButtonSegment<_ErdSideTab>(
+                      value: _ErdSideTab.validation,
+                      label: Text(l10n.validation),
+                      icon: const Icon(Icons.rule, size: 15),
+                    ),
+                  ],
+                  selected: <_ErdSideTab>{tab},
+                  onSelectionChanged: (s) =>
+                      setSheetState(() => tab = s.first),
+                ),
+              ),
+              Expanded(
+                child: ErdInspectorPanel(
+                  controller: ctrl,
+                  showValidation: tab == _ErdSideTab.validation,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

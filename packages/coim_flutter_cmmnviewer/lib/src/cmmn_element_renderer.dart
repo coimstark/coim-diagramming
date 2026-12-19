@@ -67,7 +67,11 @@ final class CmmnElementRenderer extends DiagramElementRenderer {
         canvas.drawPath(path, Paint()..color = cmmnTheme.stageFill.withValues(alpha: 0.92));
         _drawPath(canvas, path, strokePaint, dashed: p.isDiscretionary);
         _paintText(canvas, p.name, Rect.fromLTWH(rect.left + 14, rect.top + 6, rect.width - 28, 22), bold: true, fontSize: 11.5);
-        _paintItemControls(canvas, rect, p);
+        final isCollapsed = shape.collapsed || p.collapsed;
+        if (isCollapsed) {
+          _paintCollapseBadge(canvas, rect, statusStroke);
+        }
+        _paintItemControls(canvas, rect, p, shiftRight: isCollapsed);
 
       case final CmmnPlanItem p when p.kind == CmmnPlanItemKind.task:
         final rr = RRect.fromRectAndRadius(rect, const Radius.circular(10));
@@ -188,18 +192,84 @@ final class CmmnElementRenderer extends DiagramElementRenderer {
   }
 
   void _paintTaskGlyph(Canvas canvas, Rect rect, CmmnTaskKind kind) {
-    final glyph = switch (kind) {
-      CmmnTaskKind.human => '☺',
-      CmmnTaskKind.process => '▸',
-      CmmnTaskKind.decision => '⊞',
-      CmmnTaskKind.caseTask => '▣',
-      CmmnTaskKind.generic => '',
-    };
-    if (glyph.isEmpty) return;
-    _paintText(canvas, glyph, Rect.fromLTWH(rect.left + 6, rect.top + 4, 20, 18), align: TextAlign.left, fontSize: 12);
+    if (kind == CmmnTaskKind.generic) return;
+    final p = Paint()
+      ..color = cmmnTheme.strokeColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.25;
+    final ox = rect.left + 8.0;
+    final oy = rect.top + 7.0;
+    switch (kind) {
+      case CmmnTaskKind.human:
+        canvas.drawCircle(Offset(ox + 6, oy + 3.5), 3.0, p);
+        canvas.drawArc(
+          Rect.fromLTWH(ox + 1, oy + 7.5, 10, 8),
+          3.14159,
+          3.14159,
+          false,
+          p,
+        );
+      case CmmnTaskKind.process:
+        final chevron = Path()
+          ..moveTo(ox, oy + 1)
+          ..lineTo(ox + 9, oy + 1)
+          ..lineTo(ox + 13, oy + 6)
+          ..lineTo(ox + 9, oy + 11)
+          ..lineTo(ox, oy + 11)
+          ..lineTo(ox + 3.5, oy + 6)
+          ..close();
+        canvas.drawPath(chevron, p);
+      case CmmnTaskKind.decision:
+        final box = Rect.fromLTWH(ox, oy + 1, 13, 10);
+        canvas.drawRect(box, p);
+        canvas.drawLine(Offset(ox, oy + 4.5), Offset(ox + 13, oy + 4.5), p);
+        canvas.drawLine(Offset(ox + 4.5, oy + 4.5), Offset(ox + 4.5, oy + 11), p);
+      case CmmnTaskKind.caseTask:
+        final folder = Path()
+          ..moveTo(ox, oy + 3)
+          ..lineTo(ox + 4.5, oy + 3)
+          ..lineTo(ox + 6, oy + 1)
+          ..lineTo(ox + 10.5, oy + 1)
+          ..lineTo(ox + 12, oy + 3)
+          ..lineTo(ox + 13, oy + 3)
+          ..lineTo(ox + 13, oy + 11)
+          ..lineTo(ox, oy + 11)
+          ..close();
+        canvas.drawPath(folder, p);
+      case CmmnTaskKind.generic:
+        break;
+    }
   }
 
-  void _paintItemControls(Canvas canvas, Rect rect, CmmnPlanItem p) {
+  void _paintCollapseBadge(Canvas canvas, Rect rect, Color strokeColor) {
+    final badgeRect = Rect.fromCenter(
+      center: Offset(rect.center.dx, rect.bottom - 11),
+      width: 14,
+      height: 14,
+    );
+    final rr = RRect.fromRectAndRadius(badgeRect, const Radius.circular(2));
+    canvas.drawRRect(rr, Paint()..color = cmmnTheme.stageFill);
+    canvas.drawRRect(
+      rr,
+      Paint()
+        ..color = strokeColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+    final plusPaint = Paint()
+      ..color = strokeColor
+      ..strokeWidth = 1.3;
+    final c = badgeRect.center;
+    canvas.drawLine(Offset(c.dx - 4, c.dy), Offset(c.dx + 4, c.dy), plusPaint);
+    canvas.drawLine(Offset(c.dx, c.dy - 4), Offset(c.dx, c.dy + 4), plusPaint);
+  }
+
+  void _paintItemControls(
+    Canvas canvas,
+    Rect rect,
+    CmmnPlanItem p, {
+    bool shiftRight = false,
+  }) {
     final chars = <String>[
       if (p.itemControl.requiredRule) '!',
       if (p.itemControl.repetitionRule) '#',
@@ -207,10 +277,14 @@ final class CmmnElementRenderer extends DiagramElementRenderer {
       if (p.itemControl.autoComplete) '■',
     ];
     if (chars.isEmpty) return;
+    final targetRect = shiftRight
+        ? Rect.fromLTWH(rect.center.dx + 12, rect.bottom - 18, math.max(10, rect.width / 2 - 22), 16)
+        : Rect.fromLTWH(rect.left, rect.bottom - 18, rect.width, 16);
     _paintText(
       canvas,
       chars.join(' '),
-      Rect.fromLTWH(rect.left, rect.bottom - 18, rect.width, 16),
+      targetRect,
+      align: shiftRight ? TextAlign.right : TextAlign.center,
       fontSize: 10,
       bold: true,
     );

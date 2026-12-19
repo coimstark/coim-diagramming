@@ -117,6 +117,7 @@ class CoimErdViewerController extends ChangeNotifier
     String documentName = 'Imported Schema',
   }) {
     _selectedColumnKey = null;
+    clearAllBadges();
     final res = viewer.importSql(
       sql,
       dialect: dialect,
@@ -130,6 +131,7 @@ class CoimErdViewerController extends ChangeNotifier
 
   ErdSchemaDocument importJson(String jsonStr) {
     _selectedColumnKey = null;
+    clearAllBadges();
     final doc = viewer.importJson(jsonStr);
     _syncRenderer();
     viewport.zoomToFit();
@@ -142,6 +144,7 @@ class CoimErdViewerController extends ChangeNotifier
     ErdDialect dialect = ErdDialect.postgresql,
   }) {
     _selectedColumnKey = null;
+    clearAllBadges();
     viewer.importBytes(bytes, dialect: dialect);
     _syncRenderer();
     viewport.zoomToFit();
@@ -158,6 +161,7 @@ class CoimErdViewerController extends ChangeNotifier
 
   void importSchema(ErdSchemaDocument doc) {
     _selectedColumnKey = null;
+    clearAllBadges();
     viewer.importSchema(doc);
     _syncRenderer();
     viewport.zoomToFit();

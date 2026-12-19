@@ -1,11 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600">
-<rect width="900" height="600" fill="#FFFFFF"/>
-<rect x="160.0" y="40.0" width="148.0" height="68.0" rx="34.0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
-<text x="234.0" y="78.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Start</text>
-<polygon points="234.0,160.0 308.0,194.0 234.0,228.0 160.0,194.0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
-<text x="234.0" y="198.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Authorized?</text>
-<rect x="60.0" y="300.0" width="148.0" height="68.0" rx="6.0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
-<text x="134.0" y="338.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Capture</text>
-<rect x="280.0" y="300.0" width="148.0" height="68.0" rx="34.0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.4"/>
-<text x="354.0" y="338.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Reject</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 24 468 656" width="468" height="656">
+<defs>
+<marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+</marker>
+</defs>
+<rect x="-4" y="24" width="468" height="656" fill="#FFFFFF"/>
+<rect x="36" y="288" width="310" height="252" rx="10" fill="#F8FAFC99" stroke="#334155" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="48" y="306" fill="#0F172A" font-family="sans-serif" font-size="12" font-weight="600">Payments</text>
+<path d="M 244 128 L 244 160 L 238 160 L 238 192" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#fc-arrow)"/>
+<path d="M 238 280 L 238 300 L 138 300 L 138 320" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#fc-arrow)"/>
+<rect x="171.8" y="291" width="32.4" height="18" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="0.6"/>
+<text x="188" y="304" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="10.5">Yes</text>
+<path d="M 238 280 L 238 300 L 350 300 L 350 320" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#fc-arrow)"/>
+<rect x="280" y="291" width="28" height="18" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="0.6"/>
+<text x="294" y="304" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="10.5">No</text>
+<path d="M 138 384 L 138 416 L 244 416 L 244 448" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#fc-arrow)"/>
+<path d="M 244 512 L 244 544 L 244 544 L 244 576" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#fc-arrow)"/>
+<rect x="64" y="320" width="148" height="64" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+<text x="138" y="356" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Process Payment</text>
+<path d="M 170 456 L 170 504 A 74 8 0 0 0 318 504 L 318 456 z" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+<ellipse cx="244" cy="456" rx="74" ry="8" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+<text x="244" y="484" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Save Receipt</text>
+<rect x="170" y="64" width="148" height="64" rx="32" fill="#DCFCE7" stroke="#334155" stroke-width="1.5"/>
+<text x="244" y="100" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Start Checkout</text>
+<polygon points="238,192 306,236 238,280 170,236" fill="#FEF3C7" stroke="#334155" stroke-width="1.5"/>
+<text x="238" y="240" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Authorized?</text>
+<rect x="276" y="320" width="148" height="64" rx="32" fill="#DCFCE7" stroke="#334155" stroke-width="1.5"/>
+<text x="350" y="356" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Reject Order</text>
+<rect x="170" y="576" width="148" height="64" rx="6" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+<text x="244" y="612" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Send Email</text>
 </svg>

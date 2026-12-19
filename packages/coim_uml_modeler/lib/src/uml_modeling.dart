@@ -43,9 +43,13 @@ final class UmlModeling {
   void rebuildScene() {
     final m = getModel();
     final id = _getDiagId();
-    if (m == null || id == null) return;
-    final d = m.diagramById(id) ?? m.diagrams.firstOrNull;
-    if (d == null) return;
+    if (m == null) return;
+    final d = id == null ? m.diagrams.firstOrNull : (m.diagramById(id) ?? m.diagrams.firstOrNull);
+    if (d == null) {
+      diagram.selection.clear();
+      diagram.canvas.clear();
+      return;
+    }
     const UmlSceneBuilder().build(m, d, diagram);
   }
 
@@ -53,14 +57,17 @@ final class UmlModeling {
     String action,
     void Function(UmlModel draft) apply, {
     String? elementId,
+    String? diagramId,
   }) {
     final before = getModel();
     if (before == null) throw StateError('No UML model loaded.');
     final after = before.copy();
     apply(after);
+    final diagId = diagramId ?? _getDiagId();
     commandStack.execute('uml.model.mutate', <String, Object?>{
       'action': action,
       'elementId': ?elementId,
+      'diagramId': ?diagId,
       '__before': before,
       '__after': after,
     });
@@ -87,12 +94,30 @@ final class UmlModeling {
     bool activate = true,
   }) {
     final diag = UmlDiagram(id: id ?? _nextId('diag'), name: name, kind: kind);
-    mutate('createDiagram', (m) => m.diagrams.add(diag.copy()), elementId: diag.id);
+    mutate('createDiagram', (m) => m.diagrams.add(diag.copy()), elementId: diag.id, diagramId: diag.id);
     if (activate) {
       _setDiagId(diag.id);
       rebuildScene();
     }
     return diag;
+  }
+
+  void renameDiagram(String diagramId, String name) {
+    mutate('renameDiagram', (m) {
+      final d = m.diagramById(diagramId);
+      if (d != null) d.name = name;
+    }, elementId: diagramId, diagramId: diagramId);
+  }
+
+  void deleteDiagram(String diagramId) {
+    mutate('deleteDiagram', (m) {
+      m.diagrams.removeWhere((d) => d.id == diagramId);
+    }, elementId: diagramId, diagramId: diagramId);
+    final m = getModel();
+    if (_getDiagId() == diagramId) {
+      _setDiagId(m?.diagrams.firstOrNull?.id ?? '');
+    }
+    rebuildScene();
   }
 
   UmlElement createElement({
@@ -131,7 +156,7 @@ final class UmlModeling {
           ),
         );
       }
-    }, elementId: el.id);
+    }, elementId: el.id, diagramId: targetDiagId);
     return el;
   }
 
@@ -144,7 +169,22 @@ final class UmlModeling {
       if (el == null || d == null || d.nodeFor(elementId) != null) return;
       final size = _defaultSize(el.kind);
       d.nodes.add(UmlDiagramNode(elementId: elementId, x: x, y: y, width: size.$1, height: size.$2));
-    }, elementId: elementId);
+    }, elementId: elementId, diagramId: diagramId);
+  }
+
+  /// Removes [elementId] from a single [UmlDiagram] view while keeping the
+  /// shared semantic element intact in [UmlModel.elements] and other diagrams.
+  void removeFromDiagram(String elementId, String diagramId) {
+    mutate('removeFromDiagram', (m) {
+      final d = m.diagramById(diagramId);
+      if (d == null) return;
+      d.nodes.removeWhere((n) => n.elementId == elementId);
+      final touchedRels = m.relationships
+          .where((r) => r.sourceId == elementId || r.targetId == elementId)
+          .map((r) => r.id)
+          .toSet();
+      d.edges.removeWhere((e) => touchedRels.contains(e.relationshipId));
+    }, elementId: elementId, diagramId: diagramId);
   }
 
   void renameElement(String elementId, String newName) {
@@ -154,15 +194,108 @@ final class UmlModeling {
     }, elementId: elementId);
   }
 
+  /// Updates semantic metadata on an [UmlElement]. Passing an empty string for
+  /// an optional field clears it to `null`; omitting (`null`) leaves it unchanged.
+  void updateElement(
+    String id, {
+    String? name,
+    String? stereotype,
+    String? fragmentOperator,
+    String? entryAction,
+    String? doActivity,
+    String? exitAction,
+  }) {
+    mutate('updateElement', (m) {
+      final el = m.elementById(id);
+      if (el == null) return;
+      if (name != null) el.name = name;
+      if (stereotype != null) el.stereotype = stereotype.isEmpty ? null : stereotype;
+      if (fragmentOperator != null) {
+        el.fragmentOperator = fragmentOperator.isEmpty ? null : fragmentOperator;
+      }
+      if (entryAction != null) el.entryAction = entryAction.isEmpty ? null : entryAction;
+      if (doActivity != null) el.doActivity = doActivity.isEmpty ? null : doActivity;
+      if (exitAction != null) el.exitAction = exitAction.isEmpty ? null : exitAction;
+    }, elementId: id);
+  }
+
   void addAttribute(String elementId, UmlAttribute attr) {
     mutate('addAttribute', (m) {
       m.elementById(elementId)?.attributes.add(attr.copy());
     }, elementId: elementId);
   }
 
+  void updateAttribute(String elementId, int index, UmlAttribute attr) {
+    mutate('updateAttribute', (m) {
+      final list = m.elementById(elementId)?.attributes;
+      if (list == null || index < 0 || index >= list.length) return;
+      list[index] = attr.copy();
+    }, elementId: elementId);
+  }
+
+  void removeAttribute(String elementId, int index) {
+    mutate('removeAttribute', (m) {
+      final list = m.elementById(elementId)?.attributes;
+      if (list == null || index < 0 || index >= list.length) return;
+      list.removeAt(index);
+    }, elementId: elementId);
+  }
+
   void addOperation(String elementId, UmlOperation op) {
     mutate('addOperation', (m) {
       m.elementById(elementId)?.operations.add(op.copy());
+    }, elementId: elementId);
+  }
+
+  void updateOperation(String elementId, int index, UmlOperation op) {
+    mutate('updateOperation', (m) {
+      final list = m.elementById(elementId)?.operations;
+      if (list == null || index < 0 || index >= list.length) return;
+      list[index] = op.copy();
+    }, elementId: elementId);
+  }
+
+  void removeOperation(String elementId, int index) {
+    mutate('removeOperation', (m) {
+      final list = m.elementById(elementId)?.operations;
+      if (list == null || index < 0 || index >= list.length) return;
+      list.removeAt(index);
+    }, elementId: elementId);
+  }
+
+  void addEnumLiteral(String elementId, String literal) {
+    mutate('addEnumLiteral', (m) {
+      m.elementById(elementId)?.literals.add(literal);
+    }, elementId: elementId);
+  }
+
+  void removeEnumLiteral(String elementId, int index) {
+    mutate('removeEnumLiteral', (m) {
+      final list = m.elementById(elementId)?.literals;
+      if (list == null || index < 0 || index >= list.length) return;
+      list.removeAt(index);
+    }, elementId: elementId);
+  }
+
+  void addTimingInterval(String elementId, UmlTimingInterval interval) {
+    mutate('addTimingInterval', (m) {
+      m.elementById(elementId)?.timingIntervals.add(interval.copy());
+    }, elementId: elementId);
+  }
+
+  void updateTimingInterval(String elementId, int index, UmlTimingInterval interval) {
+    mutate('updateTimingInterval', (m) {
+      final list = m.elementById(elementId)?.timingIntervals;
+      if (list == null || index < 0 || index >= list.length) return;
+      list[index] = interval.copy();
+    }, elementId: elementId);
+  }
+
+  void removeTimingInterval(String elementId, int index) {
+    mutate('removeTimingInterval', (m) {
+      final list = m.elementById(elementId)?.timingIntervals;
+      if (list == null || index < 0 || index >= list.length) return;
+      list.removeAt(index);
     }, elementId: elementId);
   }
 
@@ -174,10 +307,14 @@ final class UmlModeling {
     String label = '',
     String? sourceMultiplicity,
     String? targetMultiplicity,
+    String? sourceRole,
+    String? targetRole,
     String? guard,
     String? trigger,
     String? effect,
     String? sequenceNumber,
+    String? stereotype,
+    double? messageY,
     String? diagramId,
   }) {
     final model = getModel();
@@ -187,6 +324,26 @@ final class UmlModeling {
     final tgt = model?.elementById(targetId);
     if (diag == null || src == null || tgt == null) return null;
     if (!rules.canConnect(diag.kind, kind, src, tgt)) return null;
+
+    double? resolvedMessageY = messageY;
+    final isSeq = diag.kind == UmlDiagramKind.sequenceDiagram ||
+        kind == UmlRelationshipKind.syncMessage ||
+        kind == UmlRelationshipKind.asyncMessage ||
+        kind == UmlRelationshipKind.replyMessage ||
+        kind == UmlRelationshipKind.createMessage ||
+        kind == UmlRelationshipKind.destroyMessage;
+    if (isSeq && resolvedMessageY == null) {
+      var maxY = 78.0;
+      for (final e in diag.edges) {
+        final ey = e.messageY;
+        if (ey != null && ey > maxY) maxY = ey;
+      }
+      if (diag.edges.isNotEmpty && maxY == 78.0) {
+        maxY = 78.0 + diag.edges.length * 52.0;
+      }
+      resolvedMessageY = maxY + 52.0;
+    }
+
     final rel = UmlRelationship(
       id: id ?? _nextId('rel'),
       kind: kind,
@@ -195,16 +352,82 @@ final class UmlModeling {
       label: label,
       sourceMultiplicity: sourceMultiplicity,
       targetMultiplicity: targetMultiplicity,
+      sourceRole: sourceRole,
+      targetRole: targetRole,
       guard: guard,
       trigger: trigger,
       effect: effect,
       sequenceNumber: sequenceNumber,
+      stereotype: stereotype,
     );
     mutate('connect', (m) {
       m.relationships.add(rel.copy());
-      m.diagramById(dId!)?.edges.add(UmlDiagramEdge(relationshipId: rel.id));
-    }, elementId: rel.id);
+      m.diagramById(dId!)?.edges.add(
+        UmlDiagramEdge(relationshipId: rel.id, messageY: resolvedMessageY),
+      );
+    }, elementId: rel.id, diagramId: dId);
     return rel;
+  }
+
+  /// Updates semantic fields on a [UmlRelationship]. Passing an empty string for
+  /// an optional field clears it to `null`; omitting (`null`) leaves it unchanged.
+  void updateRelationship(
+    String relationshipId, {
+    String? label,
+    UmlRelationshipKind? kind,
+    String? sourceMultiplicity,
+    String? targetMultiplicity,
+    String? sourceRole,
+    String? targetRole,
+    String? guard,
+    String? trigger,
+    String? effect,
+    String? sequenceNumber,
+    String? stereotype,
+    double? messageY,
+    String? diagramId,
+  }) {
+    mutate('updateRelationship', (m) {
+      final rel = m.relationshipById(relationshipId);
+      if (rel == null) return;
+      if (label != null) rel.label = label;
+      if (kind != null) rel.kind = kind;
+      if (sourceMultiplicity != null) {
+        rel.sourceMultiplicity = sourceMultiplicity.isEmpty ? null : sourceMultiplicity;
+      }
+      if (targetMultiplicity != null) {
+        rel.targetMultiplicity = targetMultiplicity.isEmpty ? null : targetMultiplicity;
+      }
+      if (sourceRole != null) rel.sourceRole = sourceRole.isEmpty ? null : sourceRole;
+      if (targetRole != null) rel.targetRole = targetRole.isEmpty ? null : targetRole;
+      if (guard != null) rel.guard = guard.isEmpty ? null : guard;
+      if (trigger != null) rel.trigger = trigger.isEmpty ? null : trigger;
+      if (effect != null) rel.effect = effect.isEmpty ? null : effect;
+      if (sequenceNumber != null) {
+        rel.sequenceNumber = sequenceNumber.isEmpty ? null : sequenceNumber;
+      }
+      if (stereotype != null) rel.stereotype = stereotype.isEmpty ? null : stereotype;
+      if (messageY != null) {
+        final dId = diagramId ?? _getDiagId();
+        final d = dId == null ? null : m.diagramById(dId);
+        if (d != null) {
+          for (final e in d.edges) {
+            if (e.relationshipId == relationshipId) {
+              e.messageY = messageY;
+            }
+          }
+        }
+      }
+    }, elementId: relationshipId, diagramId: diagramId);
+  }
+
+  void deleteRelationship(String relationshipId) {
+    mutate('deleteRelationship', (m) {
+      m.relationships.removeWhere((r) => r.id == relationshipId);
+      for (final d in m.diagrams) {
+        d.edges.removeWhere((e) => e.relationshipId == relationshipId);
+      }
+    }, elementId: relationshipId);
   }
 
   void deleteElement(String elementId) {

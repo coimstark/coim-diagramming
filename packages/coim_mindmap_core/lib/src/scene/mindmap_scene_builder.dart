@@ -8,13 +8,26 @@ final class MindMapSceneBuilder {
 
   void build(MindMapDocument doc, DiagramScene scene) {
     const MindMapLayoutEngine().layout(doc);
+    final previousSelectedIds = scene.selection.selectedElements
+        .map((e) => e.id)
+        .toList(growable: false);
     scene.selection.clear();
     scene.canvas.clear();
-    final root = scene.elementFactory.createRoot(id: doc.id, type: 'mm:Map', businessObject: doc);
+    final root = scene.elementFactory.createRoot(
+      id: doc.id,
+      type: 'mm:Map',
+      businessObject: doc,
+    );
     scene.canvas.addRootElement(root, activate: true);
 
     final shapes = <String, DiagramShape>{};
-    void addTopic(MindMapTopic t, {required bool isRoot, DiagramShape? parentShape}) {
+    final isOrgChart = doc.layoutMode == MindMapLayoutMode.orgChart;
+
+    void addTopic(
+      MindMapTopic t, {
+      required bool isRoot,
+      DiagramShape? parentShape,
+    }) {
       final s = scene.elementFactory.createShape(
         id: t.id,
         type: isRoot ? 'mm:RootTopic' : 'mm:Topic',
@@ -24,28 +37,51 @@ final class MindMapSceneBuilder {
         height: t.layoutHeight,
         collapsed: t.collapsed,
         businessObject: t,
-        metadata: <String, Object?>{'name': t.title, 'colorIndex': t.branchColorIndex},
+        metadata: <String, Object?>{
+          'name': t.title,
+          'colorIndex': t.branchColorIndex,
+          if (t.colorHex != null) 'colorHex': t.colorHex,
+          if (t.notes.isNotEmpty) 'notes': t.notes,
+          if (t.priority != null) 'priority': t.priority,
+          if (t.progress != null) 'progress': t.progress,
+          if (t.icons.isNotEmpty) 'icons': List<String>.of(t.icons),
+          if (t.tags.isNotEmpty) 'tags': List<String>.of(t.tags),
+          if (t.collapsed && t.descendantCount > 0)
+            'descendantCount': t.descendantCount,
+        },
       );
       scene.canvas.addShape(s, root);
       shapes[t.id] = s;
 
       if (parentShape != null) {
+        final start = isOrgChart
+            ? DiagramPoint(
+                parentShape.x + parentShape.width / 2,
+                parentShape.y + parentShape.height,
+              )
+            : DiagramPoint(
+                s.x >= parentShape.x
+                    ? parentShape.x + parentShape.width
+                    : parentShape.x,
+                parentShape.y + parentShape.height / 2,
+              );
+        final end = isOrgChart
+            ? DiagramPoint(s.x + s.width / 2, s.y)
+            : DiagramPoint(
+                s.x >= parentShape.x ? s.x : s.x + s.width,
+                s.y + s.height / 2,
+              );
         final conn = scene.elementFactory.createConnection(
           id: 'branch_${parentShape.id}_${t.id}',
           type: 'mm:Branch',
           source: parentShape,
           target: s,
-          waypoints: <DiagramPoint>[
-            DiagramPoint(
-              s.x >= parentShape.x ? parentShape.x + parentShape.width : parentShape.x,
-              parentShape.y + parentShape.height / 2,
-            ),
-            DiagramPoint(
-              s.x >= parentShape.x ? s.x : s.x + s.width,
-              s.y + s.height / 2,
-            ),
-          ],
-          metadata: <String, Object?>{'colorIndex': t.branchColorIndex},
+          waypoints: <DiagramPoint>[start, end],
+          metadata: <String, Object?>{
+            'colorIndex': t.branchColorIndex,
+            if (t.colorHex != null) 'colorHex': t.colorHex,
+            'orgChart': isOrgChart,
+          },
         );
         scene.canvas.addConnection(conn, root);
       }
@@ -73,6 +109,17 @@ final class MindMapSceneBuilder {
         metadata: <String, Object?>{'name': rel.label},
       );
       scene.canvas.addConnection(c, root);
+    }
+
+    if (previousSelectedIds.isNotEmpty) {
+      final surviving = <DiagramElement>[];
+      for (final id in previousSelectedIds) {
+        final el = scene.elementRegistry.get(id);
+        if (el != null) surviving.add(el);
+      }
+      if (surviving.isNotEmpty) {
+        scene.selection.select(surviving);
+      }
     }
   }
 }

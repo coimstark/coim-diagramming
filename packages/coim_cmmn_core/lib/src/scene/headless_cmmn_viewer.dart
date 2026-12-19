@@ -29,7 +29,10 @@ class HeadlessCmmnViewer {
     final CmmnPlanItem p => p.name,
     final CmmnCaseFileItem f => f.name,
     final CmmnTextAnnotation a => a.text,
-    final CmmnCriterion cr => cr.kind.name,
+    final CmmnCriterion cr =>
+      (el.metadata['name'] as String?)?.isNotEmpty == true
+          ? el.metadata['name']! as String
+          : cr.kind.name,
     _ => '',
   };
 

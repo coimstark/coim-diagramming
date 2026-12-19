@@ -55,7 +55,18 @@ final class WorkflowModeling {
     if (n != null) {
       n
         ..x = el.x
-        ..y = el.y;
+        ..y = el.y
+        ..width = el.width
+        ..height = el.height;
+      return;
+    }
+    final g = d.groupById(el.id);
+    if (g != null) {
+      g
+        ..x = el.x
+        ..y = el.y
+        ..width = el.width
+        ..height = el.height;
     }
   }
 
@@ -79,7 +90,15 @@ final class WorkflowModeling {
     return node;
   }
 
-  WorkflowEdge? connect(String srcNode, String srcPort, String tgtNode, String tgtPort, {String? id, String label = ''}) {
+  WorkflowEdge? connect(
+    String srcNode,
+    String srcPort,
+    String tgtNode,
+    String tgtPort, {
+    String? id,
+    String label = '',
+    String? condition,
+  }) {
     if (!rules.canConnect(srcNode, srcPort, tgtNode, tgtPort)) return null;
     final edge = WorkflowEdge(
       id: id ?? _nextId('edge'),
@@ -88,9 +107,17 @@ final class WorkflowModeling {
       targetNodeId: tgtNode,
       targetPortId: tgtPort,
       label: label,
+      condition: condition,
     );
     mutate('connect', (d) => d.edges.add(edge.copy()), elementId: edge.id);
     return edge;
+  }
+
+  void renameNode(String nodeId, String title) {
+    mutate('renameNode', (d) {
+      final n = d.nodeById(nodeId);
+      if (n != null) n.title = title;
+    }, elementId: nodeId);
   }
 
   void setProperty(String nodeId, String key, Object? value) {
@@ -101,11 +128,96 @@ final class WorkflowModeling {
     mutate('addVariable', (d) => d.variables.add(v.copy()));
   }
 
+  void updateVariable(String existingName, WorkflowVariable next) {
+    mutate('updateVariable', (d) {
+      final idx = d.variables.indexWhere((v) => v.name == existingName);
+      if (idx >= 0) {
+        d.variables[idx] = next.copy();
+      }
+    });
+  }
+
+  void removeVariable(String name) {
+    mutate('removeVariable', (d) => d.variables.removeWhere((v) => v.name == name));
+  }
+
+  WorkflowGroup createGroup({
+    String? id,
+    String name = 'Group',
+    double x = 40,
+    double y = 40,
+    double width = 420,
+    double height = 240,
+  }) {
+    final group = WorkflowGroup(
+      id: id ?? _nextId('group'),
+      name: name,
+      x: x,
+      y: y,
+      width: width,
+      height: height,
+    );
+    mutate('createGroup', (d) => d.groups.add(group.copy()), elementId: group.id);
+    return group;
+  }
+
+  void updateGroup(
+    String id, {
+    String? name,
+    double? x,
+    double? y,
+    double? width,
+    double? height,
+  }) {
+    mutate('updateGroup', (d) {
+      final g = d.groupById(id);
+      if (g == null) return;
+      if (name != null) g.name = name;
+      if (x != null) g.x = x;
+      if (y != null) g.y = y;
+      if (width != null) g.width = width;
+      if (height != null) g.height = height;
+    }, elementId: id);
+  }
+
+  void assignNodeToGroup(String nodeId, String? groupId) {
+    mutate('assignNodeToGroup', (d) {
+      final n = d.nodeById(nodeId);
+      if (n != null) {
+        n.groupId = groupId;
+      }
+    }, elementId: nodeId);
+  }
+
+  void updateEdge(
+    String id, {
+    String? label,
+    String? condition,
+    bool clearCondition = false,
+  }) {
+    mutate('updateEdge', (d) {
+      final e = d.edgeById(id);
+      if (e == null) return;
+      if (label != null) e.label = label;
+      if (clearCondition) {
+        e.condition = null;
+      } else if (condition != null) {
+        e.condition = condition;
+      }
+    }, elementId: id);
+  }
+
   void deleteElement(String id) {
     mutate('deleteElement', (d) {
       d.nodes.removeWhere((n) => n.id == id);
       d.edges.removeWhere((e) => e.id == id || e.sourceNodeId == id || e.targetNodeId == id);
+      final removedGroup = d.groups.any((g) => g.id == id);
       d.groups.removeWhere((g) => g.id == id);
+      if (removedGroup) {
+        for (final n in d.nodes) {
+          if (n.groupId == id) n.groupId = null;
+        }
+      }
     }, elementId: id);
   }
 

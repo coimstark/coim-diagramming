@@ -59,13 +59,21 @@ final class MindMapLayoutEngine {
     }
   }
 
+  bool _hasBadges(MindMapTopic t) =>
+      t.notes.isNotEmpty ||
+      t.icons.isNotEmpty ||
+      t.tags.isNotEmpty ||
+      t.priority != null ||
+      t.progress != null;
+
   double _subtreeHeight(MindMapTopic t) {
-    if (t.collapsed || t.children.isEmpty) return 54;
+    final own = _hasBadges(t) ? 74.0 : 54.0;
+    if (t.collapsed || t.children.isEmpty) return own;
     var sum = 0.0;
     for (final c in t.children) {
       sum += _subtreeHeight(c);
     }
-    return math.max(54, sum);
+    return math.max(own, sum);
   }
 
   void _layoutSide(

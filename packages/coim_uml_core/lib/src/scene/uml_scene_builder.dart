@@ -7,6 +7,7 @@ final class UmlSceneBuilder {
   const UmlSceneBuilder();
 
   void build(UmlModel model, UmlDiagram diagram, DiagramScene scene) {
+    final prevIds = scene.selection.selectedElements.map((e) => e.id).toList();
     scene.selection.clear();
     scene.canvas.clear();
     final root = scene.elementFactory.createRoot(
@@ -104,6 +105,15 @@ final class UmlSceneBuilder {
         metadata: <String, Object?>{'name': rel.displayLabel()},
       );
       scene.canvas.addConnection(conn, root);
+    }
+
+    if (prevIds.isNotEmpty) {
+      final surviving = <DiagramElement>[
+        for (final id in prevIds) ?scene.elementRegistry.get(id),
+      ];
+      if (surviving.isNotEmpty) {
+        scene.selection.select(surviving);
+      }
     }
   }
 

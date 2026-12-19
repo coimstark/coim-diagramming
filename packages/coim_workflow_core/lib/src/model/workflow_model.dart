@@ -284,8 +284,8 @@ final class WorkflowNode {
     y: (j['y'] as num?)?.toDouble() ?? 100,
     width: (j['width'] as num?)?.toDouble() ?? 196,
     height: (j['height'] as num?)?.toDouble() ?? 96,
-    properties: j['properties'] is Map<String, Object?>
-        ? Map<String, Object?>.of(j['properties']! as Map<String, Object?>)
+    properties: j['properties'] is Map
+        ? Map<String, Object?>.from(j['properties']! as Map)
         : null,
   );
 }
@@ -344,6 +344,7 @@ final class WorkflowDocument {
   WorkflowDocument({
     required this.id,
     this.name = 'Workflow',
+    this.allowLoops = false,
     List<WorkflowVariable>? variables,
     List<WorkflowGroup>? groups,
     List<WorkflowNode>? nodes,
@@ -355,12 +356,15 @@ final class WorkflowDocument {
 
   String id;
   String name;
+  bool allowLoops;
   final List<WorkflowVariable> variables;
   final List<WorkflowGroup> groups;
   final List<WorkflowNode> nodes;
   final List<WorkflowEdge> edges;
 
   WorkflowNode? nodeById(String id) => nodes.where((n) => n.id == id).firstOrNull;
+  WorkflowEdge? edgeById(String id) => edges.where((e) => e.id == id).firstOrNull;
+  WorkflowGroup? groupById(String id) => groups.where((g) => g.id == id).firstOrNull;
   Set<String> get allIds => <String>{
     for (final g in groups) g.id,
     for (final n in nodes) n.id,
@@ -370,6 +374,7 @@ final class WorkflowDocument {
   WorkflowDocument copy() => WorkflowDocument(
     id: id,
     name: name,
+    allowLoops: allowLoops,
     variables: variables.map((v) => v.copy()).toList(),
     groups: groups.map((g) => g.copy()).toList(),
     nodes: nodes.map((n) => n.copy()).toList(),
@@ -379,6 +384,7 @@ final class WorkflowDocument {
   Map<String, Object?> toJson() => {
     'id': id,
     'name': name,
+    if (allowLoops) 'allowLoops': allowLoops,
     'variables': variables.map((v) => v.toJson()).toList(),
     'groups': groups.map((g) => g.toJson()).toList(),
     'nodes': nodes.map((n) => n.toJson()).toList(),
@@ -388,21 +394,22 @@ final class WorkflowDocument {
   factory WorkflowDocument.fromJson(Map<String, Object?> j) => WorkflowDocument(
     id: (j['id'] as String?) ?? 'wf_1',
     name: (j['name'] as String?) ?? 'Workflow',
+    allowLoops: (j['allowLoops'] as bool?) ?? false,
     variables: (j['variables'] as List<Object?>? ?? const [])
-        .whereType<Map<String, Object?>>()
-        .map(WorkflowVariable.fromJson)
+        .whereType<Map<Object?, Object?>>()
+        .map((m) => WorkflowVariable.fromJson(Map<String, Object?>.from(m)))
         .toList(),
     groups: (j['groups'] as List<Object?>? ?? const [])
-        .whereType<Map<String, Object?>>()
-        .map(WorkflowGroup.fromJson)
+        .whereType<Map<Object?, Object?>>()
+        .map((m) => WorkflowGroup.fromJson(Map<String, Object?>.from(m)))
         .toList(),
     nodes: (j['nodes'] as List<Object?>? ?? const [])
-        .whereType<Map<String, Object?>>()
-        .map(WorkflowNode.fromJson)
+        .whereType<Map<Object?, Object?>>()
+        .map((m) => WorkflowNode.fromJson(Map<String, Object?>.from(m)))
         .toList(),
     edges: (j['edges'] as List<Object?>? ?? const [])
-        .whereType<Map<String, Object?>>()
-        .map(WorkflowEdge.fromJson)
+        .whereType<Map<Object?, Object?>>()
+        .map((m) => WorkflowEdge.fromJson(Map<String, Object?>.from(m)))
         .toList(),
   );
 }

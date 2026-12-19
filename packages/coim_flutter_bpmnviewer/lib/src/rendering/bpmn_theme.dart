@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../controller/bpmn_status.dart';
 
-/// Visual styling configuration for [BpmnViewer], [BpmnModeler], and
+/// Visual styling configuration for [CoimBpmnViewer], `CoimBpmnEditor`, and
 /// [BpmnElementRenderer].
 @immutable
 class BpmnThemeData {
@@ -94,4 +94,40 @@ class BpmnThemeData {
       statusColors: statusColors ?? this.statusColors,
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BpmnThemeData) return false;
+    if (diagramTheme != other.diagramTheme ||
+        defaultFill != other.defaultFill ||
+        defaultStroke != other.defaultStroke ||
+        defaultLabelColor != other.defaultLabelColor ||
+        taskBorderRadius != other.taskBorderRadius ||
+        poolHeaderWidth != other.poolHeaderWidth ||
+        drilldownBadgeColor != other.drilldownBadgeColor ||
+        simulationTokenColor != other.simulationTokenColor ||
+        statusColors.length != other.statusColors.length) {
+      return false;
+    }
+    for (final entry in statusColors.entries) {
+      if (other.statusColors[entry.key] != entry.value) return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    diagramTheme,
+    defaultFill,
+    defaultStroke,
+    defaultLabelColor,
+    taskBorderRadius,
+    poolHeaderWidth,
+    drilldownBadgeColor,
+    simulationTokenColor,
+    Object.hashAllUnordered(
+      statusColors.entries.map((e) => Object.hash(e.key, e.value)),
+    ),
+  );
 }

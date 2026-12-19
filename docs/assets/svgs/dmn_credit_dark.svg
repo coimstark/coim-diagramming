@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="133.0 48.0 244.0 274.0" width="244.0" height="274.0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="38.0 -8.0 634.0 378.0" width="634.0" height="378.0">
   <defs><marker id="dmn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#cbd5e1"/></marker><marker id="dmn-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><circle cx="5" cy="5" r="4" fill="#cbd5e1"/></marker></defs>
-  <rect x="133.0" y="48.0" width="244.0" height="274.0" fill="#0f172a"/>
-  <polyline points="255.0,265.0 255.0,120.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#dmn-arrow)"/>
-  <rect x="165.0" y="80.0" width="180.0" height="80.0" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
-  <text x="255.0" y="124.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="13">Risk Tier</text>
-  <rect x="180.0" y="240.0" width="150.0" height="50.0" rx="25.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
-  <text x="255.0" y="269.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Credit Score</text>
+  <rect x="38.0" y="-8.0" width="634.0" height="378.0" fill="#0f172a"/>
+  <polyline points="140.0,314.0 255.0,195.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#dmn-arrow)"/>
+  <polyline points="350.0,314.0 255.0,195.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#dmn-arrow)"/>
+  <polyline points="255.0,195.0 255.0,64.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#dmn-arrow)"/>
+  <polyline points="565.0,216.0 255.0,64.0" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#dmn-arrow)"/>
+  <rect x="165.0" y="155.0" width="180.0" height="80.0" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="255.0" y="199.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="13">Risk Tier</text>
+  <rect x="165.0" y="24.0" width="180.0" height="80.0" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="255.0" y="68.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="13">Approval Decision</text>
+  <rect x="70.0" y="290.0" width="140.0" height="48.0" rx="24.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="140.0" y="318.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Credit Score</text>
+  <rect x="280.0" y="290.0" width="140.0" height="48.0" rx="24.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="350.0" y="318.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Debt Ratio</text>
+  <polygon points="502.0,190.0 640.0,190.0 640.0,230.0 628.0,242.0 490.0,242.0 490.0,202.0" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="565.0" y="220.0" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12">Rate Policy</text>
 </svg>

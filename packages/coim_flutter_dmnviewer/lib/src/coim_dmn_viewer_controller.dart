@@ -87,19 +87,23 @@ class CoimDmnViewerController extends ChangeNotifier {
       : viewer.definitions?.decisionById(_activeDecisionId!);
 
   bool get interactive => _interactive;
-  set interactive(bool v) {
+  set interactive(bool v) => setInteractive(v);
+
+  void setInteractive(bool v, {bool notify = true}) {
     if (_interactive == v) return;
     _interactive = v;
     interaction.interactive = v;
-    notifyListeners();
+    if (notify && !_disposed) notifyListeners();
   }
 
   bool get enableSelection => _enableSelection;
-  set enableSelection(bool v) {
+  set enableSelection(bool v) => setEnableSelection(v);
+
+  void setEnableSelection(bool v, {bool notify = true}) {
     if (_enableSelection == v) return;
     _enableSelection = v;
     interaction.enableSelection = v;
-    notifyListeners();
+    if (notify && !_disposed) notifyListeners();
   }
 
   DmnDefinitions importXml(String xml) {
@@ -204,6 +208,13 @@ class CoimDmnViewerController extends ChangeNotifier {
     );
   }
 
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) {
+      overlays.remove(id);
+    }
+  }
+
   void clearAllBadges() {
     if (_badgeIds.isEmpty) return;
     for (final id in List<String>.of(_badgeIds)) {
@@ -213,6 +224,7 @@ class CoimDmnViewerController extends ChangeNotifier {
   }
 
   void updateTheme(DmnThemeData next, {bool notify = true}) {
+    if (theme == next) return;
     theme = next;
     final idx = rendererRegistry.renderers.indexWhere(
       (r) => identical(r, _defaultRenderer),
@@ -223,7 +235,7 @@ class CoimDmnViewerController extends ChangeNotifier {
     }
     scene.renderCache.clear();
     scene.sceneRevision.value++;
-    if (notify) notifyListeners();
+    if (notify && !_disposed) notifyListeners();
   }
 
   List<DmnValidationIssue> validate() => viewer.validate();

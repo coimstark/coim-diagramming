@@ -61,7 +61,7 @@ export function renderPage({ title, description, activeNav, body, canonicalPath 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong>Coim Diagramming</strong> · v${VERSION} · Native Dart &amp; Flutter (zero WebView, zero JS runtime)
+        <strong>Coim Diagramming</strong> · 8 domains · 49 packages · Native Dart &amp; Flutter (zero WebView, zero JS runtime)
         <div style="margin-top:4px;">Original Coim code licensed under MIT. Upstream notices in <a href="${REPO_URL}/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">THIRD_PARTY_NOTICES.md</a>.</div>
       </div>
       <div class="footer-links">

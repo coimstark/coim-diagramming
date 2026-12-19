@@ -50,7 +50,15 @@ class HeadlessMindMapViewer {
     final txt = utf8.decode(bytes);
     final trim = txt.trimLeft();
     if (trim.startsWith('{')) return importJson(txt);
-    if (trim.startsWith('<')) return trim.contains('<opml') ? importOpml(txt) : importFreeMind(txt);
+    if (trim.startsWith('<')) {
+      if (RegExp(r'<opml(\s|>|$)', caseSensitive: false).hasMatch(trim)) {
+        return importOpml(txt);
+      }
+      if (RegExp(r'<map(\s|>|$)', caseSensitive: false).hasMatch(trim)) {
+        return importFreeMind(txt);
+      }
+      return importOpml(txt);
+    }
     return importMarkdown(txt);
   }
   void importDocument(MindMapDocument doc) {

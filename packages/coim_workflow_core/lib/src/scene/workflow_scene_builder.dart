@@ -1,11 +1,15 @@
 import 'package:coim_diagram_scene/coim_diagram_scene.dart';
 
 import '../model/workflow_model.dart';
+import 'workflow_port_geometry.dart';
 
 final class WorkflowSceneBuilder {
   const WorkflowSceneBuilder();
 
   void build(WorkflowDocument doc, WorkflowNodeCatalog catalog, DiagramScene scene) {
+    final prevSelectedIds = scene.selection.selectedElements
+        .map((e) => e.id)
+        .toSet();
     scene.selection.clear();
     scene.canvas.clear();
     final root = scene.elementFactory.createRoot(id: doc.id, type: 'wf:Graph', businessObject: doc);
@@ -49,22 +53,35 @@ final class WorkflowSceneBuilder {
       final src = shapes[e.sourceNodeId];
       final tgt = shapes[e.targetNodeId];
       if (src == null || tgt == null) continue;
-      final sd = catalog.get((src.businessObject! as WorkflowNode).definitionId);
-      final td = catalog.get((tgt.businessObject! as WorkflowNode).definitionId);
-      final outIdx = sd?.outputPorts.indexWhere((p) => p.id == e.sourcePortId) ?? 0;
-      final inIdx = td?.inputPorts.indexWhere((p) => p.id == e.targetPortId) ?? 0;
-      final sy = src.y + 38 + (outIdx < 0 ? 0 : outIdx) * 18;
-      final ty = tgt.y + 38 + (inIdx < 0 ? 0 : inIdx) * 18;
+      final srcNode = src.businessObject! as WorkflowNode;
+      final tgtNode = tgt.businessObject! as WorkflowNode;
+      final sd = catalog.get(srcNode.definitionId);
+      final td = catalog.get(tgtNode.definitionId);
+      final start =
+          WorkflowPortGeometry.portCenter(srcNode, sd, e.sourcePortId) ??
+          DiagramPoint(src.x + src.width, src.y + src.height / 2);
+      final end =
+          WorkflowPortGeometry.portCenter(tgtNode, td, e.targetPortId) ??
+          DiagramPoint(tgt.x, tgt.y + tgt.height / 2);
       final c = scene.elementFactory.createConnection(
         id: e.id,
         type: 'wf:Edge',
         source: src,
         target: tgt,
-        waypoints: [DiagramPoint(src.x + src.width, sy), DiagramPoint(tgt.x, ty)],
+        waypoints: [start, end],
         businessObject: e,
         metadata: {'name': e.label.isNotEmpty ? e.label : (e.condition ?? '')},
       );
       scene.canvas.addConnection(c, root);
+    }
+
+    if (prevSelectedIds.isNotEmpty) {
+      final restored = <DiagramElement>[
+        for (final id in prevSelectedIds) ?scene.elementRegistry.get(id),
+      ];
+      if (restored.isNotEmpty) {
+        scene.selection.select(restored);
+      }
     }
   }
 }
