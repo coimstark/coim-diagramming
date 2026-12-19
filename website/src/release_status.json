@@ -1,0 +1,39 @@
+{
+  "publishedToPubDev": false,
+  "releasePublished": true,
+  "checksumsUrl": "https://github.com/coimstark/coim-diagramming/releases/download/coim-ecosystem-v0.1.0/SHA256SUMS.txt",
+  "artifacts": [
+    {
+      "platform": "Android",
+      "file": "coim-studio-android-release.apk",
+      "url": "https://github.com/coimstark/coim-diagramming/releases/download/coim-ecosystem-v0.1.0/coim-studio-android-release.apk",
+      "buildLabel": "Android APK (unsigned/CI)",
+      "signed": false,
+      "sha256": "24db4aaa8490b507fcb5dba880241197a7dd81ee650211d71d73ded7ded78a8d"
+    },
+    {
+      "platform": "Linux (x64)",
+      "file": "coim-studio-linux-x64.tar.gz",
+      "url": "https://github.com/coimstark/coim-diagramming/releases/download/coim-ecosystem-v0.1.0/coim-studio-linux-x64.tar.gz",
+      "buildLabel": "Linux x64 bundle",
+      "signed": false,
+      "sha256": "5433253057c38310f5da951a75ff75487974d409e0ad7ae07650251c60c51df4"
+    },
+    {
+      "platform": "macOS (ARM64)",
+      "file": "coim-studio-macos-arm64-unsigned.zip",
+      "url": "https://github.com/coimstark/coim-diagramming/releases/download/coim-ecosystem-v0.1.0/coim-studio-macos-arm64-unsigned.zip",
+      "buildLabel": "macOS ARM64 (unsigned)",
+      "signed": false,
+      "sha256": "f07949d027be1e8943b2f349d023a1a2bcabffd8fb4ac8f898bd424a98ad7ca4"
+    },
+    {
+      "platform": "Windows (x64)",
+      "file": "coim-studio-windows-x64-unsigned.zip",
+      "url": "https://github.com/coimstark/coim-diagramming/releases/download/coim-ecosystem-v0.1.0/coim-studio-windows-x64-unsigned.zip",
+      "buildLabel": "Windows x64 (unsigned)",
+      "signed": false,
+      "sha256": "35b6463c6dda162765bd27374ba5d9988877d4e25688097630802b1480c2740c"
+    }
+  ]
+}
