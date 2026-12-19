@@ -261,6 +261,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   border: 1px solid var(--accent-border); background: var(--accent-soft);
   border-radius: var(--radius); padding: 20px; margin: 20px 0 28px;
 }
+.sym-members { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.sym-tag {
+  font-family: var(--font-mono); font-size: 11px; padding: 1px 6px;
+  border: 1px solid var(--border); border-radius: 4px;
+  background: var(--surface-subtle); color: var(--ink-secondary);
+}
 
 /* Footer */
 .site-footer {
