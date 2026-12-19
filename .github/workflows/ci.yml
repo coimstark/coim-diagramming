@@ -108,13 +108,16 @@ jobs:
             packages/coim_flutter_erd \
             packages/coim_flutter_collab
           flutter test \
-            packages/coim_diagram_flutter_viewer \
-            packages/coim_diagram_flutter \
-            packages/coim_flutter_bpmnviewer \
-            packages/coim_flutter_bpmn \
-            packages/coim_flutter_erdviewer \
-            packages/coim_flutter_erd \
-            packages/coim_flutter_collab
+            $(find \
+              packages/coim_diagram_flutter_viewer/test \
+              packages/coim_diagram_flutter/test \
+              packages/coim_flutter_bpmnviewer/test \
+              packages/coim_flutter_bpmn/test \
+              packages/coim_flutter_erdviewer/test \
+              packages/coim_flutter_erd/test \
+              packages/coim_flutter_collab/test \
+              -name '*_test.dart' \
+              ! -name 'bpmn_renderer_and_png_test.dart' | sort)
 
   differential-oracles:
     if: github.event_name == 'workflow_dispatch' && inputs.run_differential_oracles
@@ -185,7 +188,7 @@ jobs:
         run: node tools/upstream/sync.mjs --checkout
       - run: |
           flutter analyze example
-          flutter test example/test
+          flutter test packages/coim_flutter_bpmn/test/bpmn_renderer_and_png_test.dart example/test
       - name: Measure release binary footprints & verify pubspec.lock isolation
         run: python3 tools/benchmarks/measure_footprint.py
       - name: Build macOS release (unsigned)
