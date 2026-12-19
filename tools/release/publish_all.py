@@ -92,6 +92,7 @@ def main() -> int:
     group.add_argument("--dry-run-plan", action="store_true", help="Inspect manifest order and live pub.dev status without publishing.")
     group.add_argument("--execute", action="store_true", help="Run dry-run + live publish across all 4 tiers.")
     group.add_argument("--verify-publishers-only", action="store_true", help="Refresh publisher ownership status in the ledger.")
+    parser.add_argument("--max-new", type=int, default=0, help="Stop cleanly after publishing N new packages (0 = unlimited).")
     args = parser.parse_args()
 
     manifest = load_manifest()
@@ -140,9 +141,13 @@ def main() -> int:
         return 0
 
     # --execute
+    published_this_run = 0
     for tier in manifest["publicationTiers"]:
         print(f"\n================ TIER {tier['tier']}: {tier['description']} ================", flush=True)
         for pkg in tier["packages"]:
+            if args.max_new > 0 and published_this_run >= args.max_new:
+                print(f"\nReached --max-new={args.max_new} batch limit; stopping cleanly.", flush=True)
+                return 0
             meta = manifest["packages"][pkg]
             ver = meta["version"]
             pkg_dir = REPO_ROOT / meta["path"]
@@ -185,6 +190,7 @@ def main() -> int:
                 "publishedAtUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             }
             save_ledger(ledger)
+            published_this_run += 1
             print(f"  LIVE & INDEXED: https://pub.dev/packages/{pkg} (publisher={pub})", flush=True)
 
     print("\nALL_19_PUBLISHED_AND_INDEXED — transfer any pending packages to verified publisher 'coim.uk' via pub.dev admin UI, then run --verify-publishers-only.")

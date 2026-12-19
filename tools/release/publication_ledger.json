@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "publisherTarget": "coim.uk",
+  "packages": {
+    "coim_diagram_scene": {
+      "name": "coim_diagram_scene",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_diagram_scene",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "d8f524a0d14171445b661c8dd9f5f00935b1294705853a2bbffbeb3c7ec0a5bb",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:31:47.897799+00:00"
+    },
+    "coim_bpmn_moddle": {
+      "name": "coim_bpmn_moddle",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_bpmn_moddle",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "70a1d4454ab5ebd41c30fe1c4d502144c6ddcb17b6236531d74a25f46d979edc",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:31:55.035936+00:00"
+    },
+    "coim_feel": {
+      "name": "coim_feel",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_feel",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "ca460f7b2e5cbb6a4b2d881c7227df3c1f2085e4ed325a3899c33e5a126cecaf",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:31:58.871287+00:00"
+    },
+    "coim_diagram_core": {
+      "name": "coim_diagram_core",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_diagram_core",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "e14bdf42d6904fdf4a22b5a20707bfb657e350a44da525ef1afef80fb102681f",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:31:59.930355+00:00"
+    },
+    "coim_diagram_flutter_viewer": {
+      "name": "coim_diagram_flutter_viewer",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_diagram_flutter_viewer",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "e87f8eee534bb6861d52fb9be15f9ea0011914bddc13d69dd164cc11ede422f6",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:32:05.822997+00:00"
+    },
+    "coim_bpmn_viewer_core": {
+      "name": "coim_bpmn_viewer_core",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_bpmn_viewer_core",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "90a91729035b89e41b77fd756809ff37ae3fa3fc11d6dc09497e14a418d060bf",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:32:09.368964+00:00"
+    },
+    "coim_erd_core": {
+      "name": "coim_erd_core",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_erd_core",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "ae09999d55547baaca6daed3e6314fb115f8c7f043bc53e0ec29a2eb0110373f",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:32:10.303237+00:00"
+    },
+    "coim_collab_core": {
+      "name": "coim_collab_core",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_collab_core",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "fb016134ba05e3e77eb8559eaebe07984b5617caa7a56c8ff1a0737cf7a2f73a",
+      "status": "published_pending_transfer",
+      "checkedAtUtc": "2026-12-19T00:32:11.002111+00:00"
+    },
+    "coim_diagram_flutter": {
+      "name": "coim_diagram_flutter",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_diagram_flutter",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "39cb19ca32058b0bea015b88b2a6b6c2bd4be6348099afbe1db466c4fb83760a",
+      "archiveUrl": "https://pub.dev/api/archives/coim_diagram_flutter-0.1.0.tar.gz",
+      "status": "published_pending_transfer",
+      "publishedAtUtc": "2026-12-19T00:32:32.081079+00:00"
+    },
+    "coim_bpmn_modeler": {
+      "name": "coim_bpmn_modeler",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_bpmn_modeler",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "ac01da61227b51b58956c257642ec9c3ca222d3221a3274fcf7547ea4eb32b5e",
+      "archiveUrl": "https://pub.dev/api/archives/coim_bpmn_modeler-0.1.0.tar.gz",
+      "status": "published_pending_transfer",
+      "publishedAtUtc": "2026-12-19T00:32:42.870105+00:00"
+    },
+    "coim_erd_modeler": {
+      "name": "coim_erd_modeler",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_erd_modeler",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "3898b629fbba924a90ab7a3ffbee0bf7c15c06f72b5d397bc322b986369da4ae",
+      "archiveUrl": "https://pub.dev/api/archives/coim_erd_modeler-0.1.0.tar.gz",
+      "status": "published_pending_transfer",
+      "publishedAtUtc": "2026-12-19T00:32:52.707237+00:00"
+    },
+    "coim_flutter_bpmnviewer": {
+      "name": "coim_flutter_bpmnviewer",
+      "version": "0.1.0",
+      "url": "https://pub.dev/packages/coim_flutter_bpmnviewer",
+      "publisher": null,
+      "sourceCommit": "a950aa39d5ac38056e94f8d6fa27f3749ddae00b",
+      "archiveSha256": "6bafc2bc8617749f7dcb54c16572dc28043417f6c043025a7f5563e5bbb65ed2",
+      "archiveUrl": "https://pub.dev/api/archives/coim_flutter_bpmnviewer-0.1.0.tar.gz",
+      "status": "published_pending_transfer",
+      "publishedAtUtc": "2026-12-19T00:33:12.631411+00:00"
+    },
+    "coim_flutter_erdviewer": {
+      "name": "coim_flutter_erdviewer",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_flutter_erdviewer",
+      "status": "unpublished"
+    },
+    "coim_collab_server": {
+      "name": "coim_collab_server",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_collab_server",
+      "status": "unpublished"
+    },
+    "coim_flutter_collab": {
+      "name": "coim_flutter_collab",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_flutter_collab",
+      "status": "unpublished"
+    },
+    "coim_flutter_bpmn": {
+      "name": "coim_flutter_bpmn",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_flutter_bpmn",
+      "status": "unpublished"
+    },
+    "coim_flutter_erd": {
+      "name": "coim_flutter_erd",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_flutter_erd",
+      "status": "unpublished"
+    },
+    "coim_bpmn_collab": {
+      "name": "coim_bpmn_collab",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_bpmn_collab",
+      "status": "unpublished"
+    },
+    "coim_erd_collab": {
+      "name": "coim_erd_collab",
+      "version": "0.1.0",
+      "publisher": null,
+      "url": "https://pub.dev/packages/coim_erd_collab",
+      "status": "unpublished"
+    }
+  },
+  "updatedAtUtc": "2026-12-19T00:34:38.089149+00:00"
+}

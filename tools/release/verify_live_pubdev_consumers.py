@@ -8,6 +8,7 @@ pub.dev availability and strict pay-for-what-you-use dependency isolation.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import pathlib
@@ -226,12 +227,22 @@ void main() {
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify isolated external consumer projects against live https://pub.dev.")
+    parser.add_argument("--only", nargs="+", help="Subset of consumer names to run.")
+    args = parser.parse_args()
+    specs = CONSUMERS
+    if args.only:
+        wanted = set(args.only)
+        specs = [s for s in CONSUMERS if s["name"] in wanted]
+        unknown = wanted - {s["name"] for s in specs}
+        if unknown:
+            raise SystemExit(f"Unknown consumer name(s): {sorted(unknown)}")
     work = pathlib.Path(tempfile.mkdtemp(prefix="coim_live_pubdev_"))
     env = os.environ.copy()
     env.pop("PUB_HOSTED_URL", None)
     env["PUB_CACHE"] = str(work / "pub_cache")
     try:
-        for spec in CONSUMERS:
+        for spec in specs:
             cdir = work / spec["name"]
             (cdir / "test").mkdir(parents=True, exist_ok=True)
             is_fl = spec["kind"] == "flutter"
@@ -263,7 +274,7 @@ def main() -> int:
             print(f"  PASS isolation: {coim_count} coim_* pkgs from https://pub.dev, 0 forbidden leaked.")
             subprocess.run([tool, "analyze"], cwd=cdir, env=env, check=True)
             subprocess.run([tool, "test", "-r", "compact"], cwd=cdir, env=env, check=True)
-        print("\nLIVE_PUBDEV_10_CONSUMERS_PASS")
+        print(f"\nLIVE_PUBDEV_{len(specs)}_CONSUMERS_PASS")
         return 0
     finally:
         shutil.rmtree(work, ignore_errors=True)
