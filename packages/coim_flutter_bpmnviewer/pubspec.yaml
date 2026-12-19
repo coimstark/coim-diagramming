@@ -1,6 +1,6 @@
 name: coim_flutter_bpmnviewer
 description: "Lightweight native Flutter BPMN 2.0.2 viewer with pan/zoom, search, minimap, overlays, and zero editor, simulation, or WebView deps."
-version: 0.1.0
+version: 0.1.1
 homepage: https://diagrams.coim.uk
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_bpmnviewer
 issue_tracker: https://github.com/coimstark/coim-diagramming/issues

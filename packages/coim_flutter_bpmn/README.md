@@ -42,6 +42,28 @@ class _ProcessEditorPageState extends State<ProcessEditorPage> {
 }
 ```
 
+## Integration Examples (Beyond `.asset()`)
+
+```dart
+// Load from backend API response, local File, or memory bytes
+_controller.importXmlSync(xmlFromApi);
+await _controller.importFile(File('/path/to/process.bpmn'));
+_controller.applyExecutionState(const {'Task_1': BpmnElementStatus.active});
+_controller.setBadge('Task_1', 'Running');
+_controller.focusElement('Task_1', zoom: 1.15);
+
+// Replace editor chrome cleanly
+CoimBpmnEditor(
+  controller: _controller,
+  loadingBuilder: (_) => const Center(child: CircularProgressIndicator()),
+  emptyBuilder: (_) => const Center(child: Text('Create or import a diagram')),
+  errorBuilder: (_, err) => Center(child: Text('Load error: $err')),
+  onSelectionChanged: (sel) => debugPrint('Selected: ${sel.length}'),
+  toolbarBuilder: (ctx, ctrl) => MyCustomToolbar(controller: ctrl),
+  inspectorBuilder: (ctx, ctrl) => MyCustomInspector(controller: ctrl),
+);
+```
+
 ## Capabilities
 
 - Adaptive `CoimBpmnEditor` (smartphone bottom sheets & floating actions, tablet split panes, desktop workspace)

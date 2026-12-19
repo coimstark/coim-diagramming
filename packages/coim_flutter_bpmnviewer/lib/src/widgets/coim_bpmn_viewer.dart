@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:coim_bpmn_moddle/coim_bpmn_moddle.dart';
 import 'package:coim_bpmn_viewer_core/coim_bpmn_viewer_core.dart';
@@ -13,7 +14,7 @@ import '../l10n/bpmn_localizations.dart';
 import '../rendering/bpmn_theme.dart';
 import 'coim_bpmn_search_overlay.dart';
 
-enum _BpmnSourceKind { xml, asset, memory, document, controllerOnly }
+enum _BpmnSourceKind { xml, asset, memory, file, document, controllerOnly }
 
 /// Lightweight native Flutter BPMN 2.0.2 viewer supporting `.xml`, `.asset`,
 /// `.memory`, `.document`, and `.controller` constructors, interactive or
@@ -34,16 +35,19 @@ class CoimBpmnViewer extends StatefulWidget {
     this.onElementTap,
     this.onElementDoubleTap,
     this.onElementLongPress,
+    this.onSelectionChanged,
     this.onImportComplete,
     this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
     this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _BpmnSourceKind.xml,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        definitions = null,
        diagramId = null;
 
@@ -63,15 +67,18 @@ class CoimBpmnViewer extends StatefulWidget {
     this.onElementTap,
     this.onElementDoubleTap,
     this.onElementLongPress,
+    this.onSelectionChanged,
     this.onImportComplete,
     this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
     this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _BpmnSourceKind.asset,
        xml = null,
        bytes = null,
+       file = null,
        definitions = null;
 
   const CoimBpmnViewer.memory(
@@ -89,16 +96,49 @@ class CoimBpmnViewer extends StatefulWidget {
     this.onElementTap,
     this.onElementDoubleTap,
     this.onElementLongPress,
+    this.onSelectionChanged,
     this.onImportComplete,
     this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
     this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _BpmnSourceKind.memory,
        xml = null,
        assetPath = null,
        assetBundle = null,
+       file = null,
+       definitions = null;
+
+  const CoimBpmnViewer.file(
+    File this.file, {
+    super.key,
+    this.diagramId,
+    this.controller,
+    this.theme,
+    this.interactive = true,
+    this.enableSelection = true,
+    this.showMinimap = true,
+    this.showZoomControls = true,
+    this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.onElementTap,
+    this.onElementDoubleTap,
+    this.onElementLongPress,
+    this.onSelectionChanged,
+    this.onImportComplete,
+    this.onError,
+    this.foregroundPainter,
+    this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+  }) : _kind = _BpmnSourceKind.file,
+       xml = null,
+       assetPath = null,
+       assetBundle = null,
+       bytes = null,
        definitions = null;
 
   const CoimBpmnViewer.document(
@@ -116,17 +156,20 @@ class CoimBpmnViewer extends StatefulWidget {
     this.onElementTap,
     this.onElementDoubleTap,
     this.onElementLongPress,
+    this.onSelectionChanged,
     this.onImportComplete,
     this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
     this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _BpmnSourceKind.document,
        xml = null,
        assetPath = null,
        assetBundle = null,
-       bytes = null;
+       bytes = null,
+       file = null;
 
   const CoimBpmnViewer.controller({
     super.key,
@@ -141,17 +184,20 @@ class CoimBpmnViewer extends StatefulWidget {
     this.onElementTap,
     this.onElementDoubleTap,
     this.onElementLongPress,
+    this.onSelectionChanged,
     this.onImportComplete,
     this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
     this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _BpmnSourceKind.controllerOnly,
        xml = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        definitions = null,
        diagramId = null;
 
@@ -160,6 +206,7 @@ class CoimBpmnViewer extends StatefulWidget {
   final String? assetPath;
   final AssetBundle? assetBundle;
   final Uint8List? bytes;
+  final File? file;
   final BpmnDefinitions? definitions;
   final String? diagramId;
 
@@ -175,11 +222,13 @@ class CoimBpmnViewer extends StatefulWidget {
   final void Function(DiagramElement element)? onElementDoubleTap;
   final void Function(DiagramElement element, Offset screenPos)?
   onElementLongPress;
+  final void Function(List<DiagramElement> selected)? onSelectionChanged;
   final void Function(BpmnImportResult result)? onImportComplete;
   final void Function(Object error)? onError;
   final CustomPainter? foregroundPainter;
   final DiagramOverlayLayerBuilder? overlayBuilder;
   final WidgetBuilder? loadingBuilder;
+  final WidgetBuilder? emptyBuilder;
   final Widget Function(BuildContext context, Object error)? errorBuilder;
 
   @override
@@ -193,6 +242,7 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
   bool _isLoading = false;
   Object? _importError;
   int _loadToken = 0;
+  void Function()? _selUnsub;
 
   @override
   void initState() {
@@ -202,6 +252,7 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
   }
 
   void _initController() {
+    _selUnsub?.call();
     _ownsController = widget.controller == null;
     _controller =
         widget.controller ??
@@ -211,6 +262,10 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
           enableSelection: widget.enableSelection,
           customRenderers: widget.customRenderers,
         );
+    _selUnsub = _controller.viewer.eventBus.on('selection.changed', (_) {
+      widget.onSelectionChanged?.call(_controller.selectedElements);
+      return null;
+    });
   }
 
   void _loadSource() {
@@ -249,6 +304,31 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
           }
           return _controller.importDefinitions(defs, diagram: targetDiagram);
         });
+      case _BpmnSourceKind.file:
+        _isLoading = true;
+        _importError = null;
+        widget.file!
+            .readAsBytes()
+            .then((content) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                _tryImportSync(
+                  () => _controller.importXmlSync(
+                    utf8.decode(content),
+                    diagramId: widget.diagramId,
+                  ),
+                );
+              });
+            })
+            .catchError((Object err) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                _importError = err;
+              });
+              widget.onError?.call(err);
+            });
       case _BpmnSourceKind.asset:
         _isLoading = true;
         _importError = null;
@@ -309,6 +389,7 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
         oldWidget.xml != widget.xml ||
         oldWidget.assetPath != widget.assetPath ||
         oldWidget.bytes != widget.bytes ||
+        oldWidget.file?.path != widget.file?.path ||
         !identical(oldWidget.definitions, widget.definitions) ||
         oldWidget.diagramId != widget.diagramId;
     if (sourceChanged) {
@@ -319,6 +400,8 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
   @override
   void dispose() {
     _loadToken++;
+    _selUnsub?.call();
+    _selUnsub = null;
     if (_ownsController) {
       _controller.dispose();
     }
@@ -349,6 +432,9 @@ class _CoimBpmnViewerState extends State<CoimBpmnViewer> {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
+        if (!_controller.hasDocument && widget.emptyBuilder != null) {
+          return widget.emptyBuilder!(context);
+        }
         return Stack(
           fit: StackFit.expand,
           children: <Widget>[

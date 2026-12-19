@@ -8,18 +8,25 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'all_domains_studio_views.dart';
 import 'collab_demo_views.dart';
 import 'erd_studio_views.dart';
 import 'sample_diagrams.dart';
 
-/// All 7 modes showcased by Coim Studio using only public Coim packages.
+/// All 13 modes showcased by Coim Studio covering all 8 domains, viewers, and collaboration.
 enum CoimStudioMode {
   bpmnViewer('BPMN Viewer', Icons.visibility_outlined),
   bpmnEditor('BPMN Editor', Icons.account_tree_outlined),
   erdViewer('ERD Viewer', Icons.table_view_outlined),
   erdEditor('ERD Editor', Icons.schema_outlined),
+  dmnEditor('DMN', Icons.grid_on_outlined),
+  cmmnEditor('CMMN', Icons.work_outline),
+  umlEditor('UML (14)', Icons.class_outlined),
+  flowchartEditor('Flowchart', Icons.mediation_outlined),
+  mindmapEditor('Mind Map', Icons.hub_outlined),
+  workflowEditor('Workflow', Icons.bolt_outlined),
   collabBpmn('Collab BPMN', Icons.groups_outlined),
-  collabErd('Collab ERD', Icons.hub_outlined),
+  collabErd('Collab ERD', Icons.sync_alt_outlined),
   liveMonitor('Live Monitor', Icons.monitor_heart_outlined);
 
   const CoimStudioMode(this.label, this.icon);
@@ -155,6 +162,30 @@ class _CoimStudioShell extends StatelessWidget {
           ),
           body: ErdEditorStudioPage(darkMode: darkMode),
         ),
+      CoimStudioMode.dmnEditor => Scaffold(
+          appBar: AppBar(title: const Text('DMN 1.3 Studio')),
+          body: DmnStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.cmmnEditor => Scaffold(
+          appBar: AppBar(title: const Text('CMMN 1.1 Studio')),
+          body: CmmnStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.umlEditor => Scaffold(
+          appBar: AppBar(title: const Text('UML 2.5 Studio (All 14 Types)')),
+          body: UmlStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.flowchartEditor => Scaffold(
+          appBar: AppBar(title: const Text('Flowchart Studio')),
+          body: FlowchartStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.mindmapEditor => Scaffold(
+          appBar: AppBar(title: const Text('Mind Map Studio')),
+          body: MindMapStudioPage(darkMode: darkMode),
+        ),
+      CoimStudioMode.workflowEditor => Scaffold(
+          appBar: AppBar(title: const Text('Workflow Studio')),
+          body: WorkflowStudioPage(darkMode: darkMode),
+        ),
       CoimStudioMode.collabBpmn => Scaffold(
           appBar: AppBar(
             title: const Text('Collaborative BPMN'),
@@ -204,21 +235,25 @@ class _CoimStudioShell extends StatelessWidget {
               Material(
                 elevation: 2,
                 color: Theme.of(context).colorScheme.surfaceContainerLow,
-                child: NavigationRail(
-                  selectedIndex: mode.index,
-                  labelType: NavigationRailLabelType.all,
-                  onDestinationSelected: (i) =>
-                      onSelectMode(CoimStudioMode.values[i]),
-                  destinations: <NavigationRailDestination>[
-                    for (final m in CoimStudioMode.values)
-                      NavigationRailDestination(
-                        icon: Icon(m.icon),
-                        label: Text(
-                          m.label,
-                          style: const TextStyle(fontSize: 10),
-                        ),
-                      ),
-                  ],
+                child: SingleChildScrollView(
+                  child: IntrinsicHeight(
+                    child: NavigationRail(
+                      selectedIndex: mode.index,
+                      labelType: NavigationRailLabelType.all,
+                      onDestinationSelected: (i) =>
+                          onSelectMode(CoimStudioMode.values[i]),
+                      destinations: <NavigationRailDestination>[
+                        for (final m in CoimStudioMode.values)
+                          NavigationRailDestination(
+                            icon: Icon(m.icon),
+                            label: Text(
+                              m.label,
+                              style: const TextStyle(fontSize: 10),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const VerticalDivider(width: 1),

@@ -1,0 +1,35 @@
+name: coim_flutter_cmmnviewer
+description: "Lightweight native Flutter CMMN 1.1 viewer with zero editor, FEEL, collab, or WebView dependencies."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_cmmnviewer
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_cmmnviewer/
+topics:
+  - cmmn
+  - viewer
+  - flutter
+  - case-management
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_cmmn_core: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

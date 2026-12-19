@@ -34,6 +34,29 @@ CREATE TABLE orders (id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCE
 }
 ```
 
+## Integration Examples (Beyond `.asset()`)
+
+```dart
+// Load from backend DDL, local File, or memory bytes
+final ctrl = CoimErdController();
+ctrl.importSql(ddlFromBackend, dialect: ErdDialect.postgresql);
+await ctrl.importFile(File('/path/to/schema.sql'));
+ctrl.focusTable('orders');
+ctrl.focusColumn('orders', 'customer_id');
+ctrl.setTableBadge('orders', 'PK/FK');
+
+// Customize chrome, renderers, and callbacks
+CoimErdEditor(
+  controller: ctrl,
+  readOnly: false,
+  customRenderers: const [],
+  emptyBuilder: (_) => const Center(child: Text('No schema loaded')),
+  onSelectionChanged: (sel) => debugPrint('Selected: ${sel.length}'),
+  toolbarBuilder: (ctx, c) => MyToolbar(controller: c),
+  inspectorBuilder: (ctx, c) => MyInspector(controller: c),
+);
+```
+
 ## Capabilities
 
 - Adaptive `CoimErdEditor` with table/column inspectors, constraint/index editors, and touch-friendly relationship creation

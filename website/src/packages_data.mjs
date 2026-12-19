@@ -145,4 +145,15 @@ export const PACKAGES = [
     deps: ['coim_erd_modeler', 'coim_collab_core', 'coim_collab_server'],
     tags: ['all', 'erd', 'collab', 'dart'],
   },
+  // Additional 6 domains (workspace preview — not yet published to pub.dev)
+  ...['dmn', 'cmmn', 'uml', 'flowchart', 'mindmap', 'workflow'].flatMap((d) => {
+    const label = { dmn: 'DMN 1.3', cmmn: 'CMMN 1.1', uml: 'UML 2.5 (14)', flowchart: 'Flowchart', mindmap: 'Mind Map', workflow: 'Workflow' }[d];
+    return [
+      { name: `coim_${d}_core`, tier: 2, kind: 'dart', role: d, label: `${label} Core`, desc: `Pure-Dart ${label} semantic model, codecs, validator, scene builder, and SVG exporter (workspace preview).`, deps: ['coim_diagram_scene'], tags: ['all', d, 'viewer', 'dart'] },
+      { name: `coim_${d}_modeler`, tier: 3, kind: 'dart', role: d, label: `${label} Modeler`, desc: `Pure-Dart ${label} modeling engine with undo/redo, rules, and layout (workspace preview).`, deps: [`coim_${d}_core`, 'coim_diagram_core', ...(d === 'dmn' ? ['coim_feel'] : [])], tags: ['all', d, 'dart'] },
+      { name: `coim_flutter_${d}viewer`, tier: 3, kind: 'flutter', role: 'public', label: `Public ${label} Viewer`, desc: `Lightweight native Flutter ${label} viewer with zero editor or WebView deps (workspace preview).`, deps: [`coim_${d}_core`, 'coim_diagram_flutter_viewer', 'coim_diagram_scene'], tags: ['all', 'public', d, 'viewer', 'flutter'] },
+      { name: `coim_flutter_${d}`, tier: 4, kind: 'flutter', role: 'public', label: `Public Full ${label} SDK`, desc: `Full native Flutter ${label} SDK re-exporting its viewer (workspace preview).`, deps: [`coim_flutter_${d}viewer`, `coim_${d}_modeler`, 'coim_diagram_flutter', ...(d === 'dmn' ? ['coim_feel'] : [])], tags: ['all', 'public', d, 'flutter'] },
+      { name: `coim_${d}_collab`, tier: 4, kind: 'dart', role: 'collab', label: `${label} Collab Adapter`, desc: `Pure-Dart ${label} collaboration adapter and server validator (workspace preview).`, deps: [`coim_${d}_modeler`, 'coim_collab_core', 'coim_collab_server'], tags: ['all', d, 'collab', 'dart'] },
+    ];
+  }),
 ];

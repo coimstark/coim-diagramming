@@ -1,0 +1,32 @@
+name: coim_dmn_core
+description: "Pure-Dart DMN 1.3 semantic model, DMNDI XML and JSON codecs, validator, read-only DRD scene builder, and SVG exporter."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_dmn_core
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_dmn_core/
+topics:
+  - dmn
+  - decision-table
+  - xml
+  - diagram
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_scene: ^0.1.0
+  collection: ^1.19.1
+  meta: ^1.17.0
+  xml: ^7.2.0
+
+dev_dependencies:
+  test: ^1.25.0

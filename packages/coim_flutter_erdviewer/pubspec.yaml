@@ -1,6 +1,6 @@
 name: coim_flutter_erdviewer
 description: "Lightweight native Flutter Crow's Foot ERD viewer with SQL/JSON loading, column inspection, search, and zero editor or BPMN dependencies."
-version: 0.1.0
+version: 0.1.1
 homepage: https://diagrams.coim.uk
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_erdviewer
 issue_tracker: https://github.com/coimstark/coim-diagramming/issues

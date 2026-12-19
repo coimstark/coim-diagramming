@@ -1,0 +1,32 @@
+name: coim_dmn_modeler
+description: "Pure-Dart DMN 1.3 modeling engine with undo/redo commands, rules, DRD auto-layout, and FEEL decision evaluation across all 7 hit policies."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_dmn_modeler
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_dmn_modeler/
+topics:
+  - dmn
+  - feel
+  - decision-table
+  - modeling
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_core: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_dmn_core: ^0.1.0
+  coim_feel: ^0.1.1
+
+dev_dependencies:
+  test: ^1.25.0

@@ -276,6 +276,22 @@ final class FeelLexer {
         continue;
       }
 
+      // DMN unary-test placeholder identifier (?)
+      if (ch == 0x3F) {
+        advanceChar(ch);
+        tokens.add(
+          FeelToken(
+            kind: FeelTokenKind.identifier,
+            text: '?',
+            start: start,
+            end: i,
+            line: sLine,
+            column: sCol,
+          ),
+        );
+        continue;
+      }
+
       // Range dots ..
       if (ch == 0x2E && i + 1 < len && source.codeUnitAt(i + 1) == 0x2E) {
         advanceChar(ch);

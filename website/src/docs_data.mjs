@@ -511,4 +511,27 @@ docker run -d --name coim-collab --memory=256m --read-only \\
   <li><strong>Ecosystem GitHub release:</strong> <code>coim-ecosystem-v&lt;version&gt;</code> (disjoint so GitHub releases never trigger duplicate pub uploads).</li>
 </ul>`,
   },
+  {
+    slug: 'application-data-integration',
+    title: 'Backend API, File & Controller Integration',
+    summary: 'Load diagrams from APIs, local files, bytes, or programmatic builders and drive live execution monitoring without SDK networking.',
+    html: `
+<h2>Beyond <code>.asset()</code></h2>
+<p>Every Coim viewer and full SDK accepts application-supplied strings, bytes, local <code>File</code> handles, parsed domain documents, and programmatic controllers with zero mandatory networking dependencies.</p>
+<pre><code>// External backend BPMN execution monitor
+final ctrl = CoimBpmnViewerController();
+ctrl.importXml(apiResponseXml);
+ctrl.applyExecutionState(apiStatuses);
+ctrl.setBadge('Task_Approve', 'SLA 18m');
+ctrl.focusElement('Task_Approve', zoom: 1.15);
+
+// ERD table &amp; column explorer
+final erd = CoimErdViewerController();
+erd.importSql(backendDdl, dialect: ErdDialect.postgresql);
+erd.focusTable('orders');
+erd.focusColumn('orders', 'customer_id');
+erd.setTableBadge('orders', '1.2M rows');</code></pre>
+<h2>All 8 Domains (Workspace Preview)</h2>
+<p>DMN 1.3 (<code>coim_flutter_dmn</code>), CMMN 1.1 (<code>coim_flutter_cmmn</code>), UML 2.5 covering all 14 diagram types (<code>coim_flutter_uml</code>), Flowchart (<code>coim_flutter_flowchart</code>), Mind Map (<code>coim_flutter_mindmap</code>), and Workflow (<code>coim_flutter_workflow</code>) share identical viewer/editor/controller conventions. These 30 new packages and the <code>0.1.1</code> BPMN/ERD/FEEL updates currently live in the repository workspace and are not yet published on <code>pub.dev</code>.</p>`,
+  },
 ];

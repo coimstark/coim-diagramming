@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:coim_diagram_flutter/coim_diagram_flutter.dart';
 import 'package:coim_erd_modeler/coim_erd_modeler.dart';
 import 'package:coim_flutter_erdviewer/erdviewer.dart';
-import 'package:flutter/foundation.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 
 /// Change event emitted by [CoimErdController] on schema/graph edits.
 final class ErdDocumentChangeEvent {
@@ -22,6 +25,8 @@ final class ErdDocumentChangeEvent {
 class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
   CoimErdController({
     ErdThemeData? theme,
+    List<DiagramElementRenderer> customRenderers =
+        const <DiagramElementRenderer>[],
     bool readOnly = false,
     int maxHistoryLength = 500,
   }) : theme = theme ?? ErdThemeData.light(),
@@ -35,7 +40,10 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
     overlays = DiagramOverlayController();
     _defaultRenderer = ErdElementRenderer(erdTheme: this.theme);
     rendererRegistry = DiagramRendererRegistry(
-      initialRenderers: <DiagramElementRenderer>[_defaultRenderer],
+      initialRenderers: <DiagramElementRenderer>[
+        _defaultRenderer,
+        ...customRenderers,
+      ],
     );
     interaction = DiagramInteractionController(
       diagram: modeler.diagram,
@@ -92,6 +100,8 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
 
   @override
   ErdSchemaDocument? get document => modeler.document;
+  bool get hasDocument =>
+      modeler.document != null && modeler.elementRegistry.length > 0;
   @override
   DiagramSearch get search => modeler.search;
   @override
@@ -161,6 +171,19 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
     _syncRenderer();
     viewport.zoomToFit();
     notifyListeners();
+  }
+
+  Future<void> importFile(
+    File file, {
+    ErdDialect dialect = ErdDialect.postgresql,
+    bool autoLayout = true,
+  }) async {
+    final text = await file.readAsString();
+    if (text.trimLeft().startsWith('{')) {
+      importJson(text);
+    } else {
+      importSql(text, dialect: dialect, autoLayout: autoLayout);
+    }
   }
 
   ErdTable addTable({String? name, DiagramPoint? position}) {
@@ -233,6 +256,89 @@ class CoimErdController extends ChangeNotifier implements ErdSearchTarget {
     _selectedColumnKey = null;
     _syncRenderer();
     notifyListeners();
+  }
+
+  void clearHighlightedTables() {
+    final doc = modeler.document;
+    if (doc == null) return;
+    for (final t in doc.tables) {
+      modeler.canvas.removeMarker(t.id, 'active');
+    }
+    notifyListeners();
+  }
+
+  void focusTable(String tableId, {double? zoom}) {
+    final el = modeler.elementRegistry.get(tableId);
+    if (el == null) return;
+    _selectedColumnKey = null;
+    modeler.selection.select(el);
+    if (zoom != null) viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    viewport.scrollToElement(el);
+    _syncRenderer();
+    notifyListeners();
+  }
+
+  void focusColumn(String tableId, String columnId, {double? zoom}) {
+    final el = modeler.elementRegistry.get(tableId);
+    if (el == null) return;
+    _selectedColumnKey = '$tableId::$columnId';
+    modeler.selection.select(el);
+    if (zoom != null) viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    viewport.scrollToElement(el);
+    _syncRenderer();
+    notifyListeners();
+  }
+
+  final Set<String> _badgeIds = <String>{};
+
+  void setTableBadge(
+    String tableId,
+    String label, {
+    Color? backgroundColor,
+    Color? foregroundColor,
+    Alignment alignment = Alignment.topRight,
+  }) {
+    final id = 'badge::$tableId';
+    _badgeIds.add(id);
+    final bg = backgroundColor ?? theme.diagramTheme.selectionColor;
+    final fg = foregroundColor ?? Colors.white;
+    overlays.add(
+      DiagramOverlayEntry(
+        id: id,
+        elementId: tableId,
+        alignment: alignment,
+        builder: (_, _) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: fg,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void removeTableBadge(String tableId) {
+    final id = 'badge::$tableId';
+    if (_badgeIds.remove(id)) {
+      overlays.remove(id);
+    }
+  }
+
+  void clearAllBadges() {
+    if (_badgeIds.isEmpty) return;
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
   }
 
   void setModelingMode(ErdModelingMode mode) {

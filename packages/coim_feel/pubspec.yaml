@@ -1,6 +1,6 @@
 name: coim_feel
 description: "Pure-Dart FEEL expression parser, syntax diagnostics, semantic highlighter tokens, and context-aware autocomplete engine."
-version: 0.1.0
+version: 0.1.1
 homepage: https://diagrams.coim.uk
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_feel
 issue_tracker: https://github.com/coimstark/coim-diagramming/issues

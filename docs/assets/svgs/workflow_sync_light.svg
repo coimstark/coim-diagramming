@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540">
+<rect width="960" height="540" fill="#FFFFFF"/>
+<rect x="60.0" y="140.0" width="196.0" height="96.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="158.0" y="168.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Webhook</text>
+<rect x="320.0" y="140.0" width="196.0" height="96.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="418.0" y="168.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">HTTP API</text>
+<rect x="580.0" y="140.0" width="196.0" height="96.0" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+<text x="678.0" y="168.0" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="12">Complete</text>
+</svg>

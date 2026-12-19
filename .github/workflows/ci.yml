@@ -52,70 +52,78 @@ jobs:
             packages/coim_bpmn_moddle/lib packages/coim_feel/lib \
             packages/coim_bpmn_viewer_core/lib packages/coim_bpmn_modeler/lib \
             packages/coim_erd_core/lib packages/coim_erd_modeler/lib \
+            packages/coim_dmn_core/lib packages/coim_dmn_modeler/lib \
+            packages/coim_cmmn_core/lib packages/coim_cmmn_modeler/lib \
+            packages/coim_uml_core/lib packages/coim_uml_modeler/lib \
+            packages/coim_flowchart_core/lib packages/coim_flowchart_modeler/lib \
+            packages/coim_mindmap_core/lib packages/coim_mindmap_modeler/lib \
+            packages/coim_workflow_core/lib packages/coim_workflow_modeler/lib \
             packages/coim_collab_core/lib packages/coim_collab_server/lib \
-            packages/coim_bpmn_collab/lib packages/coim_erd_collab/lib
-          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_feel|coim_collab)" \
+            packages/coim_bpmn_collab/lib packages/coim_erd_collab/lib \
+            packages/coim_dmn_collab/lib packages/coim_cmmn_collab/lib \
+            packages/coim_uml_collab/lib packages/coim_flowchart_collab/lib \
+            packages/coim_mindmap_collab/lib packages/coim_workflow_collab/lib
+          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_dmn|coim_cmmn|coim_uml|coim_flowchart|coim_mindmap|coim_workflow|coim_feel|coim_collab)" \
             packages/coim_diagram_scene/lib packages/coim_diagram_core/lib \
             packages/coim_diagram_flutter_viewer/lib packages/coim_diagram_flutter/lib
-          ! grep -rnE "package:(coim_bpmn|coim_feel|coim_collab)" \
-            packages/coim_erd_core/lib packages/coim_erd_modeler/lib \
-            packages/coim_flutter_erdviewer/lib packages/coim_flutter_erd/lib
-          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_feel|coim_diagram_core|coim_diagram_flutter([^_]|$))" \
+          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_dmn|coim_cmmn|coim_uml|coim_flowchart|coim_mindmap|coim_workflow|coim_feel|coim_diagram_core|coim_diagram_flutter([^_]|$))" \
             packages/coim_collab_core/lib packages/coim_collab_server/lib \
             packages/coim_flutter_collab/lib
           ! grep -rnE "webview|WebView|dart:html|dart:js" \
-            packages/coim_diagram_flutter_viewer/lib packages/coim_diagram_flutter/lib \
-            packages/coim_flutter_bpmnviewer/lib packages/coim_flutter_bpmn/lib \
-            packages/coim_flutter_erdviewer/lib packages/coim_flutter_erd/lib \
-            packages/coim_flutter_collab/lib example/lib
+            packages/coim_flutter_*/lib packages/coim_diagram_flutter*/lib example/lib
       - name: Analyze & test all pure-Dart Coim packages
         run: |
           dart analyze \
-            packages/coim_diagram_scene \
-            packages/coim_diagram_core \
-            packages/coim_bpmn_moddle \
-            packages/coim_feel \
-            packages/coim_bpmn_viewer_core \
-            packages/coim_bpmn_modeler \
-            packages/coim_erd_core \
-            packages/coim_erd_modeler \
-            packages/coim_collab_core \
-            packages/coim_collab_server \
-            packages/coim_bpmn_collab \
-            packages/coim_erd_collab \
+            packages/coim_diagram_scene packages/coim_diagram_core \
+            packages/coim_bpmn_moddle packages/coim_feel \
+            packages/coim_bpmn_viewer_core packages/coim_bpmn_modeler \
+            packages/coim_erd_core packages/coim_erd_modeler \
+            packages/coim_dmn_core packages/coim_dmn_modeler \
+            packages/coim_cmmn_core packages/coim_cmmn_modeler \
+            packages/coim_uml_core packages/coim_uml_modeler \
+            packages/coim_flowchart_core packages/coim_flowchart_modeler \
+            packages/coim_mindmap_core packages/coim_mindmap_modeler \
+            packages/coim_workflow_core packages/coim_workflow_modeler \
+            packages/coim_collab_core packages/coim_collab_server \
+            packages/coim_bpmn_collab packages/coim_erd_collab \
+            packages/coim_dmn_collab packages/coim_cmmn_collab \
+            packages/coim_uml_collab packages/coim_flowchart_collab \
+            packages/coim_mindmap_collab packages/coim_workflow_collab \
             tools/codegen benchmarks
           dart test \
-            packages/coim_diagram_scene \
-            packages/coim_diagram_core \
-            packages/coim_bpmn_moddle \
-            packages/coim_feel \
-            packages/coim_bpmn_viewer_core \
-            packages/coim_bpmn_modeler \
-            packages/coim_erd_core \
-            packages/coim_erd_modeler \
-            packages/coim_collab_core \
-            packages/coim_collab_server \
-            packages/coim_bpmn_collab \
-            packages/coim_erd_collab
+            packages/coim_diagram_scene packages/coim_diagram_core \
+            packages/coim_bpmn_moddle packages/coim_feel \
+            packages/coim_bpmn_viewer_core packages/coim_bpmn_modeler \
+            packages/coim_erd_core packages/coim_erd_modeler \
+            packages/coim_dmn_core packages/coim_dmn_modeler \
+            packages/coim_cmmn_core packages/coim_cmmn_modeler \
+            packages/coim_uml_core packages/coim_uml_modeler \
+            packages/coim_flowchart_core packages/coim_flowchart_modeler \
+            packages/coim_mindmap_core packages/coim_mindmap_modeler \
+            packages/coim_workflow_core packages/coim_workflow_modeler \
+            packages/coim_collab_core packages/coim_collab_server \
+            packages/coim_bpmn_collab packages/coim_erd_collab \
+            packages/coim_dmn_collab packages/coim_cmmn_collab \
+            packages/coim_uml_collab packages/coim_flowchart_collab \
+            packages/coim_mindmap_collab packages/coim_workflow_collab
       - name: Analyze & test all Flutter Coim packages
         run: |
           flutter analyze \
-            packages/coim_diagram_flutter_viewer \
-            packages/coim_diagram_flutter \
-            packages/coim_flutter_bpmnviewer \
-            packages/coim_flutter_bpmn \
-            packages/coim_flutter_erdviewer \
-            packages/coim_flutter_erd \
+            packages/coim_diagram_flutter_viewer packages/coim_diagram_flutter \
+            packages/coim_flutter_bpmnviewer packages/coim_flutter_bpmn \
+            packages/coim_flutter_erdviewer packages/coim_flutter_erd \
+            packages/coim_flutter_dmnviewer packages/coim_flutter_dmn \
+            packages/coim_flutter_cmmnviewer packages/coim_flutter_cmmn \
+            packages/coim_flutter_umlviewer packages/coim_flutter_uml \
+            packages/coim_flutter_flowchartviewer packages/coim_flutter_flowchart \
+            packages/coim_flutter_mindmapviewer packages/coim_flutter_mindmap \
+            packages/coim_flutter_workflowviewer packages/coim_flutter_workflow \
             packages/coim_flutter_collab
           flutter test \
             $(find \
               packages/coim_diagram_flutter_viewer/test \
               packages/coim_diagram_flutter/test \
-              packages/coim_flutter_bpmnviewer/test \
-              packages/coim_flutter_bpmn/test \
-              packages/coim_flutter_erdviewer/test \
-              packages/coim_flutter_erd/test \
-              packages/coim_flutter_collab/test \
+              packages/coim_flutter_*/test \
               -name '*_test.dart' \
               ! -name 'bpmn_renderer_and_png_test.dart' | sort)
 

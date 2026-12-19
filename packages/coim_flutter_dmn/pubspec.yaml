@@ -1,0 +1,40 @@
+name: coim_flutter_dmn
+description: "Full native Flutter DMN 1.3 SDK (re-exporting the viewer) with DRD editor, decision-table grid/card editor, FEEL expressions, and live evaluator."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_dmn
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_dmn/
+topics:
+  - dmn
+  - feel
+  - decision-table
+  - flutter
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_core: ^0.1.0
+  coim_diagram_flutter: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_dmn_core: ^0.1.0
+  coim_dmn_modeler: ^0.1.0
+  coim_feel: ^0.1.1
+  coim_flutter_dmnviewer: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

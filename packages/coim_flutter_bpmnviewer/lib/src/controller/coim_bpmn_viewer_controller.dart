@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:coim_bpmn_moddle/coim_bpmn_moddle.dart';
@@ -104,6 +105,8 @@ class CoimBpmnViewerController extends ChangeNotifier
   Selection get selection => viewer.selection;
 
   BpmnDefinitions? get definitions => viewer.definitions;
+  bool get hasDocument =>
+      viewer.definitions != null && viewer.elementRegistry.length > 0;
   List<BpmndiBpmnDiagram> get diagrams => viewer.diagrams;
   List<DiagramElement> get selectedElements =>
       viewer.selection.selectedElements;
@@ -150,6 +153,11 @@ class CoimBpmnViewerController extends ChangeNotifier
     viewport.zoomToFit();
     notifyListeners();
     return res;
+  }
+
+  Future<BpmnImportResult> importFile(File file, {String? diagramId}) async {
+    final bytes = await file.readAsBytes();
+    return importBytes(bytes, diagramId: diagramId);
   }
 
   BpmnImportResult importDefinitions(
@@ -250,6 +258,110 @@ class CoimBpmnViewerController extends ChangeNotifier
   }
 
   BpmnElementStatus? statusOf(String elementId) => _statuses[elementId];
+
+  final Set<String> _badgeIds = <String>{};
+
+  void setBadge(
+    String elementId,
+    String label, {
+    Color? backgroundColor,
+    Color? foregroundColor,
+    Alignment alignment = Alignment.topRight,
+  }) {
+    final id = 'badge::$elementId';
+    _badgeIds.add(id);
+    final bg = backgroundColor ?? theme.diagramTheme.selectionColor;
+    final fg = foregroundColor ?? Colors.white;
+    overlays.add(
+      DiagramOverlayEntry(
+        id: id,
+        elementId: elementId,
+        alignment: alignment,
+        builder: (_, _) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: fg,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) {
+      overlays.remove(id);
+    }
+  }
+
+  void clearAllBadges() {
+    if (_badgeIds.isEmpty) return;
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
+  }
+
+  void applyExecutionState(
+    Map<String, BpmnElementStatus> statuses, {
+    Map<String, String> badges = const <String, String>{},
+    Set<String> activeFlowIds = const <String>{},
+    bool clearPrevious = true,
+  }) {
+    if (clearPrevious) {
+      clearAllStatuses(notify: false);
+      clearAllBadges();
+    }
+    for (final entry in statuses.entries) {
+      _statuses[entry.key] = entry.value;
+      viewer.canvas.addMarker(entry.key, entry.value.name);
+    }
+    for (final flowId in activeFlowIds) {
+      _statuses[flowId] = BpmnElementStatus.active;
+      viewer.canvas.addMarker(flowId, BpmnElementStatus.active.name);
+    }
+    for (final badge in badges.entries) {
+      final st = statuses[badge.key];
+      final bg = switch (st) {
+        BpmnElementStatus.completed => const Color(0xFF16A34A),
+        BpmnElementStatus.error => const Color(0xFFDC2626),
+        BpmnElementStatus.warning => const Color(0xFFD97706),
+        BpmnElementStatus.pending => const Color(0xFF64748B),
+        BpmnElementStatus.skipped => const Color(0xFF94A3B8),
+        _ => theme.diagramTheme.selectionColor,
+      };
+      setBadge(badge.key, badge.value, backgroundColor: bg);
+    }
+    notifyListeners();
+  }
+
+  void selectElement(String elementId) {
+    final el = viewer.elementRegistry.get(elementId);
+    if (el != null) {
+      viewer.selection.select(el);
+    }
+  }
+
+  void clearSelection() => viewer.selection.clear();
+
+  void focusElement(String elementId, {double? zoom}) {
+    final el = viewer.elementRegistry.get(elementId);
+    if (el == null) return;
+    viewer.selection.select(el);
+    if (zoom != null) {
+      viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    }
+    viewport.scrollToElement(el);
+  }
 
   void updateTheme(BpmnThemeData next, {bool notify = true}) {
     theme = next;

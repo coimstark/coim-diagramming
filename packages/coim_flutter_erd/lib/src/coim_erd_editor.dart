@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:coim_diagram_flutter/coim_diagram_flutter.dart';
 import 'package:coim_flutter_erdviewer/erdviewer.dart';
@@ -16,9 +17,13 @@ enum _ErdEditorSourceKind {
   json,
   asset,
   memory,
+  file,
   schema,
   blank,
 }
+
+typedef ErdChromeBuilder =
+    Widget Function(BuildContext context, CoimErdController controller);
 
 enum _ErdSideTab { inspector, validation }
 
@@ -31,18 +36,32 @@ class CoimErdEditor extends StatefulWidget {
     required CoimErdController this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.controllerOnly,
        sql = null,
        json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null,
        dialect = ErdDialect.postgresql;
 
@@ -53,17 +72,31 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.sql,
        json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdEditor.json(
@@ -72,18 +105,32 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.json,
        dialect = ErdDialect.postgresql,
        sql = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdEditor.asset(
@@ -94,16 +141,30 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.asset,
        sql = null,
        json = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdEditor.memory(
@@ -113,17 +174,65 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.memory,
        sql = null,
        json = null,
        assetPath = null,
        assetBundle = null,
+       file = null,
+       schema = null;
+
+  const CoimErdEditor.file(
+    File this.file, {
+    super.key,
+    this.dialect = ErdDialect.postgresql,
+    this.controller,
+    this.theme,
+    this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
+    this.showToolbar = true,
+    this.showInspector = true,
+    this.showMinimap = true,
+    this.headerTrailing,
+    this.canvasForegroundPainter,
+    this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
+  }) : _kind = _ErdEditorSourceKind.file,
+       sql = null,
+       json = null,
+       assetPath = null,
+       assetBundle = null,
+       bytes = null,
        schema = null;
 
   const CoimErdEditor.schema(
@@ -132,19 +241,33 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.schema,
        dialect = ErdDialect.postgresql,
        sql = null,
        json = null,
        assetPath = null,
        assetBundle = null,
-       bytes = null;
+       bytes = null,
+       file = null;
 
   const CoimErdEditor.blank({
     super.key,
@@ -152,18 +275,32 @@ class CoimErdEditor extends StatefulWidget {
     this.controller,
     this.theme,
     this.onChanged,
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.readOnly = false,
     this.showToolbar = true,
     this.showInspector = true,
     this.showMinimap = true,
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.inspectorBuilder,
   }) : _kind = _ErdEditorSourceKind.blank,
        sql = null,
        json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   final _ErdEditorSourceKind _kind;
@@ -173,16 +310,30 @@ class CoimErdEditor extends StatefulWidget {
   final String? assetPath;
   final AssetBundle? assetBundle;
   final Uint8List? bytes;
+  final File? file;
   final ErdSchemaDocument? schema;
   final ErdDialect dialect;
   final ErdThemeData? theme;
   final void Function(ErdDocumentChangeEvent event)? onChanged;
+  final void Function(ErdTable table)? onTableTap;
+  final void Function(ErdTable table, ErdColumn column)? onColumnTap;
+  final void Function(ErdRelationship relationship)? onRelationshipTap;
+  final void Function(DiagramElement element)? onElementTap;
+  final void Function(List<DiagramElement> selected)? onSelectionChanged;
+  final void Function(Object error)? onError;
+  final List<DiagramElementRenderer> customRenderers;
+  final bool readOnly;
   final bool showToolbar;
   final bool showInspector;
   final bool showMinimap;
   final Widget? headerTrailing;
   final CustomPainter? canvasForegroundPainter;
   final DiagramOverlayLayerBuilder? canvasOverlayBuilder;
+  final WidgetBuilder? loadingBuilder;
+  final WidgetBuilder? emptyBuilder;
+  final Widget Function(BuildContext context, Object error)? errorBuilder;
+  final ErdChromeBuilder? toolbarBuilder;
+  final ErdChromeBuilder? inspectorBuilder;
 
   @override
   State<CoimErdEditor> createState() => _CoimErdEditorState();
@@ -192,6 +343,7 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   late CoimErdController _controller;
   bool _ownsController = false;
   StreamSubscription<ErdDocumentChangeEvent>? _changeSub;
+  void Function()? _selUnsub;
   bool _showSearch = false;
   bool _showInspectorDrawer = true;
   bool _isLoading = false;
@@ -208,11 +360,22 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   }
 
   void _initController() {
+    _selUnsub?.call();
     _ownsController = widget.controller == null;
-    _controller = widget.controller ?? CoimErdController(theme: widget.theme);
+    _controller =
+        widget.controller ??
+        CoimErdController(
+          theme: widget.theme,
+          customRenderers: widget.customRenderers,
+          readOnly: widget.readOnly,
+        );
     if (widget.theme != null && widget.theme != _controller.theme) {
       _controller.updateTheme(widget.theme!, notify: false);
     }
+    _selUnsub = _controller.modeler.eventBus.on('selection.changed', (_) {
+      widget.onSelectionChanged?.call(_controller.selection.selectedElements);
+      return null;
+    });
   }
 
   void _bindChanges() {
@@ -245,6 +408,29 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
         }
       case _ErdEditorSourceKind.schema:
         _controller.importSchema(widget.schema!);
+      case _ErdEditorSourceKind.file:
+        _isLoading = true;
+        widget.file!
+            .readAsString()
+            .then((text) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                if (text.trimLeft().startsWith('{')) {
+                  _controller.importJson(text);
+                } else {
+                  _controller.importSql(text, dialect: widget.dialect);
+                }
+              });
+            })
+            .catchError((Object err) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                _error = err;
+              });
+              widget.onError?.call(err);
+            });
       case _ErdEditorSourceKind.asset:
         _isLoading = true;
         final bundle = widget.assetBundle ?? rootBundle;
@@ -292,6 +478,8 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   void dispose() {
     _loadToken++;
     _changeSub?.cancel();
+    _selUnsub?.call();
+    _selUnsub = null;
     if (_ownsController) _controller.dispose();
     super.dispose();
   }
@@ -299,13 +487,18 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator.adaptive());
+      return widget.loadingBuilder?.call(context) ??
+          const Center(child: CircularProgressIndicator.adaptive());
     }
     if (_error != null) {
-      return Center(child: Text('Failed to load ERD: $_error'));
+      return widget.errorBuilder?.call(context, _error!) ??
+          Center(child: Text('Failed to load ERD: $_error'));
     }
 
     final ctrl = _controller;
+    if (!ctrl.hasDocument && widget.emptyBuilder != null) {
+      return widget.emptyBuilder!(context);
+    }
     final theme = widget.theme ?? ctrl.theme;
     final l10n = ErdLocalizations.of(context);
 
@@ -322,7 +515,8 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
             return Column(
               children: <Widget>[
                 if (widget.showToolbar)
-                  _buildToolbar(context, ctrl, l10n, isPhone),
+                  widget.toolbarBuilder?.call(context, ctrl) ??
+                      _buildToolbar(context, ctrl, l10n, isPhone),
                 Expanded(
                   child: Row(
                     children: <Widget>[
@@ -342,9 +536,14 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
                               readOnly: ctrl.readOnly,
                               foregroundPainter: widget.canvasForegroundPainter,
                               overlayBuilder: widget.canvasOverlayBuilder,
-                              onElementTap: (_) {
-                                // Selection updates _PhoneContextBar on phone so users
-                                // can tap-and-drag tables naturally before inspecting.
+                              onElementTap: (el) {
+                                widget.onElementTap?.call(el);
+                                final bo = el.businessObject;
+                                if (bo is ErdTable) {
+                                  widget.onTableTap?.call(bo);
+                                } else if (bo is ErdRelationship) {
+                                  widget.onRelationshipTap?.call(bo);
+                                }
                               },
                               onElementDoubleTap: (_) {
                                 if (isPhone) _openInspectorSheet(context, ctrl);
@@ -395,7 +594,9 @@ class _CoimErdEditorState extends State<CoimErdEditor> {
                           _showInspectorDrawer)
                         SizedBox(
                           width: 310,
-                          child: Material(
+                          child:
+                              widget.inspectorBuilder?.call(context, ctrl) ??
+                              Material(
                             elevation: 1,
                             color: Theme.of(context).colorScheme.surface,
                             child: Column(

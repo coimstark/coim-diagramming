@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:coim_diagram_flutter_viewer/coim_diagram_flutter_viewer.dart';
 import 'package:coim_diagram_scene/coim_diagram_scene.dart';
@@ -13,7 +14,7 @@ import 'erd_element_renderer.dart';
 import 'erd_localizations.dart';
 import 'erd_theme.dart';
 
-enum _ErdSourceKind { sql, json, asset, memory, schema, controllerOnly }
+enum _ErdSourceKind { sql, json, asset, memory, file, schema, controllerOnly }
 
 /// Lightweight native Flutter Entity-Relationship Diagram (ERD) viewer with
 /// Crow's Foot notation, column-level tap inspection, logical/physical toggle,
@@ -31,18 +32,24 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.sql,
        json = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdViewer.json(
@@ -56,12 +63,17 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.json,
        dialect = ErdDialect.postgresql,
@@ -69,6 +81,7 @@ class CoimErdViewer extends StatefulWidget {
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdViewer.asset(
@@ -84,17 +97,23 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.asset,
        sql = null,
        json = null,
        bytes = null,
+       file = null,
        schema = null;
 
   const CoimErdViewer.memory(
@@ -109,18 +128,56 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.memory,
        sql = null,
        json = null,
        assetPath = null,
        assetBundle = null,
+       file = null,
+       schema = null;
+
+  const CoimErdViewer.file(
+    File this.file, {
+    super.key,
+    this.dialect = ErdDialect.postgresql,
+    this.modelingMode = ErdModelingMode.physical,
+    this.controller,
+    this.theme,
+    this.interactive = true,
+    this.enableSelection = true,
+    this.showMinimap = true,
+    this.showZoomControls = true,
+    this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
+    this.onTableTap,
+    this.onColumnTap,
+    this.onRelationshipTap,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
+    this.foregroundPainter,
+    this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+  }) : _kind = _ErdSourceKind.file,
+       sql = null,
+       json = null,
+       assetPath = null,
+       assetBundle = null,
+       bytes = null,
        schema = null;
 
   const CoimErdViewer.schema(
@@ -134,12 +191,17 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.schema,
        dialect = ErdDialect.postgresql,
@@ -147,7 +209,8 @@ class CoimErdViewer extends StatefulWidget {
        json = null,
        assetPath = null,
        assetBundle = null,
-       bytes = null;
+       bytes = null,
+       file = null;
 
   const CoimErdViewer.controller({
     super.key,
@@ -159,12 +222,17 @@ class CoimErdViewer extends StatefulWidget {
     this.showMinimap = true,
     this.showZoomControls = true,
     this.showSearch = true,
+    this.customRenderers = const <DiagramElementRenderer>[],
     this.onTableTap,
     this.onColumnTap,
     this.onRelationshipTap,
     this.onElementTap,
+    this.onSelectionChanged,
+    this.onError,
     this.foregroundPainter,
     this.overlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
     this.errorBuilder,
   }) : _kind = _ErdSourceKind.controllerOnly,
        dialect = ErdDialect.postgresql,
@@ -173,6 +241,7 @@ class CoimErdViewer extends StatefulWidget {
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        schema = null;
 
   final _ErdSourceKind _kind;
@@ -181,6 +250,7 @@ class CoimErdViewer extends StatefulWidget {
   final String? assetPath;
   final AssetBundle? assetBundle;
   final Uint8List? bytes;
+  final File? file;
   final ErdSchemaDocument? schema;
   final ErdDialect dialect;
   final ErdModelingMode modelingMode;
@@ -192,12 +262,17 @@ class CoimErdViewer extends StatefulWidget {
   final bool showMinimap;
   final bool showZoomControls;
   final bool showSearch;
+  final List<DiagramElementRenderer> customRenderers;
   final void Function(ErdTable table)? onTableTap;
   final void Function(ErdTable table, ErdColumn column)? onColumnTap;
   final void Function(ErdRelationship relationship)? onRelationshipTap;
   final void Function(DiagramElement element)? onElementTap;
+  final void Function(List<DiagramElement> selected)? onSelectionChanged;
+  final void Function(Object error)? onError;
   final CustomPainter? foregroundPainter;
   final DiagramOverlayLayerBuilder? overlayBuilder;
+  final WidgetBuilder? loadingBuilder;
+  final WidgetBuilder? emptyBuilder;
   final Widget Function(BuildContext context, Object error)? errorBuilder;
 
   @override
@@ -211,6 +286,7 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
   bool _isLoading = false;
   Object? _error;
   int _loadToken = 0;
+  void Function()? _selUnsub;
 
   @override
   void initState() {
@@ -220,14 +296,20 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
   }
 
   void _initController() {
+    _selUnsub?.call();
     _ownsController = widget.controller == null;
     _controller =
         widget.controller ??
         CoimErdViewerController(
           theme: widget.theme,
+          customRenderers: widget.customRenderers,
           interactive: widget.interactive,
           enableSelection: widget.enableSelection,
         );
+    _selUnsub = _controller.viewer.eventBus.on('selection.changed', (_) {
+      widget.onSelectionChanged?.call(_controller.selection.selectedElements);
+      return null;
+    });
   }
 
   void _loadSource() {
@@ -254,6 +336,26 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
         case _ErdSourceKind.schema:
           _controller.importSchema(widget.schema!);
           _controller.setModelingMode(widget.modelingMode);
+        case _ErdSourceKind.file:
+          _isLoading = true;
+          widget.file!
+              .readAsBytes()
+              .then((raw) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _controller.importBytes(raw, dialect: widget.dialect);
+                  _controller.setModelingMode(widget.modelingMode);
+                });
+              })
+              .catchError((Object err) {
+                if (!mounted || token != _loadToken) return;
+                setState(() {
+                  _isLoading = false;
+                  _error = err;
+                });
+                widget.onError?.call(err);
+              });
         case _ErdSourceKind.asset:
           _isLoading = true;
           final bundle = widget.assetBundle ?? rootBundle;
@@ -281,6 +383,7 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
       }
     } catch (err) {
       _error = err;
+      widget.onError?.call(err);
     }
   }
 
@@ -305,6 +408,7 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
         oldWidget.json != widget.json ||
         oldWidget.assetPath != widget.assetPath ||
         oldWidget.bytes != widget.bytes ||
+        oldWidget.file?.path != widget.file?.path ||
         !identical(oldWidget.schema, widget.schema)) {
       _loadSource();
     }
@@ -313,6 +417,8 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
   @override
   void dispose() {
     _loadToken++;
+    _selUnsub?.call();
+    _selUnsub = null;
     if (_ownsController) _controller.dispose();
     super.dispose();
   }
@@ -320,7 +426,8 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator.adaptive());
+      return widget.loadingBuilder?.call(context) ??
+          const Center(child: CircularProgressIndicator.adaptive());
     }
     if (_error != null) {
       return widget.errorBuilder?.call(context, _error!) ??
@@ -335,6 +442,9 @@ class _CoimErdViewerState extends State<CoimErdViewer> {
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) {
+        if (!_controller.hasDocument && widget.emptyBuilder != null) {
+          return widget.emptyBuilder!(context);
+        }
         return Stack(
           fit: StackFit.expand,
           children: <Widget>[

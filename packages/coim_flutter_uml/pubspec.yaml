@@ -1,0 +1,39 @@
+name: coim_flutter_uml
+description: "Full native Flutter UML 2.5 SDK (re-exporting the viewer) covering all 14 diagram types with shared semantic model browser, XMI 2.5, and adaptive mobile/desktop editor."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_uml
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_uml/
+topics:
+  - uml
+  - xmi
+  - flutter
+  - diagram
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_core: ^0.1.0
+  coim_diagram_flutter: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_flutter_umlviewer: ^0.1.0
+  coim_uml_core: ^0.1.0
+  coim_uml_modeler: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

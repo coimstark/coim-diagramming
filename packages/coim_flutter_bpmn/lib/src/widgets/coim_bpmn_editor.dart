@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:coim_diagram_flutter/coim_diagram_flutter.dart';
@@ -18,7 +19,18 @@ import 'bpmn_simulation_controls.dart';
 
 enum _SideTab { properties, lint }
 
-enum _EditorSourceKind { controllerOnly, xml, asset, memory, document, blank }
+enum _EditorSourceKind {
+  controllerOnly,
+  xml,
+  asset,
+  memory,
+  file,
+  document,
+  blank,
+}
+
+typedef BpmnChromeBuilder =
+    Widget Function(BuildContext context, CoimBpmnController controller);
 
 /// Public responsive native Flutter BPMN 2.0.2 editor widget adapting cleanly
 /// across smartphone (< 680px), tablet (680-1079px), and desktop (>= 1080px).
@@ -30,6 +42,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -39,11 +52,18 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.controllerOnly,
        xml = initialXml,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        definitions = null,
        diagramId = null;
 
@@ -55,6 +75,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -64,11 +85,18 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.xml,
        initialXml = xml,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        definitions = null;
 
   const CoimBpmnEditor.asset(
@@ -80,6 +108,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -89,10 +118,17 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.asset,
        xml = null,
        initialXml = null,
        bytes = null,
+       file = null,
        definitions = null;
 
   const CoimBpmnEditor.memory(
@@ -103,6 +139,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -112,11 +149,50 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.memory,
        xml = null,
        initialXml = null,
        assetPath = null,
        assetBundle = null,
+       file = null,
+       definitions = null;
+
+  const CoimBpmnEditor.file(
+    File this.file, {
+    super.key,
+    this.diagramId,
+    this.controller,
+    this.theme,
+    this.onChanged,
+    this.onElementTap,
+    this.onSelectionChanged,
+    this.showPalette = true,
+    this.showPropertiesPanel = true,
+    this.showMinimap = true,
+    this.showToolbar = true,
+    this.enableLinting = true,
+    this.enableTokenSimulation = true,
+    this.headerTrailing,
+    this.canvasForegroundPainter,
+    this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
+  }) : _kind = _EditorSourceKind.file,
+       xml = null,
+       initialXml = null,
+       assetPath = null,
+       assetBundle = null,
+       bytes = null,
        definitions = null;
 
   const CoimBpmnEditor.document(
@@ -127,6 +203,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -136,12 +213,19 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.document,
        xml = null,
        initialXml = null,
        assetPath = null,
        assetBundle = null,
-       bytes = null;
+       bytes = null,
+       file = null;
 
   const CoimBpmnEditor.blank({
     super.key,
@@ -149,6 +233,7 @@ class CoimBpmnEditor extends StatefulWidget {
     this.theme,
     this.onChanged,
     this.onElementTap,
+    this.onSelectionChanged,
     this.showPalette = true,
     this.showPropertiesPanel = true,
     this.showMinimap = true,
@@ -158,12 +243,19 @@ class CoimBpmnEditor extends StatefulWidget {
     this.headerTrailing,
     this.canvasForegroundPainter,
     this.canvasOverlayBuilder,
+    this.loadingBuilder,
+    this.emptyBuilder,
+    this.errorBuilder,
+    this.toolbarBuilder,
+    this.paletteBuilder,
+    this.inspectorBuilder,
   }) : _kind = _EditorSourceKind.blank,
        xml = null,
        initialXml = null,
        assetPath = null,
        assetBundle = null,
        bytes = null,
+       file = null,
        definitions = null,
        diagramId = null;
 
@@ -174,11 +266,13 @@ class CoimBpmnEditor extends StatefulWidget {
   final String? assetPath;
   final AssetBundle? assetBundle;
   final Uint8List? bytes;
+  final File? file;
   final BpmnDefinitions? definitions;
   final String? diagramId;
   final BpmnThemeData? theme;
   final void Function(BpmnDocumentChangeEvent event)? onChanged;
   final void Function(DiagramElement element)? onElementTap;
+  final void Function(List<DiagramElement> selected)? onSelectionChanged;
   final bool showPalette;
   final bool showPropertiesPanel;
   final bool showMinimap;
@@ -188,6 +282,12 @@ class CoimBpmnEditor extends StatefulWidget {
   final Widget? headerTrailing;
   final CustomPainter? canvasForegroundPainter;
   final DiagramOverlayLayerBuilder? canvasOverlayBuilder;
+  final WidgetBuilder? loadingBuilder;
+  final WidgetBuilder? emptyBuilder;
+  final Widget Function(BuildContext context, Object error)? errorBuilder;
+  final BpmnChromeBuilder? toolbarBuilder;
+  final BpmnChromeBuilder? paletteBuilder;
+  final BpmnChromeBuilder? inspectorBuilder;
 
   @override
   State<CoimBpmnEditor> createState() => _CoimBpmnEditorState();
@@ -197,6 +297,7 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   late CoimBpmnController _controller;
   bool _ownsController = false;
   StreamSubscription<BpmnDocumentChangeEvent>? _changeSub;
+  void Function()? _selUnsub;
   bool _showSearch = false;
   bool _showRightDrawer = true;
   bool _expandTabletPalette = false;
@@ -216,11 +317,16 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   }
 
   void _initController() {
+    _selUnsub?.call();
     _ownsController = widget.controller == null;
     _controller = widget.controller ?? CoimBpmnController(theme: widget.theme);
     if (widget.theme != null && widget.theme != _controller.theme) {
       _controller.updateTheme(widget.theme!, notify: false);
     }
+    _selUnsub = _controller.modeler.eventBus.on('selection.changed', (_) {
+      widget.onSelectionChanged?.call(_controller.selectedElements);
+      return null;
+    });
   }
 
   void _loadInitialSource() {
@@ -254,6 +360,27 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
         }
         _controller.modeler.importDefinitions(defs, diagram: target);
         _controller.viewport.zoomToFit();
+      case _EditorSourceKind.file:
+        _isLoading = true;
+        widget.file!
+            .readAsBytes()
+            .then((content) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                _controller.importXmlSync(
+                  utf8.decode(content),
+                  diagramId: widget.diagramId,
+                );
+              });
+            })
+            .catchError((Object err) {
+              if (!mounted || token != _loadToken) return;
+              setState(() {
+                _isLoading = false;
+                _loadError = err;
+              });
+            });
       case _EditorSourceKind.asset:
         _isLoading = true;
         final bundle = widget.assetBundle ?? rootBundle;
@@ -304,6 +431,8 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   void dispose() {
     _loadToken++;
     _changeSub?.cancel();
+    _selUnsub?.call();
+    _selUnsub = null;
     if (_ownsController) _controller.dispose();
     super.dispose();
   }
@@ -311,12 +440,17 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator.adaptive());
+      return widget.loadingBuilder?.call(context) ??
+          const Center(child: CircularProgressIndicator.adaptive());
     }
     if (_loadError != null) {
-      return Center(child: Text('Failed to load BPMN: $_loadError'));
+      return widget.errorBuilder?.call(context, _loadError!) ??
+          Center(child: Text('Failed to load BPMN: $_loadError'));
     }
     final ctrl = _controller;
+    if (!ctrl.hasDocument && widget.emptyBuilder != null) {
+      return widget.emptyBuilder!(context);
+    }
     final theme = widget.theme ?? ctrl.theme;
     final l10n = BpmnLocalizations.of(context);
 
@@ -334,9 +468,11 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
             ctrl.viewport,
           ]),
           builder: (context, _) {
-            final sidePanel = _sideTab == _SideTab.lint && widget.enableLinting
-                ? BpmnLintPanel(controller: ctrl)
-                : BpmnPropertiesPanel(controller: ctrl);
+            final sidePanel = widget.inspectorBuilder != null
+                ? widget.inspectorBuilder!(context, ctrl)
+                : (_sideTab == _SideTab.lint && widget.enableLinting
+                      ? BpmnLintPanel(controller: ctrl)
+                      : BpmnPropertiesPanel(controller: ctrl));
 
             final palettePanelWidth = isDesktop
                 ? _paletteWidth
@@ -350,17 +486,20 @@ class _CoimBpmnEditorState extends State<CoimBpmnEditor> {
             return Column(
               children: <Widget>[
                 if (widget.showToolbar)
-                  _buildToolbar(context, ctrl, l10n, isPhone, isDesktop),
+                  widget.toolbarBuilder?.call(context, ctrl) ??
+                      _buildToolbar(context, ctrl, l10n, isPhone, isDesktop),
                 Expanded(
                   child: Row(
                     children: <Widget>[
                       if (widget.showPalette && !isPhone) ...<Widget>[
                         SizedBox(
                           width: palettePanelWidth,
-                          child: BpmnPalette(
-                            controller: ctrl,
-                            compact: isTablet && !_expandTabletPalette,
-                          ),
+                          child:
+                              widget.paletteBuilder?.call(context, ctrl) ??
+                              BpmnPalette(
+                                controller: ctrl,
+                                compact: isTablet && !_expandTabletPalette,
+                              ),
                         ),
                         if (isDesktop)
                           _VerticalSplitter(

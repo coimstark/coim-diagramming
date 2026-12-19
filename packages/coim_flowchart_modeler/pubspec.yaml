@@ -1,0 +1,30 @@
+name: coim_flowchart_modeler
+description: "Pure-Dart flowchart modeling engine with undo/redo, connection constraints, custom node catalog, and layered TD/LR auto-layout."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flowchart_modeler
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flowchart_modeler/
+topics:
+  - flowchart
+  - modeler
+  - diagram
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_core: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_flowchart_core: ^0.1.0
+
+dev_dependencies:
+  test: ^1.25.0

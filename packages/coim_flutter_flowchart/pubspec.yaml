@@ -1,0 +1,39 @@
+name: coim_flutter_flowchart
+description: "Full native Flutter flowchart SDK (re-exporting the viewer) with symbol palette, custom node definitions, swimlanes, Mermaid/DOT/SVG/PNG export, and TD/LR auto-layout."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_flutter_flowchart
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_flutter_flowchart/
+topics:
+  - flowchart
+  - mermaid
+  - flutter
+  - diagram
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_diagram_core: ^0.1.0
+  coim_diagram_flutter: ^0.1.0
+  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_flowchart_core: ^0.1.0
+  coim_flowchart_modeler: ^0.1.0
+  coim_flutter_flowchartviewer: ^0.1.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

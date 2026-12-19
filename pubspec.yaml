@@ -23,6 +23,36 @@ workspace:
   - packages/coim_collab_server
   - packages/coim_bpmn_collab
   - packages/coim_erd_collab
+  - packages/coim_dmn_core
+  - packages/coim_dmn_modeler
+  - packages/coim_flutter_dmnviewer
+  - packages/coim_flutter_dmn
+  - packages/coim_dmn_collab
+  - packages/coim_cmmn_core
+  - packages/coim_cmmn_modeler
+  - packages/coim_flutter_cmmnviewer
+  - packages/coim_flutter_cmmn
+  - packages/coim_cmmn_collab
+  - packages/coim_uml_core
+  - packages/coim_uml_modeler
+  - packages/coim_flutter_umlviewer
+  - packages/coim_flutter_uml
+  - packages/coim_uml_collab
+  - packages/coim_flowchart_core
+  - packages/coim_flowchart_modeler
+  - packages/coim_flutter_flowchartviewer
+  - packages/coim_flutter_flowchart
+  - packages/coim_flowchart_collab
+  - packages/coim_mindmap_core
+  - packages/coim_mindmap_modeler
+  - packages/coim_flutter_mindmapviewer
+  - packages/coim_flutter_mindmap
+  - packages/coim_mindmap_collab
+  - packages/coim_workflow_core
+  - packages/coim_workflow_modeler
+  - packages/coim_flutter_workflowviewer
+  - packages/coim_flutter_workflow
+  - packages/coim_workflow_collab
   - packages/coim_flutter_collab
   - tools/codegen
   - benchmarks

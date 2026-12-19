@@ -1,0 +1,33 @@
+name: coim_uml_collab
+description: "Pure-Dart UML 2.5 collaboration adapter synchronizing shared semantic elements across all 14 diagram types."
+version: 0.1.0
+homepage: https://diagrams.coim.uk
+repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_uml_collab
+issue_tracker: https://github.com/coimstark/coim-diagramming/issues
+documentation: https://diagrams.coim.uk/api/coim_uml_collab/
+topics:
+  - uml
+  - collaboration
+  - diagram
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+dependencies:
+  coim_collab_core: ^0.1.0
+  coim_collab_server: ^0.1.0
+  coim_diagram_core: ^0.1.0
+  coim_diagram_scene: ^0.1.0
+  coim_uml_core: ^0.1.0
+  coim_uml_modeler: ^0.1.0
+
+dev_dependencies:
+  test: ^1.25.0

@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:coim_bpmn_modeler/coim_bpmn_modeler.dart';
@@ -192,6 +194,8 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
 
   BpmnModeling get modeling => modeler.modeling;
   BpmnDefinitions? get definitions => modeler.definitions;
+  bool get hasDocument =>
+      modeler.definitions != null && modeler.elementRegistry.length > 0;
   ElementTemplateRegistry get elementTemplates => modeler.elementTemplates;
   bool get canUndo => modeler.canUndo;
   bool get canRedo => modeler.canRedo;
@@ -209,6 +213,11 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
 
   Future<BpmnImportResult> importXml(String xml, {String? diagramId}) async =>
       importXmlSync(xml, diagramId: diagramId);
+
+  Future<BpmnImportResult> importFile(File file, {String? diagramId}) async {
+    final bytes = await file.readAsBytes();
+    return importXmlSync(utf8.decode(bytes), diagramId: diagramId);
+  }
 
   BpmnImportResult importXmlSync(String xml, {String? diagramId}) {
     resetSimulation();
@@ -540,6 +549,113 @@ class CoimBpmnController extends ChangeNotifier implements BpmnSearchTarget {
   }
 
   BpmnElementStatus? statusOf(String elementId) => _statuses[elementId];
+
+  final Set<String> _badgeIds = <String>{};
+
+  void setBadge(
+    String elementId,
+    String label, {
+    Color? backgroundColor,
+    Color? foregroundColor,
+    Alignment alignment = Alignment.topRight,
+  }) {
+    final id = 'badge::$elementId';
+    _badgeIds.add(id);
+    final bg = backgroundColor ?? theme.diagramTheme.selectionColor;
+    final fg = foregroundColor ?? Colors.white;
+    overlays.add(
+      DiagramOverlayEntry(
+        id: id,
+        elementId: elementId,
+        alignment: alignment,
+        builder: (_, _) => Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              color: fg,
+              fontSize: 10,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void removeBadge(String elementId) {
+    final id = 'badge::$elementId';
+    if (_badgeIds.remove(id)) {
+      overlays.remove(id);
+    }
+  }
+
+  void clearAllBadges() {
+    if (_badgeIds.isEmpty) return;
+    for (final id in List<String>.of(_badgeIds)) {
+      overlays.remove(id);
+    }
+    _badgeIds.clear();
+  }
+
+  void applyExecutionState(
+    Map<String, BpmnElementStatus> statuses, {
+    Map<String, String> badges = const <String, String>{},
+    Set<String> activeFlowIds = const <String>{},
+    bool clearPrevious = true,
+  }) {
+    if (clearPrevious) {
+      for (final entry in _statuses.entries) {
+        modeler.canvas.removeMarker(entry.key, entry.value.name);
+      }
+      _statuses.clear();
+      clearAllBadges();
+    }
+    for (final entry in statuses.entries) {
+      _statuses[entry.key] = entry.value;
+      modeler.canvas.addMarker(entry.key, entry.value.name);
+    }
+    for (final flowId in activeFlowIds) {
+      _statuses[flowId] = BpmnElementStatus.active;
+      modeler.canvas.addMarker(flowId, BpmnElementStatus.active.name);
+    }
+    for (final badge in badges.entries) {
+      final st = statuses[badge.key];
+      final bg = switch (st) {
+        BpmnElementStatus.completed => const Color(0xFF16A34A),
+        BpmnElementStatus.error => const Color(0xFFDC2626),
+        BpmnElementStatus.warning => const Color(0xFFD97706),
+        BpmnElementStatus.pending => const Color(0xFF64748B),
+        BpmnElementStatus.skipped => const Color(0xFF94A3B8),
+        _ => theme.diagramTheme.selectionColor,
+      };
+      setBadge(badge.key, badge.value, backgroundColor: bg);
+    }
+    notifyListeners();
+  }
+
+  void selectElement(String elementId) {
+    final el = modeler.elementRegistry.get(elementId);
+    if (el != null) {
+      modeler.selection.select(el);
+    }
+  }
+
+  void clearSelection() => modeler.selection.clear();
+
+  void focusElement(String elementId, {double? zoom}) {
+    final el = modeler.elementRegistry.get(elementId);
+    if (el == null) return;
+    modeler.selection.select(el);
+    if (zoom != null) {
+      viewport.setTransform(pan: viewport.pan, zoom: zoom);
+    }
+    viewport.scrollToElement(el);
+  }
 
   BpmnDiffResult showDiff(String baselineXml) {
     clearDiff();

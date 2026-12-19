@@ -10,14 +10,32 @@ environment:
 
 dependencies:
   coim_bpmn_collab: ^0.1.0
+  coim_cmmn_collab: ^0.1.0
   coim_collab_core: ^0.1.0
   coim_collab_server: ^0.1.0
+  coim_dmn_collab: ^0.1.0
   coim_erd_collab: ^0.1.0
-  coim_flutter_bpmn: ^0.1.0
-  coim_flutter_bpmnviewer: ^0.1.0
+  coim_flowchart_collab: ^0.1.0
+  coim_flutter_bpmn: ^0.1.1
+  coim_flutter_bpmnviewer: ^0.1.1
+  coim_flutter_cmmn: ^0.1.0
+  coim_flutter_cmmnviewer: ^0.1.0
   coim_flutter_collab: ^0.1.0
-  coim_flutter_erd: ^0.1.0
-  coim_flutter_erdviewer: ^0.1.0
+  coim_flutter_dmn: ^0.1.0
+  coim_flutter_dmnviewer: ^0.1.0
+  coim_flutter_erd: ^0.1.1
+  coim_flutter_erdviewer: ^0.1.1
+  coim_flutter_flowchart: ^0.1.0
+  coim_flutter_flowchartviewer: ^0.1.0
+  coim_flutter_mindmap: ^0.1.0
+  coim_flutter_mindmapviewer: ^0.1.0
+  coim_flutter_uml: ^0.1.0
+  coim_flutter_umlviewer: ^0.1.0
+  coim_flutter_workflow: ^0.1.0
+  coim_flutter_workflowviewer: ^0.1.0
+  coim_mindmap_collab: ^0.1.0
+  coim_uml_collab: ^0.1.0
+  coim_workflow_collab: ^0.1.0
   file_picker: ^13.6.3
   flutter:
     sdk: flutter
