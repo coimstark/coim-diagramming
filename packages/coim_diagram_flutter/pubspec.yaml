@@ -1,15 +1,35 @@
 name: coim_diagram_flutter
-description: "Native Flutter interactive diagram editing layer with drag, resize, lasso, space tool, bendpoints, alignment guides, and direct editing."
-version: 0.1.0
+description: "Native Flutter viewers and editors for BPMN, DMN, CMMN, ERD, UML, flowchart, mind map, and workflow diagrams, with optional real-time collaboration."
+version: 0.2.0
 homepage: https://diagrams.coim.uk
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_flutter
 issue_tracker: https://github.com/coimstark/coim-diagramming/issues
-documentation: https://diagrams.coim.uk/api/coim_diagram_flutter/
+documentation: https://diagrams.coim.uk/docs/
 topics:
   - diagram
-  - canvas
-  - editor
-  - flutter
+  - bpmn
+  - erd
+  - uml
+  - flowchart
+screenshots:
+  - description: "BPMN editor with palette, properties, and minimap"
+    path: screenshots/bpmn_editor_desktop.png
+  - description: "BPMN editor in dark mode"
+    path: screenshots/bpmn_editor_dark.png
+  - description: "BPMN viewer on desktop"
+    path: screenshots/bpmn_viewer_desktop.png
+  - description: "BPMN viewer on a phone"
+    path: screenshots/bpmn_viewer_mobile.png
+  - description: "ERD editor with inspector and validation"
+    path: screenshots/erd_editor_desktop.png
+  - description: "ERD editor on a tablet"
+    path: screenshots/erd_editor_tablet.png
+  - description: "ERD viewer with a PostgreSQL schema"
+    path: screenshots/erd_viewer_desktop.png
+  - description: "Two people editing one BPMN diagram"
+    path: screenshots/collab_bpmn_desktop.png
+  - description: "Read-only live BPMN monitoring"
+    path: screenshots/collab_live_monitor.png
 resolution: workspace
 
 environment:
@@ -24,8 +44,7 @@ platforms:
   windows:
 
 dependencies:
-  coim_diagram_core: ^0.1.0
-  coim_diagram_flutter_viewer: ^0.1.0
+  coim_diagram_core: ^0.2.0
   flutter:
     sdk: flutter
 

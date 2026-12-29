@@ -1,76 +1,46 @@
 # coim_diagram_core
 
-**Tier 2 · Pure-Dart Editing Engine** · Part of the [Coim Native Diagramming Ecosystem](https://diagrams.coim.uk)
+The pure-Dart engine behind
+[`coim_diagram_flutter`](https://pub.dev/packages/coim_diagram_flutter).
 
-Domain-independent pure-Dart diagram modeling engine providing transactional `CommandStack`, undo/redo, modeling rules, snapping, orthogonal Manhattan routing, auto-place, and extension services.
-
-## Why Choose `coim_diagram_core`
-
-Shared editing backbone behind `coim_bpmn_modeler`, `coim_erd_modeler`, and `coim_diagram_flutter`. Never imported by lightweight viewer-only packages.
-
-## Installation
+**Building a Flutter app? Install `coim_diagram_flutter` instead.** It already includes
+this package. Install `coim_diagram_core` directly for servers, command-line tools, and
+tests that work with diagrams without a user interface.
 
 ```sh
 dart pub add coim_diagram_core
 ```
 
-## Quick Start
-
 ```dart
-import 'package:coim_diagram_core/coim_diagram_core.dart';
+import 'package:coim_diagram_core/bpmn_editing.dart';
 
-void main() {
-  final diagram = Diagram();
-  final root = diagram.elementFactory.createRoot(id: 'root');
-  diagram.canvas.addRootElement(root, activate: true);
-  final a = diagram.modeling.createShape(
-    diagram.elementFactory.createShape(id: 'a', width: 100, height: 60),
-    const DiagramPoint(100, 100),
-    root,
-  );
-  final b = diagram.modeling.createShape(
-    diagram.elementFactory.createShape(id: 'b', width: 100, height: 60),
-    const DiagramPoint(320, 100),
-    root,
-  );
-  diagram.modeling.connect(a, b);
-  print('Elements: ${diagram.elementRegistry.length}, canUndo=${diagram.commandStack.canUndo}');
-  diagram.dispose();
-}
+final laidOut = const BpmnAutoLayout().layoutXml(xml);
+final modeler = HeadlessBpmnModeler()..importXmlSync(laidOut.xml);
+
+final issues = BpmnLinter().lint(modeler.definitions!).issues;
+final svg = const BpmnSvgExporter().export(modeler);
+modeler.dispose();
 ```
 
-## Capabilities
+## Libraries
 
-- Transactional `CommandStack` with nested commands, undo/redo, rollback, and commit hooks
-- Graph manipulation (`Modeling`, `ElementFactory`, `Rules`, `Bendpoints`, `ConnectionDocking`, `CopyPaste`)
-- Orthogonal Manhattan connection routing, alignment/distribution, snapping, auto-place, auto-resize, space tool
-- Pure Dart — zero Flutter, WebView, or domain-specific imports
+Every domain (`bpmn`, `erd`, `dmn`, `cmmn`, `uml`, `flowchart`, `mindmap`, `workflow`) has
+the same three libraries:
 
-## Platform Support
+| Library | Contents |
+| --- | --- |
+| `<domain>.dart` | Document model, import and export, validation, SVG |
+| `<domain>_editing.dart` | The above plus commands, undo and redo, rules, and layout |
+| `<domain>_collab.dart` | Collaboration adapter and server-side validator |
 
-| Platform | Status | Runtime |
-| --- | --- | --- |
-| Android | Supported | Native Dart / Flutter (no WebView) |
-| iOS & iPadOS | Supported | Native Dart / Flutter (no WebView) |
-| macOS | Supported | Native Dart / Flutter (no WebView) |
-| Windows | Supported | Native Dart / Flutter (no WebView) |
-| Linux | Supported | Native Dart / Flutter (no WebView) |
-| Web | Not supported | Native-only package |
+Shared libraries: `coim_diagram_core.dart` (generic editing engine), `scene.dart` (read-only
+foundation), `feel.dart` (FEEL), and `collab.dart` (collaboration protocol and client).
 
-## Ecosystem Boundaries
+## More
 
-- **Excluded dependencies:** Does not include Flutter widgets, BPMN, ERD, FEEL, or collaboration.
-- **Related packages:**
-- `coim_diagram_scene` (read-only foundation)
-- `coim_diagram_flutter` (interactive Flutter canvas)
+- [Documentation](https://diagrams.coim.uk/docs/headless-processing/)
+- [Moving from the 0.1.0 packages](https://github.com/coimstark/coim-diagramming/blob/main/docs/migration-and-versioning.md)
 
-## Documentation & Links
-
-- Website & Guides: [https://diagrams.coim.uk](https://diagrams.coim.uk)
-- API Reference: [https://diagrams.coim.uk/api/coim_diagram_core/](https://diagrams.coim.uk/api/coim_diagram_core/)
-- Source Code: [https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_core](https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_core)
-- Issue Tracker: [https://github.com/coimstark/coim-diagramming/issues](https://github.com/coimstark/coim-diagramming/issues)
-
-## License & Attribution
-
-Original Coim source code is licensed under the [MIT License](LICENSE). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream notices and provenance.
+Licensed under MIT. See
+[THIRD_PARTY_NOTICES.md](https://github.com/coimstark/coim-diagramming/blob/main/packages/coim_diagram_core/THIRD_PARTY_NOTICES.md)
+for the projects this work is based on.

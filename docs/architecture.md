@@ -1,41 +1,51 @@
-# Coim Ecosystem Architecture
-
-## 19-Package, 4-Tier Acyclic Topology
+# Architecture
 
 ```text
-Tier 1 (leaf pure Dart):
-  coim_diagram_scene        coim_bpmn_moddle          coim_feel
-
-Tier 2 (pure Dart + Flutter viewer engine):
-  coim_diagram_core         coim_diagram_flutter_viewer
-  coim_bpmn_viewer_core     coim_erd_core             coim_collab_core
-
-Tier 3 (modelers, public viewers, Flutter editing/collab, server):
-  coim_diagram_flutter      coim_bpmn_modeler         coim_erd_modeler
-  coim_flutter_bpmnviewer   coim_flutter_erdviewer
-  coim_collab_server        coim_flutter_collab
-
-Tier 4 (full public domain SDKs + domain collaboration adapters):
-  coim_flutter_bpmn         coim_flutter_erd
-  coim_bpmn_collab          coim_erd_collab
+your Flutter app ──▶ coim_diagram_flutter ──▶ coim_diagram_core
+                                                     ▲
+                     coim_collab_server ─────────────┘
 ```
 
-## Pay-For-What-You-Use Isolation Invariants (Enforced in CI & `pubspec.lock`)
+- **`coim_diagram_flutter`** draws diagrams and handles input. It is what apps install.
+- **`coim_diagram_core`** holds everything that does not need a screen: document models, import
+  and export, validation, editing commands, layout, FEEL, and the collaboration protocol. It
+  runs on servers and in command-line tools.
+- **`coim_collab_server`** adds networking, authentication, authorization, and storage. It is
+  deployed on its own and is not part of any client.
 
-1. **Zero WebView / JS / DOM / FFI:** No production package imports `dart:html`, `dart:js`, `dart:ffi`, or WebView APIs.
-2. **Pure-Dart portability:** All 12 non-Flutter packages never import `package:flutter` or `dart:ui`.
-3. **Domain-independent foundations:** `coim_diagram_scene`, `coim_diagram_core`, `coim_diagram_flutter_viewer`, and `coim_diagram_flutter` never import `coim_bpmn_*`, `coim_erd_*`, `coim_feel`, or `coim_collab_*`.
-4. **Viewer-first separation:**
-   - `coim_flutter_bpmnviewer` never pulls `coim_bpmn_modeler`, `coim_diagram_core`, `coim_diagram_flutter`, `coim_feel`, simulation, templates, or collaboration.
-   - `coim_flutter_erdviewer` never pulls `coim_erd_modeler`, `coim_diagram_core`, `coim_diagram_flutter`, `coim_bpmn_*`, `coim_feel`, or collaboration.
-5. **Cross-domain isolation:** ERD packages never import BPMN or FEEL.
-6. **Optional collaboration:** Standalone viewers and editors never depend on `coim_collab_*`. `coim_collab_core`, `coim_collab_server`, and `coim_flutter_collab` never import BPMN, ERD, `coim_diagram_core`, or `coim_diagram_flutter`, enabling live read-only monitoring (`coim_flutter_bpmnviewer` + `coim_flutter_collab`) with zero editing dependencies.
+## Libraries instead of packages
 
-## Retained Layered Rendering & Mobile-First Interaction
+Dart compiles only the libraries an app reaches, so features are separated by library rather
+than by package:
 
-`DiagramViewerCanvasWidget` (read-only) and `DiagramCanvasWidget` (editing) render via `RepaintBoundary`-isolated `CustomPainter` layers:
-1. Background / adaptive grid (`DiagramBackgroundPainter`).
-2. Retained scene queried via QuadTree `SpatialIndex` + LRU `DiagramRenderCache` (`DiagramScenePainter`).
-3. Ephemeral selection/interaction overlay (`DiagramViewerSelectionPainter` / `DiagramInteractionPainter`), plus extension slots (`foregroundPainter` and `overlayBuilder`) used by optional collaboration overlays (`CoimCollabPresencePainter`, `CoimCollabCommentBadges`).
+| Import | Contains |
+| --- | --- |
+| `<domain>_viewer.dart` | Model, formats, and read-only rendering of one domain |
+| `<domain>_editor.dart` | The viewer plus editing |
+| `<domain>_collab.dart` | The adapter that shares one domain's edits |
+| `diagram_viewer.dart`, `coim_diagram_flutter.dart` | Generic canvases for custom diagram types |
+| `collab.dart` | Collaboration session and widgets without a domain |
+| `feel.dart` | FEEL |
 
-All platforms share unified gesture arbitration (two-finger pinch/pan preemption, selected-before-drag pan safety on touch, 48 px+ screen-space hit targets regardless of zoom, haptic context pads, desktop mouse/stylus/keyboard shortcuts, and `Semantics`).
+`tools/ci/check_imports.py` follows every import and fails when a viewer reaches editing code,
+one domain reaches another, collaboration leaks into a standalone library, or the core reaches
+Flutter. The [measured result](benchmarks.md#release-size) is that a viewer-only app stays
+much smaller than an app with the editor.
+
+## Rendering
+
+`DiagramViewerCanvasWidget` (read-only) and `DiagramCanvasWidget` (interactive) paint in
+isolated layers:
+
+1. Background and grid.
+2. The scene, found through a quadtree index and drawn from cached paths and text.
+3. Selection and interaction, plus `foregroundPainter` and `overlayBuilder` for your own layers.
+
+Touch, mouse, stylus, and keyboard share one gesture model: two fingers always pan and zoom,
+touch must select an element before dragging it, and touch targets keep their size at any zoom.
+
+## Editing
+
+Every change is a command on a `CommandStack`. A command updates the document, its layout, the
+scene, and the spatial index together, and can be undone. Collaboration observes the same
+commands; edits from other people are applied without entering your undo history.

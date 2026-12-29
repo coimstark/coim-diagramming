@@ -2,44 +2,44 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
     paths:
       - "packages/**"
-      - "tools/codegen/**"
-      - "pubspec.yaml"
+      - "example/**"
+      - "tools/**"
+      - "pubspec.*"
       - ".github/workflows/ci.yml"
   pull_request:
     paths:
       - "packages/**"
-      - "tools/codegen/**"
-      - "pubspec.yaml"
+      - "example/**"
+      - "tools/**"
+      - "pubspec.*"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
     inputs:
-      run_all_49:
-        description: "Run analyze and tests across all 49 packages"
-        type: boolean
-        default: false
       run_native_builds:
-        description: "Run multi-platform native builds (Android, Linux, Windows, macOS, iOS)"
+        description: "Build Coim Studio for every platform"
         type: boolean
         default: false
       run_differential_oracles:
-        description: "Run all 7 upstream BPMN differential oracles"
+        description: "Compare BPMN behavior with the pinned bpmn.io projects"
         type: boolean
         default: false
       run_release_checks:
-        description: "Run Tier-1 dry-runs, 19-pkg consumer checks, reproducibility, and collab server Docker test"
+        description: "Check the release archives and the server image"
         type: boolean
         default: false
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  core-checks:
-    if: github.event_name != 'workflow_dispatch' || inputs.run_all_49
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,64 +48,35 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - name: Select affected packages
-        id: affected
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.run_all_49 }}" = "true" ]; then
-            python3 tools/ci/select_affected_packages.py --all --github-output >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "pull_request" ]; then
-            python3 tools/ci/select_affected_packages.py --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${{ github.event.before }}^{commit}" 2>/dev/null; then
-            python3 tools/ci/select_affected_packages.py --base "${{ github.event.before }}" --head "${{ github.sha }}" --github-output >> "$GITHUB_OUTPUT"
-          else
-            python3 tools/ci/select_affected_packages.py --all --github-output >> "$GITHUB_OUTPUT"
-          fi
-          cat "$GITHUB_OUTPUT"
       - run: flutter pub get
-      - name: Verify deterministic moddle codegen (SHA-256)
-        if: steps.affected.outputs.run_codegen == 'true'
+      - run: dart analyze packages example benchmarks tools
+      - name: Check import isolation
+        run: python3 tools/ci/check_imports.py
+      - name: Check generated BPMN metamodel
         run: dart run tools/codegen/bin/verify_codegen.dart
-      - name: Validate strict runtime & domain isolation boundaries
+      - name: Select affected tests
+        id: tests
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || '--all' }}
+        run: python3 tools/ci/select_tests.py "$BASE" | tee -a "$GITHUB_OUTPUT"
+      - name: Test coim_diagram_core
+        if: steps.tests.outputs.core != ''
+        working-directory: packages/coim_diagram_core
+        run: dart test ${{ steps.tests.outputs.core }}
+      - name: Test coim_collab_server
+        if: steps.tests.outputs.server != ''
+        working-directory: packages/coim_collab_server
+        run: dart test ${{ steps.tests.outputs.server }}
+      - name: Test coim_diagram_flutter
+        if: steps.tests.outputs.flutter != ''
+        working-directory: packages/coim_diagram_flutter
+        # Golden images are rendered on macOS and checked in the apple-builds job.
         run: |
-          ! grep -rnE "package:flutter|dart:ui|dart:html|dart:js|dart:ffi|webview|WebView" \
-            packages/coim_diagram_scene/lib packages/coim_diagram_core/lib \
-            packages/coim_bpmn_moddle/lib packages/coim_feel/lib \
-            packages/coim_bpmn_viewer_core/lib packages/coim_bpmn_modeler/lib \
-            packages/coim_erd_core/lib packages/coim_erd_modeler/lib \
-            packages/coim_dmn_core/lib packages/coim_dmn_modeler/lib \
-            packages/coim_cmmn_core/lib packages/coim_cmmn_modeler/lib \
-            packages/coim_uml_core/lib packages/coim_uml_modeler/lib \
-            packages/coim_flowchart_core/lib packages/coim_flowchart_modeler/lib \
-            packages/coim_mindmap_core/lib packages/coim_mindmap_modeler/lib \
-            packages/coim_workflow_core/lib packages/coim_workflow_modeler/lib \
-            packages/coim_collab_core/lib packages/coim_collab_server/lib \
-            packages/coim_bpmn_collab/lib packages/coim_erd_collab/lib \
-            packages/coim_dmn_collab/lib packages/coim_cmmn_collab/lib \
-            packages/coim_uml_collab/lib packages/coim_flowchart_collab/lib \
-            packages/coim_mindmap_collab/lib packages/coim_workflow_collab/lib
-          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_dmn|coim_cmmn|coim_uml|coim_flowchart|coim_mindmap|coim_workflow|coim_feel|coim_collab)" \
-            packages/coim_diagram_scene/lib packages/coim_diagram_core/lib \
-            packages/coim_diagram_flutter_viewer/lib packages/coim_diagram_flutter/lib
-          ! grep -rnE "package:(coim_bpmn|coim_erd|coim_dmn|coim_cmmn|coim_uml|coim_flowchart|coim_mindmap|coim_workflow|coim_feel|coim_diagram_core|coim_diagram_flutter([^_]|$))" \
-            packages/coim_collab_core/lib packages/coim_collab_server/lib \
-            packages/coim_flutter_collab/lib
-          ! grep -rnE "webview|WebView|dart:html|dart:js" \
-            packages/coim_flutter_*/lib packages/coim_diagram_flutter*/lib example/lib
-      - name: Analyze & test affected pure-Dart packages
-        if: steps.affected.outputs.dart_packages != ''
-        run: |
-          dart analyze ${{ steps.affected.outputs.dart_packages }}
-          dart test ${{ steps.affected.outputs.dart_packages }}
-      - name: Analyze & test affected Flutter packages
-        if: steps.affected.outputs.flutter_packages != ''
-        run: |
-          flutter analyze ${{ steps.affected.outputs.flutter_packages }}
-          if [ -n "${{ steps.affected.outputs.flutter_test_dirs }}" ]; then
-            TEST_FILES=$(find ${{ steps.affected.outputs.flutter_test_dirs }} -name '*_test.dart' ! -name 'bpmn_renderer_and_png_test.dart' | sort)
-            if [ -n "$TEST_FILES" ]; then
-              flutter test $TEST_FILES
-            fi
-          fi
+          find ${{ steps.tests.outputs.flutter }} -name '*_test.dart' ! -name 'bpmn_renderer_and_png_test.dart' \
+            | sort | xargs flutter test
+      - name: Test Coim Studio
+        working-directory: example
+        run: flutter test test
 
   differential-oracles:
     if: github.event_name == 'workflow_dispatch' && inputs.run_differential_oracles
@@ -139,25 +110,15 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - run: python3 -c "import yaml" || pip3 install --user --break-system-packages pyyaml || pip3 install --user pyyaml
       - run: flutter pub get
-      - name: Validate Tier-1 pub.dev distribution dry-runs
-        run: |
-          (cd packages/coim_diagram_scene && dart pub publish --dry-run)
-          (cd packages/coim_bpmn_moddle && dart pub publish --dry-run)
-          (cd packages/coim_feel && dart pub publish --dry-run)
-      - name: Validate 19-package release archives, 7 isolated consumers & repo reproducibility
-        run: |
-          python3 tools/release/verify_release_consumers.py
-          python3 tools/release/verify_repo_reproducibility.py
-      - name: Build & smoke-test coim_collab_server Docker image
+      - name: Install the release archives in clean projects
+        run: python3 tools/release/verify_consumer.py
+      - name: Build and start the collaboration server image
         run: |
           docker build -f packages/coim_collab_server/Dockerfile -t coim-collab-server:ci .
-          docker run -d --name coim_cs_ci coim-collab-server:ci --host 127.0.0.1 --port 8080 --data /tmp
-          sleep 2
-          docker logs coim_cs_ci | tee /tmp/coim_cs_ci.log
-          grep -q "Coim Collab Server listening" /tmp/coim_cs_ci.log
-          docker rm -f coim_cs_ci
+          docker run -d --name collab -p 8080:8080 -e COIM_EDITOR_TOKEN=ci coim-collab-server:ci
+          curl --retry 10 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/health
+          docker rm -f collab
 
   apple-builds:
     if: github.event_name == 'workflow_dispatch' && inputs.run_native_builds
@@ -170,14 +131,13 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - run: python3 -c "import yaml" || pip3 install --user --break-system-packages pyyaml || pip3 install --user pyyaml
       - run: flutter pub get
       - name: Checkout pinned upstream test fixtures
         run: node tools/upstream/sync.mjs --checkout
-      - run: |
-          flutter analyze example
-          flutter test packages/coim_flutter_bpmn/test/bpmn_renderer_and_png_test.dart example/test
-      - name: Measure release binary footprints & verify pubspec.lock isolation
+      - name: Test golden images
+        working-directory: packages/coim_diagram_flutter
+        run: flutter test test/bpmn/editor/bpmn_renderer_and_png_test.dart
+      - name: Measure release size
         run: python3 tools/benchmarks/measure_footprint.py
       - name: Build macOS release (unsigned)
         run: (cd example && flutter build macos --release)

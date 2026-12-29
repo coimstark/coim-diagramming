@@ -1,0 +1,9 @@
+{
+  "platform": "macos-arm64",
+  "mode": "release",
+  "compiledCodeBytes": {
+    "empty": 6330736,
+    "bpmn_viewer": 11398224,
+    "bpmn_editor": 16072112
+  }
+}

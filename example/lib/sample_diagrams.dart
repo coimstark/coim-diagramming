@@ -1,4 +1,4 @@
-import 'package:coim_flutter_bpmn/bpmn.dart';
+import 'package:coim_diagram_flutter/bpmn_editor.dart';
 
 /// Built-in representative BPMN 2.0.2 sample models for the example app.
 final class SampleBpmnDocument {

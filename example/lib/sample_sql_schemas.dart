@@ -1,4 +1,4 @@
-import 'package:coim_flutter_erdviewer/erdviewer.dart';
+import 'package:coim_diagram_flutter/erd_viewer.dart';
 
 final class SampleSqlSchema {
   const SampleSqlSchema({

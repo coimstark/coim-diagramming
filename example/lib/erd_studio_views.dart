@@ -1,4 +1,4 @@
-import 'package:coim_flutter_erd/erd.dart';
+import 'package:coim_diagram_flutter/erd_editor.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 

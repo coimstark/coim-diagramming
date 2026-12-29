@@ -1,44 +1,51 @@
+import 'dart:async';
 import 'dart:io';
 
-import 'package:coim_collab_core/coim_collab_core.dart';
 import 'package:coim_collab_server/coim_collab_server.dart';
 
-Future<void> main(List<String> args) async {
-  var host = '127.0.0.1';
-  var port = 8080;
-  var dataDir = './collab_data';
-  for (var i = 0; i < args.length; i++) {
-    if (args[i] == '--host' && i + 1 < args.length) host = args[++i];
-    if (args[i] == '--port' && i + 1 < args.length) {
-      port = int.tryParse(args[++i]) ?? port;
-    }
-    if (args[i] == '--data' && i + 1 < args.length) dataDir = args[++i];
+Future<void> main(List<String> arguments) async {
+  if (arguments.contains('--help') || arguments.contains('-h')) {
+    stdout.writeln(
+      'Coim collaboration server\n\n${ServerConfig.argParser.usage}\n\n'
+      'Credentials: ${ServerConfig.tokenVariables.keys.join(', ')}, '
+      'or --auth-file.',
+    );
+    return;
   }
 
-  final editorToken = Platform.environment['COIM_EDITOR_TOKEN'] ?? 'dev-editor';
-  final viewerToken = Platform.environment['COIM_VIEWER_TOKEN'] ?? 'dev-viewer';
+  final ServerConfig config;
+  try {
+    config = ServerConfig.parse(arguments, environment: Platform.environment);
+  } on FormatException catch (error) {
+    stderr.writeln('${error.message}\nRun with --help for usage.');
+    exitCode = 64;
+    return;
+  }
 
   final server = CollabServer(
-    authProvider: StaticTokenAuthProvider(
-      tokens: <String, CollabAuthPrincipal>{
-        editorToken: const CollabAuthPrincipal(
-          userId: 'editor',
-          displayName: 'Coim Editor',
-          defaultRole: CollabRole.owner,
-        ),
-        viewerToken: const CollabAuthPrincipal(
-          userId: 'viewer',
-          displayName: 'Coim Viewer',
-          defaultRole: CollabRole.viewer,
-        ),
-      },
-    ),
-    storage: FileSystemCollabStorage(Directory(dataDir)),
+    authProvider: config.auth,
+    storage: FileSystemCollabStorage(config.dataDirectory),
+    maxMessageBytes: config.maxMessageBytes,
+    maxOpsPerSecond: config.maxOpsPerSecond,
+    snapshotEveryNOps: config.snapshotEveryNOps,
   );
-  await server.start(host: host, port: port);
+  await server.start(host: config.host, port: config.port);
   stdout.writeln('Coim Collab Server listening on ${server.wsUri}');
-  ProcessSignal.sigint.watch().listen((_) async {
-    await server.stop();
-    exit(0);
-  });
+
+  // Containers are stopped with SIGTERM, which Dart cannot watch on Windows.
+  final stop = Completer<void>();
+  final signals = <StreamSubscription<ProcessSignal>>[
+    for (final signal in <ProcessSignal>[
+      ProcessSignal.sigint,
+      if (!Platform.isWindows) ProcessSignal.sigterm,
+    ])
+      signal.watch().listen((_) {
+        if (!stop.isCompleted) stop.complete();
+      }),
+  ];
+  await stop.future;
+  await server.stop();
+  for (final subscription in signals) {
+    await subscription.cancel();
+  }
 }

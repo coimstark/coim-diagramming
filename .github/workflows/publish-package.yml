@@ -1,20 +1,16 @@
-name: Publish Package (OIDC)
+name: Publish
 
-# Triggered ONLY by package-specific tags: <package_name>-v<version>
-# Example: coim_flutter_bpmn-v0.1.1
-# Disjoint from ecosystem release tags (coim-ecosystem-v0.1.0).
+# Publishes one package when its tag is pushed, for example
+# coim_diagram_core-v0.2.1. Publish the core before the Flutter SDK.
 on:
   push:
     tags:
-      - "coim_*-v*"
+      - "coim_diagram_core-v*"
+      - "coim_diagram_flutter-v*"
 
 permissions:
   id-token: write
   contents: read
-
-concurrency:
-  group: pub-publish-${{ github.ref_name }}
-  cancel-in-progress: false
 
 jobs:
   publish:
@@ -25,52 +21,21 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.3
-      - name: Parse tag and verify manifest version match
-        id: meta
+      - name: Match the tag to the package version
         run: |
-          TAG="${GITHUB_REF_NAME}"
-          PKG="${TAG%-v*}"
-          VER="${TAG##*-v}"
-          PKG_DIR="packages/${PKG}"
-          if [[ ! -d "${PKG_DIR}" ]]; then
-            echo "::error::Package directory ${PKG_DIR} does not exist for tag ${TAG}"
-            exit 1
-          fi
-          ACTUAL_VER=$(grep -E '^version:' "${PKG_DIR}/pubspec.yaml" | head -n1 | awk '{print $2}' | tr -d "'\"")
-          if [[ "${ACTUAL_VER}" != "${VER}" ]]; then
-            echo "::error::Tag version (${VER}) does not match ${PKG_DIR}/pubspec.yaml version (${ACTUAL_VER})"
-            exit 1
-          fi
-          IS_FLUTTER=$(grep -qE '^\s+sdk:\s*flutter\s*$' "${PKG_DIR}/pubspec.yaml" && echo "true" || echo "false")
-          echo "pkg=${PKG}" >> "$GITHUB_OUTPUT"
-          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
-          echo "dir=${PKG_DIR}" >> "$GITHUB_OUTPUT"
-          echo "is_flutter=${IS_FLUTTER}" >> "$GITHUB_OUTPUT"
-          echo "Verified ${PKG} @ ${VER} (flutter=${IS_FLUTTER})"
-      - name: Verify version is not already published on pub.dev
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "https://pub.dev/api/packages/${{ steps.meta.outputs.pkg }}/versions/${{ steps.meta.outputs.ver }}")
-          if [[ "${STATUS}" == "200" ]]; then
-            echo "::error::${{ steps.meta.outputs.pkg }} ${{ steps.meta.outputs.ver }} is already published on pub.dev!"
-            exit 1
-          fi
+          package="${GITHUB_REF_NAME%-v*}"
+          grep -qx "version: ${GITHUB_REF_NAME##*-v}" "packages/$package/pubspec.yaml"
+          echo "PACKAGE=$package" >> "$GITHUB_ENV"
       - run: flutter pub get
-      - name: Analyze & test target package
+      - run: dart analyze "packages/$PACKAGE"
+      - name: Test
+        working-directory: packages/${{ env.PACKAGE }}
         run: |
-          if [[ "${{ steps.meta.outputs.is_flutter }}" == "true" ]]; then
-            flutter analyze "${{ steps.meta.outputs.dir }}"
-            flutter test "${{ steps.meta.outputs.dir }}"
+          if [ "$PACKAGE" = coim_diagram_flutter ]; then
+            find test -name '*_test.dart' ! -name 'bpmn_renderer_and_png_test.dart' | sort | xargs flutter test
           else
-            dart analyze "${{ steps.meta.outputs.dir }}"
-            dart test "${{ steps.meta.outputs.dir }}"
+            dart test
           fi
-      - name: Dry-run and publish via official pub.dev OIDC
-        working-directory: ${{ steps.meta.outputs.dir }}
-        run: |
-          if [[ "${{ steps.meta.outputs.is_flutter }}" == "true" ]]; then
-            flutter pub publish --dry-run
-            flutter pub publish --force
-          else
-            dart pub publish --dry-run
-            dart pub publish --force
-          fi
+      - name: Publish
+        working-directory: packages/${{ env.PACKAGE }}
+        run: flutter pub publish --force

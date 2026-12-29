@@ -1,0 +1,11 @@
+name: coim_differential
+description: Dart runners compared against pinned upstream bpmn-io behavior.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  coim_diagram_core: ^0.2.0
+  xml: ^7.2.0

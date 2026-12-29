@@ -1,4 +1,4 @@
-import 'package:coim_collab_core/coim_collab_core.dart';
+import 'package:coim_diagram_core/collab.dart';
 import 'package:meta/meta.dart';
 
 /// Authenticated participant identity resolved by [CollabAuthProvider].

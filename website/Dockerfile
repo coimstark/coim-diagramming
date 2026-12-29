@@ -1,6 +1,6 @@
 # Lightweight non-root Distroless static container for https://diagrams.coim.uk
 # Build from the repository root:
-#   docker build --platform linux/arm64 -f website/Dockerfile -t coim-diagrams:0.1.0 .
+#   docker build --platform linux/arm64 -f website/Dockerfile -t coim-diagrams:0.2.0 .
 # Zero Node.js runtime, zero shell, zero package manager, UID/GID 65532.
 
 FROM --platform=$BUILDPLATFORM golang:1.24-alpine AS go-builder

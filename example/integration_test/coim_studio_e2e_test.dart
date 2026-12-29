@@ -1,7 +1,7 @@
 import 'package:bpmn_example/main.dart';
-import 'package:coim_flutter_bpmn/bpmn.dart';
-import 'package:coim_flutter_collab/coim_flutter_collab.dart';
-import 'package:coim_flutter_erd/erd.dart';
+import 'package:coim_diagram_flutter/bpmn_editor.dart';
+import 'package:coim_diagram_flutter/collab.dart';
+import 'package:coim_diagram_flutter/erd_editor.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

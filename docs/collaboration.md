@@ -1,47 +1,80 @@
-# Coim Optional Live Collaboration Guide
+# Collaboration
 
-Collaboration in Coim is **100% optional** and domain-independent. Standalone
-viewers and editors never depend on `coim_collab_*` and run completely offline.
+Collaboration is optional. Viewers and editors work offline, and an app that does not import a
+`*_collab.dart` library contains no collaboration code.
 
-## Packages
+## Connect an editor
 
-- **`coim_collab_core`** (pure Dart): Protocol v1 (`kCollabProtocolVersion = 1`),
-  sealed 13-type `CollabMutation` hierarchy, `CollabWireMessage` JSON codec,
-  10-policy `CollabConflictResolver`, selective per-user undo, JSON-serializable
-  `CollabOfflineQueue`, `PresenceThrottler`, fault-injecting
-  `InMemoryCollabHub`, pure `dart:io` `WebSocketCollabTransport`,
-  `CollabSessionController`, and zero-editor `CollabReadOnlyBridge`.
-- **`coim_collab_server`** (pure Dart): Optional self-hosted HTTP/WebSocket
-  server (`bin/coim_collab_server.dart`) with `StaticTokenAuthProvider` /
-  custom `CollabAuthProvider`, server-side RBAC (`viewer`, `commenter`,
-  `editor`, `owner`), `opId` idempotency, rate/size limits,
-  `FileSystemCollabStorage` (JSONL op log + atomic snapshot recovery), and
-  pluggable `CollabServerDomainValidator`.
-- **`coim_bpmn_collab`** / **`coim_erd_collab`** (pure Dart): Domain adapters
-  translating `CommandStack` transactions into serializable operations (with
-  `elements.move` + `shape.move` deduplication) plus server validators.
-- **`coim_flutter_collab`** (Flutter, zero editor dependencies):
-  `CoimCollabCanvasBridge`, device-aware `CoimCollabPresencePainter` (renders
-  mouse cursors only for `pointer`/`stylus`, selection badges for `touch`),
-  `CoimCollabParticipantBar` (Follow Collaborator + sync/offline pills),
-  `CoimCollabCommentBadges` + `CoimCollabCommentsPanel`,
-  `CoimCollabConflictBanner`, and `CoimCollabHistoryDrawer`.
+```dart
+import 'package:coim_diagram_flutter/bpmn_collab.dart';
+import 'package:coim_diagram_flutter/bpmn_editor.dart';
 
-## 10 Explicit Conflict Policies
+final controller = CoimBpmnController()..createDiagram();
+final session = CollabSessionController(
+  documentId: 'order-process',
+  domain: 'bpmn',
+  clientId: 'alice-laptop',
+  userId: 'alice',
+  displayName: 'Alice',
+  transport: WebSocketCollabTransport(
+    uri: Uri.parse('wss://collab.example.com/collab'),
+    authToken: token,
+  ),
+  adapter: BpmnCollabAdapter(
+    modeler: controller.modeler,
+    documentId: 'order-process',
+    clientId: 'alice-laptop',
+    userId: 'alice',
+  ),
+);
+await session.connect();
+```
 
-1. Property edits merge on distinct keys; same-key conflicts retain local delta in `CollabConflictRecord`.
-2. Delete vs edit rejects ghost resurrections (`elementDeleted`).
-3. Delete vs connect prevents dangling edges (`endpointDeleted`).
-4. Move + resize compose cleanly; move-vs-move records `moveConflict`.
-5. Reparenting prevents containment cycles and deleted-parent orphans (`invalidContainment`).
-6. Concurrent ID renames rewrite dependent references across pending mutations (`idCollision` / rebase).
-7. Concurrent connection rewiring preserves authoritative revision (`connectionRewireConflict`).
-8. Container deletion vs child creation rejects orphaned children (`parentDeleted`).
-9. Template apply vs property edit merges non-overlapping keys (`templatePropertyConflict`).
-10. Selective per-user undo preserves subsequent collaborator edits (`undoSuperseded`).
+A complete app is in
+[`example/bpmn_collab.dart`](../packages/coim_diagram_flutter/example/bpmn_collab.dart).
+The other domains work the same way through their own adapter.
 
-## Zero-Editor Live Monitoring
+`CoimCollabCanvasBridge` links a session to a canvas for the ready-made widgets:
+`CoimCollabParticipantBar`, `CoimCollabPresencePainter`, `CoimCollabCommentBadges`,
+`CoimCollabCommentsPanel`, `CoimCollabConflictBanner`, and `CoimCollabHistoryDrawer`.
 
-Combine `coim_flutter_bpmnviewer` + `coim_flutter_collab` +
-`CollabReadOnlyBridge` to monitor live sessions with zero editing, modeling,
-FEEL, simulation, or template dependencies.
+## Watch without editing
+
+Combine a viewer with `collab.dart`. No editing code is included.
+
+```dart
+import 'package:coim_diagram_flutter/bpmn_viewer.dart';
+import 'package:coim_diagram_flutter/collab.dart';
+
+CollabReadOnlyBridge(
+  session: session,
+  onSnapshot: (snapshot) => viewer.importXmlSync(snapshot.serializedDocument),
+);
+```
+
+## How it works
+
+- The server orders edits and gives each document an increasing revision.
+- Clients apply their own edits at once and reconcile them when the server answers. Edits made
+  offline are queued and sent on reconnection.
+- Cursors, selections, and follow mode are never stored.
+- The server checks every edit with the domain's `CollabDomainValidator`.
+- Client and server must use the same protocol version (currently 1). A mismatch is refused
+  with an explicit error, so upgrade them together.
+
+## Conflicts
+
+| Situation | Result |
+| --- | --- |
+| Different properties of one element | Both kept |
+| The same property | The server's value wins; the local one is reported |
+| Edit or connect to a deleted element | Rejected; the element stays deleted |
+| Move and resize | Both kept |
+| Two moves of one element | The server's position wins; reported |
+| Move into a deleted parent, or a cycle | Rejected |
+| Two renames of one ID | References are rewritten; a collision is reported |
+| Two rewirings of one connection | The first one wins; reported |
+| Add to a deleted container | Rejected |
+| Undo after someone else's change | Their change is preserved |
+
+Reported conflicts appear in `CoimCollabConflictBanner`, where the user can retry or dismiss them.

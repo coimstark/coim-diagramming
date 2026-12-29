@@ -1,9 +1,9 @@
-import 'package:coim_flutter_cmmn/cmmn.dart';
-import 'package:coim_flutter_dmn/dmn.dart';
-import 'package:coim_flutter_flowchart/flowchart.dart';
-import 'package:coim_flutter_mindmap/mindmap.dart';
-import 'package:coim_flutter_uml/uml.dart';
-import 'package:coim_flutter_workflow/workflow.dart';
+import 'package:coim_diagram_flutter/cmmn_editor.dart';
+import 'package:coim_diagram_flutter/dmn_editor.dart';
+import 'package:coim_diagram_flutter/flowchart_editor.dart';
+import 'package:coim_diagram_flutter/mindmap_editor.dart';
+import 'package:coim_diagram_flutter/uml_editor.dart';
+import 'package:coim_diagram_flutter/workflow_editor.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 

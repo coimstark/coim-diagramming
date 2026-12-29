@@ -2,11 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:coim_bpmn_modeler/coim_bpmn_modeler.dart';
-import 'package:coim_collab_core/coim_collab_core.dart';
 import 'package:coim_collab_server/coim_collab_server.dart';
-import 'package:coim_diagram_scene/coim_diagram_scene.dart';
-import 'package:coim_erd_modeler/coim_erd_modeler.dart';
+import 'package:coim_diagram_core/bpmn_editing.dart';
+import 'package:coim_diagram_core/collab.dart';
+import 'package:coim_diagram_core/erd_editing.dart';
 
 String _generateBpmnXml(int nodeCount) {
   final buf = StringBuffer()

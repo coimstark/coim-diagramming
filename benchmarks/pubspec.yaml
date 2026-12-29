@@ -8,14 +8,5 @@ environment:
 
 dependencies:
   benchmark_harness: ^2.4.0
-  coim_bpmn_collab: ^0.1.0
-  coim_bpmn_moddle: ^0.1.0
-  coim_bpmn_modeler: ^0.1.0
-  coim_bpmn_viewer_core: ^0.1.0
-  coim_collab_core: ^0.1.0
-  coim_collab_server: ^0.1.0
-  coim_diagram_core: ^0.1.0
-  coim_diagram_scene: ^0.1.0
-  coim_erd_collab: ^0.1.0
-  coim_erd_core: ^0.1.0
-  coim_erd_modeler: ^0.1.0
+  coim_collab_server: ^0.2.0
+  coim_diagram_core: ^0.2.0

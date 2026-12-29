@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:coim_bpmn_viewer_core/coim_bpmn_viewer_core.dart';
-import 'package:coim_erd_modeler/coim_erd_modeler.dart';
+import 'package:coim_diagram_core/bpmn.dart';
+import 'package:coim_diagram_core/erd_editing.dart';
 
 String _extractTripleQuotedConst(String source, String constName) {
   final re = RegExp(

@@ -5,8 +5,8 @@ body:
   - type: input
     id: area
     attributes:
-      label: Package or Area
-      placeholder: "e.g. coim_flutter_erdviewer, coim_bpmn_modeler, documentation"
+      label: Area
+      placeholder: "e.g. ERD viewer, BPMN editing, documentation"
     validations:
       required: true
   - type: textarea

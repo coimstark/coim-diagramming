@@ -1,21 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:coim_collab_core/coim_collab_core.dart';
+import 'package:coim_diagram_core/collab.dart';
 
 import 'collab_auth.dart';
 import 'collab_storage.dart';
-
-/// Optional per-domain authoritative validator plugged into [CollabServer]
-/// without introducing BPMN or ERD dependencies into `coim_collab_server`.
-abstract interface class CollabServerDomainValidator {
-  String get domain;
-  CollabValidationResult validateOperation({
-    required CollabOperation operation,
-    required CollabSnapshot? latestSnapshot,
-    required List<CollabOperation> committedOps,
-  });
-}
+import 'domain_validators.dart';
 
 final class _ConnectedClient {
   _ConnectedClient({
@@ -29,6 +19,7 @@ final class _ConnectedClient {
   String clientId;
   String? documentId;
   CollabRole role = CollabRole.viewer;
+  bool protocolAccepted = false;
   final List<DateTime> recentOpTimes = <DateTime>[];
 
   void send(CollabWireMessage msg) {
@@ -63,26 +54,27 @@ final class _DocumentRoom {
       <String, CollabPresenceState>{};
 }
 
-/// Optional self-hosted pure-Dart WebSocket collaboration server enforcing
-/// authentication, server-side RBAC, protocol version negotiation, `opId`
-/// idempotency, rate/size limits, durable op logs, snapshot recovery, comments,
-/// and ephemeral presence fan-out.
+/// WebSocket collaboration server enforcing authentication, server-side roles,
+/// an exact protocol version, `opId` idempotency, rate/size limits, durable op
+/// logs, snapshot recovery, comments, and ephemeral presence fan-out.
+///
+/// Operations are checked by [builtInDomainValidators] unless `validators`
+/// replaces them.
 final class CollabServer {
   CollabServer({
     required this.authProvider,
     CollabStorage? storage,
-    Map<String, CollabServerDomainValidator>? validators,
+    Map<String, CollabDomainValidator>? validators,
     this.maxMessageBytes = 1024 * 1024,
     this.maxOpsPerSecond = 60,
     this.snapshotEveryNOps = 50,
-    this.serverVersion = '0.1.0',
+    this.serverVersion = '0.2.0',
   }) : storage = storage ?? InMemoryCollabStorage(),
-       _validators =
-           validators ?? const <String, CollabServerDomainValidator>{};
+       _validators = validators ?? builtInDomainValidators;
 
   final CollabAuthProvider authProvider;
   final CollabStorage storage;
-  final Map<String, CollabServerDomainValidator> _validators;
+  final Map<String, CollabDomainValidator> _validators;
   final int maxMessageBytes;
   final int maxOpsPerSecond;
   final int snapshotEveryNOps;
@@ -180,6 +172,20 @@ final class CollabServer {
       return;
     }
 
+    if (!client.protocolAccepted && msg is! HelloMessage) {
+      client.send(
+        const ErrorMessage(
+          code: 'hello_required',
+          message: 'The first message must be a hello with a protocolVersion.',
+        ),
+      );
+      await client.socket.close(
+        WebSocketStatus.protocolError,
+        'hello_required',
+      );
+      return;
+    }
+
     switch (msg) {
       case HelloMessage():
         if (msg.protocolVersion != kCollabProtocolVersion) {
@@ -196,6 +202,7 @@ final class CollabServer {
           );
           return;
         }
+        client.protocolAccepted = true;
         client.clientId = msg.clientId;
         client.send(
           WelcomeMessage(
@@ -358,7 +365,6 @@ final class CollabServer {
       return;
     }
 
-    // Optional server-side domain validation.
     final validator = _validators[room.domain];
     if (validator != null) {
       final result = validator.validateOperation(

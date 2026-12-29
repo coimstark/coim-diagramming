@@ -1,9 +1,7 @@
 import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:coim_bpmn_moddle/coim_bpmn_moddle.dart';
-import 'package:coim_bpmn_modeler/coim_bpmn_modeler.dart';
-import 'package:coim_diagram_core/coim_diagram_core.dart';
+import 'package:coim_diagram_core/bpmn_editing.dart';
 
 String _generateSyntheticBpmnXml(
   int nodeCount, {

@@ -1,66 +1,84 @@
 # coim_diagram_flutter
 
-**Tier 3 · Flutter Editing Foundation** · Part of the [Coim Native Diagramming Ecosystem](https://diagrams.coim.uk)
-
-Native Flutter interactive diagram editing layer extending `coim_diagram_flutter_viewer` with element drag/resize, marquee lasso, space tool, bendpoint editing, alignment guides, edge auto-scroll, and direct editing.
-
-## Why Choose `coim_diagram_flutter`
-
-Reusable interaction layer consumed by `coim_flutter_bpmn` and `coim_flutter_erd`. Viewer-only packages never depend on this package.
-
-## Installation
+Native Flutter viewers and editors for eight kinds of diagram: BPMN, ERD, DMN,
+CMMN, UML, flowchart, mind map, and workflow. Everything is drawn by Flutter; there
+is no WebView and no JavaScript.
 
 ```sh
 flutter pub add coim_diagram_flutter
 ```
 
-## Quick Start
+This is the only package a Flutter app needs. Runs on Android, iOS, macOS, Windows,
+and Linux. Flutter web is not supported.
+
+## Show a diagram
 
 ```dart
-import 'package:coim_diagram_flutter/coim_diagram_flutter.dart';
-import 'package:flutter/material.dart';
+import 'package:coim_diagram_flutter/bpmn_viewer.dart';
 
-void main() {
-  final diagram = Diagram();
-  final root = diagram.elementFactory.createRoot(id: 'root');
-  diagram.canvas.addRootElement(root, activate: true);
-  runApp(MaterialApp(home: Scaffold(body: DiagramCanvasWidget(diagram: diagram))));
-}
+final controller = CoimBpmnViewerController();
+await controller.importXml(xmlFromYourApi);
+controller.applyExecutionState({
+  'ReviewOrder': BpmnElementStatus.active,
+  'OrderReceived': BpmnElementStatus.completed,
+});
+
+CoimBpmnViewer.controller(
+  controller: controller,
+  onElementTap: (element) => print(element.id),
+);
 ```
 
-## Capabilities
+## Edit a diagram
 
-- Mobile-first & desktop gestures: drag, resize handles, marquee lasso, connect, bendpoint manipulation
-- Zoom-independent touch targets, snapping, alignment guides, edge auto-scroll, and haptics hooks
-- Inline direct label editing, keyboard shortcut bindings, and focus management
-- Zero domain-specific (BPMN/ERD/FEEL/collab) dependencies
+```dart
+import 'package:coim_diagram_flutter/erd_editor.dart';
 
-## Platform Support
+final controller = CoimErdController()
+  ..importSql(ddl, dialect: ErdDialect.postgresql);
 
-| Platform | Status | Runtime |
-| --- | --- | --- |
-| Android | Supported | Native Dart / Flutter (no WebView) |
-| iOS & iPadOS | Supported | Native Dart / Flutter (no WebView) |
-| macOS | Supported | Native Dart / Flutter (no WebView) |
-| Windows | Supported | Native Dart / Flutter (no WebView) |
-| Linux | Supported | Native Dart / Flutter (no WebView) |
-| Web | Not supported | Native-only package |
+CoimErdEditor(controller: controller);
 
-## Ecosystem Boundaries
+final sql = controller.exportSql(dialect: ErdDialect.mysql);
+```
 
-- **Excluded dependencies:** Does not include BPMN, ERD, FEEL, or collaboration packages.
-- **Related packages:**
-- `coim_diagram_flutter_viewer`
-- `coim_flutter_bpmn`
-- `coim_flutter_erd`
+## Import only what you use
 
-## Documentation & Links
+Each library is independent, so an app that only displays BPMN does not compile the
+editors or the other seven domains.
 
-- Website & Guides: [https://diagrams.coim.uk](https://diagrams.coim.uk)
-- API Reference: [https://diagrams.coim.uk/api/coim_diagram_flutter/](https://diagrams.coim.uk/api/coim_diagram_flutter/)
-- Source Code: [https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_flutter](https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_flutter)
-- Issue Tracker: [https://github.com/coimstark/coim-diagramming/issues](https://github.com/coimstark/coim-diagramming/issues)
+| Domain | Viewer | Editor | Formats |
+| --- | --- | --- | --- |
+| BPMN 2.0.2 | `bpmn_viewer.dart` | `bpmn_editor.dart` | BPMN XML, Camunda 7, Zeebe |
+| ERD | `erd_viewer.dart` | `erd_editor.dart` | PostgreSQL, MySQL, SQLite, SQL Server, JSON |
+| DMN 1.3 | `dmn_viewer.dart` | `dmn_editor.dart` | DMN XML, JSON, FEEL |
+| CMMN 1.1 | `cmmn_viewer.dart` | `cmmn_editor.dart` | CMMN XML, JSON |
+| UML 2.5 (14 diagram types) | `uml_viewer.dart` | `uml_editor.dart` | XMI, JSON |
+| Flowchart | `flowchart_viewer.dart` | `flowchart_editor.dart` | Mermaid, JSON, DOT (export) |
+| Mind map | `mindmap_viewer.dart` | `mindmap_editor.dart` | Markdown, OPML, FreeMind, JSON |
+| Workflow | `workflow_viewer.dart` | `workflow_editor.dart` | JSON |
 
-## License & Attribution
+- An editor library includes its viewer library.
+- `diagram_viewer.dart` and `coim_diagram_flutter.dart` provide the generic read-only
+  and interactive canvases for your own diagram types.
+- `feel.dart` provides the FEEL parser and evaluator.
 
-Original Coim source code is licensed under the [MIT License](LICENSE). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream notices and provenance.
+Viewers and editors load from strings, bytes, files, assets, parsed documents, or a
+controller. The package makes no network requests of its own.
+
+## Edit together (optional)
+
+`bpmn_collab.dart` and its seven counterparts connect an editor to a self-hosted
+[`coim_collab_server`](https://github.com/coimstark/coim-diagramming/blob/main/docs/server-deployment.md), with presence,
+comments, history, and offline edits. Apps that do not import them contain no
+collaboration code.
+
+## More
+
+- [Documentation](https://diagrams.coim.uk/docs/)
+- [Moving from the 0.1.0 packages](https://github.com/coimstark/coim-diagramming/blob/main/docs/migration-and-versioning.md)
+- [Issues](https://github.com/coimstark/coim-diagramming/issues)
+
+Licensed under MIT. See
+[THIRD_PARTY_NOTICES.md](https://github.com/coimstark/coim-diagramming/blob/main/packages/coim_diagram_flutter/THIRD_PARTY_NOTICES.md)
+for the projects this work is based on.

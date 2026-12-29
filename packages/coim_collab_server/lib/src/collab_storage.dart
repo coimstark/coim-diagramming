@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:coim_collab_core/coim_collab_core.dart';
+import 'package:coim_diagram_core/collab.dart';
 
 /// Durable storage record reconstructed when loading a document session.
 final class StoredDocumentState {
@@ -90,8 +90,8 @@ final class FileSystemCollabStorage implements CollabStorage {
 
   final Directory directory;
 
-  String _safe(String docId) =>
-      docId.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+  // Reversible, so two document IDs can never share a file.
+  String _safe(String docId) => Uri.encodeComponent(docId);
 
   File _opsFile(String docId) =>
       File('${directory.path}/${_safe(docId)}.ops.jsonl');
@@ -217,6 +217,6 @@ final class FileSystemCollabStorage implements CollabStorage {
         ids.add(name.substring(0, name.length - '.ops.jsonl'.length));
       }
     }
-    return ids.toList(growable: false);
+    return ids.map(Uri.decodeComponent).toList(growable: false);
   }
 }

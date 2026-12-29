@@ -72,30 +72,20 @@ Measured inside live `BpmnModeler` (Metal Impeller):
 | Drag Preview UI Thread `p50` | 3.62 ms | **0.27 ms** | **13.4x faster** |
 | Pure-Dart AOT `importXmlSync` | 311.05 ms | **222.02 ms** | **1.40x faster** |
 
-## 5. Measured Release Footprints & Dependency Isolation (`macos_arm64 --release`)
+## Release size
 
-Measured via `python3 tools/benchmarks/measure_footprint.py` against 7 clean
-standalone Flutter apps outside the monorepo resolving release-form `.tar.gz`
-archives over a staged loopback `PUB_HOSTED_URL` server (**zero**
-`dependency_overrides`, **zero** `path:` dependencies). Saved in
-[`benchmarks/footprint_results.json`](../benchmarks/footprint_results.json).
+Compiled Dart code (`App.framework`) in a macOS arm64 release app, built from the archives that
+are published to pub.dev:
 
-| App Profile | Total Pkgs | `coim_*` Pkgs | `App.framework` (KiB) | Delta vs Baseline (KiB) | `.app` Bundle (MiB) | Forbidden Verified Absent |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `app_01_empty_baseline` | 8 | 0 | 6,182.4 | +0.0 | 36.12 | 4 |
-| `app_02_bpmn_viewer_only` | 15 | 5 | 11,115.1 | **+4,932.7** | 40.94 | 13 |
-| `app_03_bpmn_full_sdk` | 20 | 10 | 15,679.4 | **+9,497.1** | 45.40 | 9 |
-| `app_04_erd_viewer_only` | 12 | 4 | 10,154.1 | **+3,971.8** | 40.00 | 14 |
-| `app_05_erd_full_sdk` | 16 | 8 | 11,979.9 | **+5,797.5** | 41.79 | 11 |
-| `app_06_collab_bpmn` | 24 | 14 | 15,903.6 | **+9,721.3** | 45.62 | 5 |
-| `app_07_live_readonly_bpmn_viewer` | 17 | 7 | 11,435.4 | **+5,253.0** | 41.25 | 10 |
+| App | Size | Added by Coim | 0.1.0 packages |
+| --- | ---: | ---: | ---: |
+| Empty | 6.04 MiB | | |
+| BPMN viewer | 10.87 MiB | +4.83 MiB | +4.82 MiB |
+| BPMN editor | 15.33 MiB | +9.29 MiB | +9.27 MiB |
 
-Key takeaways:
-- **BPMN viewer-only (`coim_flutter_bpmnviewer`)** adds **48.1% less** AOT delta than the full BPMN SDK (`+4.82 MiB` vs `+9.27 MiB`, saving `4.46 MiB` and 5 `coim_*` packages).
-- **ERD viewer-only (`coim_flutter_erdviewer`)** adds **31.5% less** AOT delta than the full ERD SDK (`+3.88 MiB` vs `+5.66 MiB`, saving `1.78 MiB` and 4 `coim_*` packages).
-- **Collaboration-enabled BPMN (`app_06_collab_bpmn`)** wires `CollabSessionController`, `WebSocketCollabTransport`, `BpmnCollabAdapter`, `CoimCollabCanvasBridge`, `CoimCollabPresencePainter`, `CoimCollabParticipantBar`, `CoimCollabConflictBanner`, `CoimCollabCommentsPanel`, `CoimCollabCommentBadges`, and `CoimCollabHistoryDrawer` — adding **`+224.2 KiB`** AOT delta over `app_03_bpmn_full_sdk`.
-- **Live read-only BPMN monitoring (`app_07_live_readonly_bpmn_viewer`)** wires `CollabSessionController` (viewer role), `WebSocketCollabTransport`, `CollabReadOnlyBridge`, `CoimCollabCanvasBridge`, `CoimCollabPresencePainter`, `CoimCollabParticipantBar`, and `CoimCollabCommentBadges` — adding **`+320.3 KiB`** over `app_02_bpmn_viewer_only` while pulling strictly 7 `coim_*` packages with **zero** `coim_bpmn_modeler`, `coim_diagram_core`, `coim_diagram_flutter`, or `coim_feel` (and staying **4.14 MiB smaller** than `app_03_bpmn_full_sdk`).
-- **Methodology correction:** An earlier probe revision only referenced collaboration types via `debugPrint('$Type')`, allowing Flutter AOT tree-shaking to eliminate collaboration runtime code (resulting in identical sizes). Probes `app_06` and `app_07` now instantiate and mount full runtime collaboration widget trees.
+One package with separate libraries is as small as the earlier dedicated packages. Reproduce
+with `python3 tools/benchmarks/measure_footprint.py`, which writes
+[`footprint.json`](../website/src/footprint.json).
 
 ## 6. Ecosystem Benchmarks (ERD, Viewer vs Modeler, Collaboration — Native AOT)
 

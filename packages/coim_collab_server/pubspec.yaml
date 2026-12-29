@@ -1,29 +1,16 @@
 name: coim_collab_server
-description: "Lightweight pure-Dart self-hosted WebSocket collaboration server with auth hooks, RBAC, idempotent sequencing, snapshots, and JSONL storage."
-version: 0.1.0
-homepage: https://diagrams.coim.uk
+description: Self-hosted collaboration server for Coim diagrams. Shipped as a container or native executable, not as a pub.dev package.
+version: 0.2.0
+publish_to: none
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_collab_server
-issue_tracker: https://github.com/coimstark/coim-diagramming/issues
-documentation: https://diagrams.coim.uk/api/coim_collab_server/
-topics:
-  - collaboration
-  - websocket
-  - server
-  - diagram
 resolution: workspace
 
 environment:
   sdk: ^3.14.0
 
-platforms:
-  android:
-  ios:
-  linux:
-  macos:
-  windows:
-
 dependencies:
-  coim_collab_core: ^0.1.0
+  args: ^2.7.0
+  coim_diagram_core: ^0.2.0
   meta: ^1.17.0
 
 dev_dependencies:

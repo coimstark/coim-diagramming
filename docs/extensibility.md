@@ -1,6 +1,8 @@
-# Extensibility Guide
+# Extensibility
 
-`coim_flutter_bpmn` exposes strongly typed public customization contracts through `CoimBpmnController` and `HeadlessBpmnModeler` without requiring any external state management library or importing internal `src/` files. Every snippet below uses verified public APIs tested in [`public_api_integration_examples_test.dart`](../packages/coim_flutter_bpmn/test/public_api_integration_examples_test.dart).
+These examples use the public API of `package:coim_diagram_flutter/bpmn_editor.dart` and are
+tested in
+[`public_api_integration_examples_test.dart`](../packages/coim_diagram_flutter/test/bpmn/editor/public_api_integration_examples_test.dart).
 
 ## 1. Custom Element Renderer (`DiagramElementRenderer`)
 
@@ -93,7 +95,7 @@ class MyPaletteProvider extends BpmnPaletteProvider {
   const MyPaletteProvider();
 
   @override
-  List<BpmnPaletteEntry> getEntries(BpmnModelerController controller) => [
+  List<BpmnPaletteEntry> getEntries(CoimBpmnController controller) => [
     BpmnPaletteEntry(
       id: 'custom.webhook-task',
       group: 'Integrations',
@@ -114,7 +116,7 @@ class MyContextPadProvider extends BpmnContextPadProvider {
 
   @override
   List<BpmnContextPadEntry> getEntries(
-    BpmnModelerController controller,
+    CoimBpmnController controller,
     List<DiagramElement> elements,
   ) {
     if (elements.length != 1 || !isBpmn(elements.first, 'bpmn:Task')) {
@@ -144,7 +146,7 @@ class SlaPropertiesProvider extends BpmnPropertiesProvider {
 
   @override
   List<BpmnPropertyGroup> getGroups(
-    BpmnModelerController controller,
+    CoimBpmnController controller,
     DiagramElement element,
   ) {
     if (!isBpmn(element, 'bpmn:Task')) return const [];

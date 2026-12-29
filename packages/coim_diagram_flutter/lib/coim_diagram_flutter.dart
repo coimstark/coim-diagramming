@@ -1,13 +1,11 @@
-/// Full Flutter Canvas diagram editing engine, tools, handles, snapping
-/// guides, direct editing, and multi-input interaction built on
-/// `coim_diagram_core` and `coim_diagram_flutter_viewer`.
+/// Generic Flutter canvas for custom diagram types, including interactive
+/// editing and the engine in `package:coim_diagram_core`.
+///
+/// Built-in diagram types have their own libraries. Import `bpmn_viewer.dart` to
+/// display BPMN, or `bpmn_editor.dart` to edit it; the other seven domains
+/// follow the same naming.
 library;
 
 export 'package:coim_diagram_core/coim_diagram_core.dart';
-export 'package:coim_diagram_flutter_viewer/coim_diagram_flutter_viewer.dart';
-
-export 'src/interaction/diagram_interaction_controller.dart';
-export 'src/interaction/interaction_mode.dart';
-export 'src/rendering/diagram_interaction_painter.dart';
-export 'src/widgets/diagram_canvas_widget.dart';
-export 'src/widgets/direct_editing_overlay.dart';
+export 'diagram_viewer.dart';
+export 'src/editor.dart';

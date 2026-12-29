@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:coim_flutter_bpmn/bpmn.dart';
+import 'package:coim_diagram_flutter/bpmn_editor.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';

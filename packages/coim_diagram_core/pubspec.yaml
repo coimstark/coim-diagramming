@@ -1,15 +1,16 @@
 name: coim_diagram_core
-description: "Pure-Dart generic diagram modeling engine with transactional command stack, undo/redo, rules, snapping, routing, and extension services."
-version: 0.1.0
+description: "Pure-Dart diagram engine behind coim_diagram_flutter: BPMN, DMN, CMMN, ERD, UML, flowchart, mind map, and workflow. Flutter apps should install coim_diagram_flutter."
+version: 0.2.0
 homepage: https://diagrams.coim.uk
 repository: https://github.com/coimstark/coim-diagramming/tree/main/packages/coim_diagram_core
 issue_tracker: https://github.com/coimstark/coim-diagramming/issues
-documentation: https://diagrams.coim.uk/api/coim_diagram_core/
+documentation: https://diagrams.coim.uk/docs/
 topics:
   - diagram
-  - modeling
-  - layout
-  - undo-redo
+  - bpmn
+  - dmn
+  - erd
+  - uml
 resolution: workspace
 
 environment:
@@ -23,9 +24,9 @@ platforms:
   windows:
 
 dependencies:
-  coim_diagram_scene: ^0.1.0
   collection: ^1.19.1
   meta: ^1.17.0
+  xml: ^7.2.0
 
 dev_dependencies:
   test: ^1.25.0

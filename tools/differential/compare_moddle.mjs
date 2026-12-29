@@ -156,7 +156,7 @@ function main() {
 
   const dartOut = execFileSync(
     'dart',
-    ['run', 'packages/coim_bpmn_moddle/tool/diff_runner.dart'],
+    ['run', 'tools/differential/runners/diff_runner.dart'],
     {
       cwd: ROOT_DIR,
       input: payload + '\n',

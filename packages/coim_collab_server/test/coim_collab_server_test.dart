@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:coim_collab_core/coim_collab_core.dart';
 import 'package:coim_collab_server/coim_collab_server.dart';
+import 'package:coim_diagram_core/collab.dart';
 import 'package:test/test.dart';
 
 void main() {

@@ -60,7 +60,7 @@ function diffValues(a, b, p = '$') {
 const oracle = runJson('node', [path.join(__dirname, 'modeler_oracle.mjs')], __dirname);
 const dart = runJson(
   'dart',
-  ['run', 'packages/coim_bpmn_modeler/tool/modeler_diff_runner.dart', repoRoot],
+  ['run', 'tools/differential/runners/modeler_diff_runner.dart', repoRoot],
   repoRoot,
 );
 

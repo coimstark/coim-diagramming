@@ -1,60 +1,15 @@
-name: bpmn_dart_workspace
+name: coim_workspace
 publish_to: none
 
 environment:
   sdk: ^3.14.0
 
 workspace:
-  - packages/coim_diagram_scene
   - packages/coim_diagram_core
-  - packages/coim_diagram_flutter_viewer
   - packages/coim_diagram_flutter
-  - packages/coim_bpmn_moddle
-  - packages/coim_feel
-  - packages/coim_bpmn_viewer_core
-  - packages/coim_bpmn_modeler
-  - packages/coim_flutter_bpmnviewer
-  - packages/coim_flutter_bpmn
-  - packages/coim_erd_core
-  - packages/coim_erd_modeler
-  - packages/coim_flutter_erdviewer
-  - packages/coim_flutter_erd
-  - packages/coim_collab_core
   - packages/coim_collab_server
-  - packages/coim_bpmn_collab
-  - packages/coim_erd_collab
-  - packages/coim_dmn_core
-  - packages/coim_dmn_modeler
-  - packages/coim_flutter_dmnviewer
-  - packages/coim_flutter_dmn
-  - packages/coim_dmn_collab
-  - packages/coim_cmmn_core
-  - packages/coim_cmmn_modeler
-  - packages/coim_flutter_cmmnviewer
-  - packages/coim_flutter_cmmn
-  - packages/coim_cmmn_collab
-  - packages/coim_uml_core
-  - packages/coim_uml_modeler
-  - packages/coim_flutter_umlviewer
-  - packages/coim_flutter_uml
-  - packages/coim_uml_collab
-  - packages/coim_flowchart_core
-  - packages/coim_flowchart_modeler
-  - packages/coim_flutter_flowchartviewer
-  - packages/coim_flutter_flowchart
-  - packages/coim_flowchart_collab
-  - packages/coim_mindmap_core
-  - packages/coim_mindmap_modeler
-  - packages/coim_flutter_mindmapviewer
-  - packages/coim_flutter_mindmap
-  - packages/coim_mindmap_collab
-  - packages/coim_workflow_core
-  - packages/coim_workflow_modeler
-  - packages/coim_flutter_workflowviewer
-  - packages/coim_flutter_workflow
-  - packages/coim_workflow_collab
-  - packages/coim_flutter_collab
   - tools/codegen
+  - tools/differential
   - benchmarks
   - example
 

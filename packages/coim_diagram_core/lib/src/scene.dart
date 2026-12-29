@@ -1,0 +1,16 @@
+export 'scene/core/canvas_model.dart';
+export 'scene/core/element_registry.dart';
+export 'scene/core/event_bus.dart';
+export 'scene/core/service_registry.dart';
+export 'scene/diagram_scene.dart';
+export 'scene/features/diagram_i18n.dart';
+export 'scene/features/diagram_scheduler.dart';
+export 'scene/features/search.dart';
+export 'scene/geometry/geometry.dart';
+export 'scene/geometry/point.dart';
+export 'scene/geometry/rect.dart';
+export 'scene/geometry/spatial_index.dart';
+export 'scene/geometry/svg_path_parser.dart';
+export 'scene/model/diagram_element.dart';
+export 'scene/model/graph_traversal.dart';
+export 'scene/selection/selection.dart';

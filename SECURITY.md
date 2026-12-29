@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| `0.1.x` | Yes |
+| `0.2.x` | Yes |
+| `0.1.x` | No; moved to `coim_diagram_flutter` 0.2 |
 
 ## Reporting a Vulnerability
 
@@ -25,7 +26,7 @@ advisories responsibly.
 
 ## Security Model & Hardening Notes
 
-- **BPMN XML parsing (`coim_bpmn_moddle`):** Rejects DTD/entity expansion payloads, enforces maximum input size and XML nesting depth limits, and keeps unknown extension content inert.
-- **SVG export (`coim_bpmn_viewer_core`, `coim_erd_core`):** Escapes XML text/attributes and sanitizes `color:*` / `bioc:*` CSS color values against `url(...)`, `expression(...)`, and script injection.
-- **Self-hosted collaboration server (`coim_collab_server`):** Enforces authentication, document-level RBAC (`owner`, `editor`, `commenter`, `viewer`), rate limiting, and payload size limits server-side. For production deployments, always terminate TLS (`wss://`) in a reverse proxy and replace `StaticTokenAuthProvider` with your JWT/OIDC/session verifier.
-- **Offline core SDKs:** Core viewer and editor packages perform zero mandatory network calls, telemetry, or dynamic JavaScript execution.
+- **XML import:** Rejects DTDs and entity expansion, limits input size and nesting depth, and keeps unknown extension content inert.
+- **SVG export:** Escapes text and attributes and accepts only safe color values, which blocks `url(...)`, `expression(...)`, and script injection.
+- **Collaboration server:** Refuses to start without credentials and enforces authentication, roles, rate limits, and message size on the server. Every valid user can read every document, so run separate servers for groups that must not see each other's work. Terminate TLS in a reverse proxy.
+- **SDK:** Makes no network requests, sends no telemetry, and executes no scripts.

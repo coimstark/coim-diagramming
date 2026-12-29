@@ -1,5 +1,5 @@
-# Third-Party Notices — `coim_collab_server`
+# Third-Party Notices for `coim_collab_server`
 
-`coim_collab_server` uses only pure Dart (`dart:async`, `dart:convert`, `dart:io`)
-and `package:coim_collab_core` / `package:meta`. No external cloud service or
-JavaScript runtime is required.
+Original Coim code is licensed under the MIT License. The server contains the engine from
+`coim_diagram_core`; see
+[its notices](../coim_diagram_core/THIRD_PARTY_NOTICES.md) for the projects it is based on.

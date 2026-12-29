@@ -2,35 +2,30 @@
 
 ## Installation & Resolution
 
-### `flutter pub get` fails with Dart or Flutter version mismatch
+### `flutter pub get` fails with a Dart or Flutter version mismatch
 
-Coim `0.1.0` targets **Dart `^3.14.0`** and **Flutter `>=3.50.0`**. Confirm your toolchain:
-
-```sh
-flutter --version
-dart --version
-```
-
-If you are on an older Flutter channel, upgrade to Flutter `3.50.3` stable or newer.
+Coim needs Dart 3.14 and Flutter 3.50 or later. Check with `flutter --version`.
 
 ### Web build fails (`dart:io` / unsupported platform)
 
-Coim is a **native-only** diagramming ecosystem (Android, iOS, iPadOS, macOS, Windows, Linux). Flutter Web is intentionally not supported or declared in package `platforms:`.
+Coim supports native platforms only (Android, iOS, iPadOS, macOS, Windows, Linux). Flutter Web is intentionally not supported or declared in package `platforms:`.
 
-### Viewer-only app unexpectedly pulls editor dependencies
+### The app is larger than expected
 
-Inspect `pubspec.lock`:
+Import the narrowest library. `bpmn_viewer.dart` contains no editing code, while
+`bpmn_editor.dart` and `coim_diagram_flutter.dart` do.
 
-- Use `coim_flutter_bpmnviewer` (not `coim_flutter_bpmn`) for read-only BPMN viewing.
-- Use `coim_flutter_erdviewer` (not `coim_flutter_erd`) for read-only ERD viewing.
-- Confirm you did not import `coim_diagram_core`, `coim_diagram_flutter`, `coim_bpmn_modeler`, or `coim_erd_modeler` transitively via another package.
+### `Unsupported document format` when loading JSON
+
+Coim JSON documents need a `format` key. See
+[Documents](migration-and-versioning.md#documents).
 
 ## Rendering & Layout
 
 ### Diagram imports without shapes or appears blank
 
 - Check `result.warnings` returned by `importXmlSync(xml)` / `importSql(sql)`.
-- BPMN XML without `<bpmndi:BPMNDiagram>` coordinates produces a semantic-only model; run `const BpmnAutoLayout().layoutXml(xml)` (from `coim_bpmn_modeler`) or call `controller.fitViewport()`.
+- BPMN XML without `<bpmndi:BPMNDiagram>` coordinates produces a semantic-only model; run `const BpmnAutoLayout().layoutXml(xml)` (from `bpmn_editor.dart`) or call `controller.fitViewport()`.
 - Confirm the viewer/editor widget receives bounded width and height constraints (e.g. `Expanded` or `SizedBox`).
 
 ### Overlapping message-flow or sequence-flow labels

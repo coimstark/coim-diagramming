@@ -1,10 +1,8 @@
-import 'package:coim_bpmn_collab/coim_bpmn_collab.dart';
-import 'package:coim_collab_core/coim_collab_core.dart';
 import 'package:coim_collab_server/coim_collab_server.dart';
-import 'package:coim_erd_collab/coim_erd_collab.dart';
-import 'package:coim_flutter_bpmn/bpmn.dart';
-import 'package:coim_flutter_collab/coim_flutter_collab.dart';
-import 'package:coim_flutter_erd/erd.dart';
+import 'package:coim_diagram_flutter/bpmn_collab.dart';
+import 'package:coim_diagram_flutter/bpmn_editor.dart';
+import 'package:coim_diagram_flutter/erd_collab.dart';
+import 'package:coim_diagram_flutter/erd_editor.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
@@ -95,8 +93,8 @@ class _CollabBpmnStudioPageState extends State<CollabBpmnStudioPage> {
             ),
           },
         ),
-        validators: const <String, CollabServerDomainValidator>{
-          'bpmn': BpmnCollabServerValidator(),
+        validators: const <String, CollabDomainValidator>{
+          'bpmn': BpmnCollabValidator(),
         },
       );
       await server.start(port: 0);
@@ -441,8 +439,8 @@ class _CollabErdStudioPageState extends State<CollabErdStudioPage> {
             ),
           },
         ),
-        validators: const <String, CollabServerDomainValidator>{
-          'erd': ErdCollabServerValidator(),
+        validators: const <String, CollabDomainValidator>{
+          'erd': ErdCollabValidator(),
         },
       );
       await server.start(port: 0);
