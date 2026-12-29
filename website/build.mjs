@@ -103,7 +103,6 @@ const landingBody = `
         <span>Version ${VERSION}</span>
         <span>MIT License</span>
         <span>Dart ^3.14 · Flutter &gt;=3.50</span>
-        <span>Publisher: coim.uk</span>
       </div>
     </div>
     <div class="preview-frame">

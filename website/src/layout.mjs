@@ -70,7 +70,7 @@ export function renderPage({ title, description, activeNav, body, canonicalPath 
         <a href="/packages/">Packages</a>
         <a href="/api/">API</a>
         <a href="/downloads/">Downloads</a>
-        <a href="https://pub.dev/publishers/coim.uk/packages" target="_blank" rel="noopener">pub.dev</a>
+        <a href="https://pub.dev/packages/coim_diagram_flutter" target="_blank" rel="noopener">pub.dev</a>
         <a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

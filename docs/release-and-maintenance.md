@@ -2,8 +2,8 @@
 
 ## Release the SDK
 
-`coim_diagram_core` and `coim_diagram_flutter` are released together, core first. Both belong to
-the verified publisher `coim.uk`. No other package is published.
+`coim_diagram_core` and `coim_diagram_flutter` are released together, core first, under the
+verified publisher `coim.uk`. No other package is published.
 
 1. Set the same `version` in both pubspecs, update the `coim_diagram_core` constraint for a new
    minor version, and update the changelogs.
