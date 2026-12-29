@@ -412,7 +412,7 @@ writeFile('api/index.html', renderPage({
 }));
 
 for (const p of apiCatalog) {
-  const dartdoc = `https://pub.dev/documentation/${p.name}/${VERSION}/`;
+  const dartdoc = `https://pub.dev/documentation/${p.name}/latest/`;
   const libs = p.libraries.map((lib) => `
     <div class="card">
       <h3><a href="${dartdoc}${lib.href}" target="_blank" rel="noopener"><code>${escapeHtml(lib.name)}.dart</code></a></h3>
